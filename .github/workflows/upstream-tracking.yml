@@ -82,6 +82,7 @@ jobs:
           UP_SHA: ${{ needs.resolve.outputs.upstream_sha }}
           FK_SHA: ${{ needs.resolve.outputs.fork_sha }}
         run: |
+          mkdir -p results/history dashboard
           COUNT=0
           for f in $(find downloaded -path '*/history/*.json' -type f); do
             base=$(basename "$f" .json)
@@ -112,7 +113,10 @@ jobs:
             echo "No tracking changes to commit."
           else
             git commit -m "bench: upstream tracking ${UP_SHA:0:12} vs fork ${FK_SHA:0:12} [skip ci]"
+            PUSH_OK=0
             for i in 1 2 3; do
-              git fetch origin main && git rebase origin/main && git push && break || sleep 10
+              if git fetch origin main && git rebase origin/main && git push; then PUSH_OK=1; break; fi
+              sleep 10
             done
+            test "$PUSH_OK" = "1"
           fi

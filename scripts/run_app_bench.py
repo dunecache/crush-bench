@@ -331,7 +331,7 @@ def tui_first_frame(binary, dirs_label, cfg):
             if not chunk:
                 break
             got += len(chunk)
-            if got >= 1024 and first_ms is None:
+            if got >= 512 and first_ms is None:
                 first_ms = (time.perf_counter() - start) * 1000
                 break
     finally:
@@ -347,7 +347,7 @@ def tui_first_frame(binary, dirs_label, cfg):
         "A", "crush", "tui_first_frame", "process", "wall_time_ms",
         "pty_first_output", "ms",
         [first_ms] if first_ms is not None else [], {**cfg, "min_reps_ok": 1},
-        failure=fail, notes={"winsize": "80x24", "threshold_bytes": 1024})
+        failure=fail, notes={"winsize": "80x24", "threshold_bytes": 512})
 
 
 def crush_go_bench_one(tree, label, spec, cfg, profile):

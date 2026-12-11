@@ -228,6 +228,7 @@ jobs:
 
       - name: Record results
         run: |
+          mkdir -p results/history dashboard
           find downloaded -path '*/history/*.json' -type f | while read -r f; do
             base=$(basename "$f" .json)
             cp "$f" "results/history/${base}-${{ github.run_id }}.json"
@@ -240,7 +241,10 @@ jobs:
             echo "No history changes to commit."
           else
             git commit -m "bench: record full-suite results (run ${{ github.run_id }}) [skip ci]"
+            PUSH_OK=0
             for i in 1 2 3; do
-              git fetch origin main && git rebase origin/main && git push && break || sleep 10
+              if git fetch origin main && git rebase origin/main && git push; then PUSH_OK=1; break; fi
+              sleep 10
             done
+            test "$PUSH_OK" = "1"
           fi

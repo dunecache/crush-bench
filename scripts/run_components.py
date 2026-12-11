@@ -25,9 +25,11 @@ ROOT = benchlib.ROOT
 GO_DIR = os.path.join(ROOT, "experiments", "render", "go")
 RUST_DIR = os.path.join(ROOT, "experiments", "render", "rust")
 
-GO_SINGLE = ("BenchmarkGlamourProse|BenchmarkGlamourFenceFull|"
-             "BenchmarkGlamourList2000|BenchmarkGlamourMixed|"
-             "BenchmarkGoldmarkParseWalkProse|BenchmarkChromaHighlightFenceOnce")
+# $-anchored: "BenchmarkGlamourProse" alone also matches *ProseGrowth
+# (a ~minute-per-op bench) — that collision timed out CI at 1800s.
+GO_SINGLE = ("BenchmarkGlamourProse$|BenchmarkGlamourFenceFull$|"
+             "BenchmarkGlamourList2000$|BenchmarkGlamourMixed$|"
+             "BenchmarkGoldmarkParseWalkProse$|BenchmarkChromaHighlightFenceOnce$")
 GO_GROWTH = "BenchmarkGlamourFenceGrowth|BenchmarkGlamourProseGrowth"
 
 
@@ -42,9 +44,9 @@ def go_bench_series(cfg, profile):
     series = []
     env = clean_env()
     count = 5  # both profiles meet min_reps_ok=5; profile differs in benchtime/sample-size
-    runs = [(GO_SINGLE, "5x" if profile == "full" else "3x", count),
-            (GO_GROWTH, "1x", 1)]
-    for pattern, benchtime, cnt in runs:
+    runs = [(GO_SINGLE, "5x" if profile == "full" else "3x", count, cfg),
+            (GO_GROWTH, "1x", 1, {**cfg, "min_reps_ok": 1})]
+    for pattern, benchtime, cnt, run_cfg in runs:
         argv = ["go", "test", "-run", "^$", "-bench", pattern,
                 "-benchtime", benchtime, "-benchmem", f"-count={cnt}", "."]
         try:
@@ -73,8 +75,9 @@ def go_bench_series(cfg, profile):
                 if values:
                     series.append(benchlib.series(
                         "B", "markdown-go", name, "full_render", metric,
-                        "testing.B", unit, values, cfg,
-                        notes={"benchtime": benchtime, "package": "."}))
+                        "testing.B", unit, values, run_cfg,
+                        notes={"benchtime": benchtime, "package": ".",
+                               "single_shot_workload": cnt == 1}))
                 else:
                     series.append(benchlib.series(
                         "B", "markdown-go", name, "full_render", metric,
