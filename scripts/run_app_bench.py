@@ -195,7 +195,7 @@ def group_rss_kib(pgid):
     return total or None
 
 
-def server_probe(binary, dirs_label):
+def server_probe(binary, dirs_label, env_extra=None):
     """One server lifecycle probe. Returns dict with ready_ms / idle_rss_kib /
     shutdown_ms (each None when not observed) — callers must not fabricate."""
     res = {"ready_ms": None, "idle_rss_kib": None, "shutdown_ms": None}
@@ -207,6 +207,11 @@ def server_probe(binary, dirs_label):
     port = free_port()
     env = {**dirs_label["env"], "CRUSH_PROFILE": "1",
            "CRUSH_DATA_DIR": os.path.join(probe_td, "data")}
+    if env_extra:
+        env.update(env_extra)
+    # Embedded resolution must not be overridden by an inherited binary path
+    # (fork supervisor.go: CRUSH_SUPERVISOR_BIN wins over embed).
+    env.pop("CRUSH_SUPERVISOR_BIN", None)
     argv = [binary, "--data-dir", probe_td, "--cwd", proj,
             "server", "--host", f"http://127.0.0.1:{port}"]
     start = time.perf_counter()
@@ -251,22 +256,51 @@ def server_probe(binary, dirs_label):
     return res
 
 
-def server_series(binaries, dirs, cfg):
-    """2 reps per binary, ABBA order. Series only from reps where the server
-    actually became ready (C2 fix); other reps counted in failure notes."""
-    values = {l: {"ready": [], "rss": [], "shutdown": [], "failed_reps": 0}
-              for l in binaries}
+def build_server_specs(upstream_bin, fork_bin, fork_server_mode):
+    """Probe specs for the three-way server comparison.
+
+    The fork-go spec keeps component name `crush-fork` for continuity with
+    committed history; fork-rust is additive. `env_extra` never contains
+    CRUSH_SUPERVISOR_BIN (embedded resolution must win in fork code).
+    """
+    specs = [
+        {"label": "upstream", "component": "crush-upstream",
+         "binary": upstream_bin, "env_extra": {}},
+        {"label": "fork", "component": "crush-fork",
+         "binary": fork_bin, "env_extra": {"CRUSH_SUPERVISOR": "go"}},
+    ]
+    if fork_server_mode == "embedded":
+        specs.append(
+            {"label": "fork-rust", "component": "crush-fork-rust",
+             "binary": fork_bin, "env_extra": {}})
+    return specs
+
+
+def server_series(specs, dirs, cfg):
+    """2 reps per spec, ABBA order (pair 0 in order, pair 1 reversed).
+    Series only from reps where the server actually became ready (C2 fix);
+    other reps counted in failure notes. The fork-rust spec gets one
+    discarded warmup spawn so measured reps are warm w.r.t. embedded
+    supervisor extraction (hash-cached under the label's XDG_CACHE_HOME)."""
+    values = {s["label"]: {"ready": [], "rss": [], "shutdown": [], "failed_reps": 0}
+              for s in specs}
+    by_label = {s["label"]: s for s in specs}
+    # Discarded extraction warmup for the embedded-Rust label.
+    for s in specs:
+        if s["label"] == "fork-rust":
+            try:
+                server_probe(s["binary"], dirs.get(s["label"]), s["env_extra"])
+            except Exception:
+                pass
     order_seq = []
-    labels = list(binaries)
+    labels = [s["label"] for s in specs]
     for pair in range(2):
-        seq = labels if pair == 0 else [labels[1], labels[0], labels[0], labels[1]][:2] \
-            if len(labels) == 2 else labels
-        # pair0: A B ; pair1: B A  (ABBA across the two reps)
         seq = labels if pair == 0 else list(reversed(labels))
         for label in seq:
             order_seq.append(label)
+            spec = by_label[label]
             try:
-                r = server_probe(binaries[label], dirs.get(label))
+                r = server_probe(spec["binary"], dirs.get(label), spec["env_extra"])
             except Exception:
                 values[label]["failed_reps"] += 1
                 continue
@@ -280,19 +314,21 @@ def server_series(binaries, dirs, cfg):
                 values[label]["shutdown"].append(r["shutdown_ms"])
     probe_cfg = {**cfg, "min_reps_ok": 2}
     out = []
-    for label in labels:
+    for spec in specs:
+        label = spec["label"]
         v = values[label]
         notes = {"probe_reps": 2, "failed_reps": v["failed_reps"],
-                 "execution_order": order_seq}
+                 "execution_order": order_seq, "server_mode": label,
+                 "warmup_extraction_spawn": label == "fork-rust"}
         out.append(benchlib.series(
-            "A", f"crush-{label}", "server_readiness", "process",
+            "A", spec["component"], "server_readiness", "process",
             "wall_time_ms", "http_poll", "ms", v["ready"], probe_cfg, notes=notes))
         out.append(benchlib.series(
-            "A", f"crush-{label}", "server_idle_rss", "process",
+            "A", spec["component"], "server_idle_rss", "process",
             "instant_rss_kib", "proc_status_VmRSS_group", "KiB", v["rss"],
             probe_cfg, notes=notes))
         out.append(benchlib.series(
-            "A", f"crush-{label}", "server_shutdown", "process",
+            "A", spec["component"], "server_shutdown", "process",
             "wall_time_ms", "sigterm_to_exit", "ms", v["shutdown"],
             probe_cfg, notes=notes))
     return out
@@ -432,6 +468,11 @@ def main():
     ap.add_argument("--profile", choices=["light", "full"], default="light")
     ap.add_argument("--reps", type=int, default=None)
     ap.add_argument("--warmup", type=int, default=2)
+    ap.add_argument("--fork-server-mode", choices=["embedded", "go"], default="go",
+                    help="embedded: fork binary carries the Rust supervisor; "
+                         "go: plain fork build (fork-rust probes recorded missing)")
+    ap.add_argument("--supervisor-bin", default=None,
+                    help="path to staged crush-supervisor binary (hashed into envelope)")
     args = ap.parse_args()
 
     cfg = benchlib.load_regression_cfg()
@@ -447,6 +488,8 @@ def main():
         "cgo_enabled": "0",
         "goexperiment": "greenteagc",
         "binaries": {k: binary_info(v) for k, v in binaries.items()},
+        "fork_server_mode": args.fork_server_mode,
+        "fork_supervisor": binary_info(args.supervisor_bin) if args.supervisor_bin else None,
         "env_scrubbed": ["LD_PRELOAD", "provider auto-update disabled",
                          "metrics disabled", "client_server=0",
                          "per-label isolated HOME/XDG/proj dirs"],
@@ -458,15 +501,24 @@ def main():
     all_series = []
     try:
         all_series += startup_series(binaries, dirs, cfg, reps, args.warmup)
+        specs = build_server_specs(args.upstream_bin, args.fork_bin,
+                                   args.fork_server_mode)
         try:
-            all_series += server_series(binaries, dirs, cfg)
+            all_series += server_series(specs, dirs, cfg)
         except Exception as exc:
-            for label in binaries:
+            for spec in specs:
                 all_series.append(benchlib.series(
-                    "A", f"crush-{label}", "server_readiness", "process",
+                    "A", spec["component"], "server_readiness", "process",
                     "wall_time_ms", "http_poll", "ms", [],
                     {**cfg, "min_reps_ok": 1},
                     failure={"reason": f"probe_error: {exc}"}))
+        if args.fork_server_mode != "embedded":
+            all_series.append(benchlib.series(
+                "A", "crush-fork-rust", "server_readiness", "process",
+                "wall_time_ms", "http_poll", "ms", [],
+                {**cfg, "min_reps_ok": 1},
+                failure={"reason": "supervisor_not_embedded"},
+                notes={"fork_server_mode": args.fork_server_mode}))
         if args.profile == "full":
             for label, path in binaries.items():
                 try:

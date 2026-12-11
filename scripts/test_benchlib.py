@@ -75,6 +75,23 @@ def test_amdahl_direction():
     assert cmp_mod.amdahl(1.5, 2.0) is None
 
 
+def test_server_specs_embedded():
+    import run_app_bench as rab
+    specs = rab.build_server_specs("/b/up", "/b/fk", "embedded")
+    labels = [s["label"] for s in specs]
+    assert labels == ["upstream", "fork", "fork-rust"]
+    assert specs[1]["env_extra"] == {"CRUSH_SUPERVISOR": "go"}
+    assert specs[1]["component"] == "crush-fork"       # history continuity
+    assert specs[2]["component"] == "crush-fork-rust"
+    assert all("CRUSH_SUPERVISOR_BIN" not in s["env_extra"] for s in specs)
+
+
+def test_server_specs_go_mode():
+    import run_app_bench as rab
+    specs = rab.build_server_specs("/b/up", "/b/fk", "go")
+    assert [s["label"] for s in specs] == ["upstream", "fork"]
+
+
 if __name__ == "__main__":
     test_quantile()
     test_outlier_flagging_preserves_values()
@@ -83,4 +100,6 @@ if __name__ == "__main__":
     test_series_never_zero_fills()
     test_measure_process_rejects_nonzero()
     test_amdahl_direction()
+    test_server_specs_embedded()
+    test_server_specs_go_mode()
     print("benchlib tests ok")

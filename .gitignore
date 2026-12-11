@@ -6,3 +6,4 @@ __pycache__/
 *.pyc
 results/history/local-*.json
 target/
+.superpowers/
