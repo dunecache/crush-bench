@@ -126,8 +126,12 @@ jobs:
           toolchain: "1.99.1"
       - uses: Swatinem/rust-cache@e9d7b9f1e587218970671bac74e5511ed9506e6a # v2
         with:
-          workspaces: bench/experiments/render/rust
+          workspaces: |
+            bench/experiments/render/rust
+            fork/supervisor
           save-if: ${{ github.ref == 'refs/heads/main' }}
+
+      - uses: arduino/setup-task@b91d5d2c96a56797b48ac1e0e89220bf64044611 # v2.0.0
 
       - name: Runner specs
         run: |
@@ -142,24 +146,42 @@ jobs:
             echo "fork_sha=${{ needs.resolve.outputs.fork_sha }}"
           } | tee "results/specs-${{ matrix.arch }}.txt"
 
-      - name: Build both binaries (identical flags)
+      - name: Build both binaries (identical flags; fork embedded when available)
         working-directory: bench
         env:
           UP_SHA: ${{ needs.resolve.outputs.upstream_sha }}
           FK_SHA: ${{ needs.resolve.outputs.fork_sha }}
         run: |
           VERSION=${UP_SHA:0:12} bash scripts/build_app.sh "$GITHUB_WORKSPACE/upstream" "$GITHUB_WORKSPACE/results/crush-upstream"
-          VERSION=${FK_SHA:0:12} bash scripts/build_app.sh "$GITHUB_WORKSPACE/fork" "$GITHUB_WORKSPACE/results/crush-fork"
+          # Fork: prefer its own embedded build (task build:embedded, PR #105+),
+          # mirroring the fork release workflow. Falls back to the plain Go
+          # build for SHAs without a supervisor tree/task.
+          if [ -f "$GITHUB_WORKSPACE/fork/supervisor/Cargo.toml" ] && grep -q '^  build:embedded:' "$GITHUB_WORKSPACE/fork/Taskfile.yaml"; then
+            (cd "$GITHUB_WORKSPACE/fork" && task build:embedded VERSION=${FK_SHA:0:12})
+            cp "$GITHUB_WORKSPACE/fork/crush" "$GITHUB_WORKSPACE/results/crush-fork"
+            cp "$GITHUB_WORKSPACE/fork/dist/crush-supervisor" "$GITHUB_WORKSPACE/results/fork-supervisor"
+            rm -f "$GITHUB_WORKSPACE/fork/internal/supervisorbin/crush-supervisor_linux_"*
+            echo "FORK_SERVER_MODE=embedded" >> "$GITHUB_ENV"
+          else
+            VERSION=${FK_SHA:0:12} bash scripts/build_app.sh "$GITHUB_WORKSPACE/fork" "$GITHUB_WORKSPACE/results/crush-fork"
+            echo "FORK_SERVER_MODE=go" >> "$GITHUB_ENV"
+          fi
           ls -lh "$GITHUB_WORKSPACE/results"/crush-*
 
       - name: Application benchmarks (upstream vs fork)
         working-directory: bench
         run: |
+          SUP_ARGS=""
+          if [ "$FORK_SERVER_MODE" = "embedded" ]; then
+            SUP_ARGS="--supervisor-bin $GITHUB_WORKSPACE/results/fork-supervisor"
+          fi
           python3 scripts/run_app_bench.py \
             --upstream-dir "$GITHUB_WORKSPACE/upstream" \
             --fork-dir "$GITHUB_WORKSPACE/fork" \
             --upstream-bin "$GITHUB_WORKSPACE/results/crush-upstream" \
             --fork-bin "$GITHUB_WORKSPACE/results/crush-fork" \
+            --fork-server-mode "$FORK_SERVER_MODE" \
+            $SUP_ARGS \
             --profile full \
             --out "results/history/app-full-${{ matrix.arch }}.json"
 
