@@ -185,17 +185,8 @@ jobs:
             --profile full \
             --out "results/history/app-full-${{ matrix.arch }}.json"
 
-      - name: Equivalence gate (Go vs Rust renderer output)
-        working-directory: bench
-        run: |
-          python3 scripts/equivalence.py \
-            --out "results/history/equivalence-${{ matrix.arch }}.json"
-
-      - name: Component benchmarks (Go vs Rust markdown)
-        working-directory: bench
-        run: |
-          python3 scripts/run_components.py --profile full \
-            --out "results/history/components-full-${{ matrix.arch }}.json"
+      # Track B (equivalence gate + Go/Rust component experiments) lives in
+      # bench-pr.yml only; bench-full is Track A (fork vs upstream) only.
 
       - name: Compare vs latest committed baseline (same arch, gated)
         working-directory: bench
