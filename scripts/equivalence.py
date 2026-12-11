@@ -97,17 +97,35 @@ def main():
     ap.add_argument("--go-bin", default=None)
     ap.add_argument("--rust-bin", default=None)
     ap.add_argument("--width", type=int, default=80)
+    ap.add_argument("--widths", default=None,
+                    help="comma list, overrides --width (default: 80 and bench width 120)")
     args = ap.parse_args()
 
     cfg = benchlib.load_regression_cfg()
     fixtures = gen_fixtures.generate()
-    go_bin = args.go_bin or build_go_render()
-    rust_bin = args.rust_bin or build_rust_render()
+    widths = [int(w) for w in args.widths.split(",")] if args.widths else [args.width, 120]
+    widths = sorted(set(widths))
+    cfg0 = benchlib.load_regression_cfg()
+    try:
+        go_bin = args.go_bin or build_go_render()
+        rust_bin = args.rust_bin or build_rust_render()
+    except Exception as exc:
+        envelope = benchlib.collect_envelope("equivalence", {"widths": widths})
+        all_series = [benchlib.series(
+            "B", "markdown", f"equivalence_{name}_w{widths[0]}", "equivalence",
+            "equivalence_verdict", "substring_tiers", "verdict", [],
+            {**cfg0, "min_reps_ok": 1},
+            failure={"reason": f"renderer_build_failed: {exc}"})
+            for name in fixtures]
+        out_path = args.out or os.path.join(benchlib.ROOT, "results", "history", f"equivalence-{envelope['started_at_utc'].replace(':', '')}.json")
+        benchlib.write_result(envelope, all_series, out_path)
+        print(f"renderer build failed, wrote {out_path}: {exc}", file=sys.stderr)
+        return 1
 
     config = {
-        "width": args.width,
-        "go_bin": benchlib.binary_sha(go_bin) if hasattr(benchlib, "binary_sha") else go_bin,
-        "rust_bin": rust_bin,
+        "widths": widths,
+        "go_bin_sha256": benchlib.sha256_file(go_bin),
+        "rust_bin_sha256": benchlib.sha256_file(rust_bin),
         "fixtures": {k: {"bytes": v["bytes"],
                          "sha256": benchlib.sha256_file(v["path"])}
                      for k, v in fixtures.items()},
@@ -116,15 +134,16 @@ def main():
     }
     envelope = benchlib.collect_envelope("equivalence", config)
     all_series = []
-    for name, info in fixtures.items():
+    for width in widths:
+     for name, info in fixtures.items():
         with open(info["path"], "rb") as f:
             data = f.read()
         try:
-            go_out = run_renderer([go_bin], data, args.width)
-            rust_out = run_renderer([rust_bin], data, args.width)
+            go_out = run_renderer([go_bin], data, width)
+            rust_out = run_renderer([rust_bin], data, width)
         except Exception as exc:
             all_series.append(benchlib.series(
-                "B", "markdown", f"equivalence_{name}", "equivalence",
+                "B", "markdown", f"equivalence_{name}_w{width}", "equivalence",
                 "equivalence_verdict", "substring_tiers", "verdict", [],
                 {**cfg, "min_reps_ok": 1},
                 failure={"reason": f"renderer_failed: {exc}"}))
@@ -145,7 +164,7 @@ def main():
             notes["first_diff"] = first_diff(normalize_text(go_out),
                                              normalize_text(rust_out))
         rec = benchlib.series(
-            "B", "markdown", f"equivalence_{name}", "equivalence",
+            "B", "markdown", f"equivalence_{name}_w{width}", "equivalence",
             "equivalence_verdict", "substring_tiers", "verdict",
             status_vals, {**cfg, "min_reps_ok": 1}, notes=notes)
         if not tiers["collapsed_equal"]:

@@ -1,75 +1,320 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "crush-bench result file",
-  "description": "One file per benchmark run. Raw reps are always preserved; non-ok series carry null stats (never zero). See docs/methodology.md for semantics.",
+  "description": "One file per benchmark run. Raw reps are always preserved; non-ok series carry null stats (never zero).",
   "type": "object",
-  "required": ["envelope", "series"],
+  "required": [
+    "envelope",
+    "series"
+  ],
   "properties": {
     "envelope": {
       "type": "object",
-      "required": ["schema_version", "run_id", "kind", "started_at_utc", "git", "machine", "toolchain", "config"],
+      "required": [
+        "schema_version",
+        "run_id",
+        "kind",
+        "started_at_utc",
+        "git",
+        "machine",
+        "toolchain",
+        "config"
+      ],
       "properties": {
-        "schema_version": {"const": 1},
-        "run_id": {"type": "string"},
-        "kind": {"enum": ["app", "component", "equivalence"]},
-        "started_at_utc": {"type": "string"},
+        "schema_version": {
+          "const": 1
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "app",
+            "component",
+            "equivalence"
+          ]
+        },
+        "started_at_utc": {
+          "type": "string"
+        },
         "git": {
           "type": "object",
           "properties": {
-            "bench_repo": {"type": "object"},
-            "upstream": {"type": "object", "properties": {"repo": {}, "ref": {}, "sha": {"type": ["string", "null"]}}},
-            "fork": {"type": "object", "properties": {"repo": {}, "ref": {}, "sha": {"type": ["string", "null"]}}}
+            "bench_repo": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "sha": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "ref": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "upstream": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "sha": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "ref": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "fork": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "sha": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "ref": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
           }
         },
         "machine": {
           "type": "object",
-          "required": ["runner_label", "arch"],
+          "required": [
+            "runner_label",
+            "arch"
+          ],
           "properties": {
-            "runner_label": {"type": "string"},
-            "runner_os": {"type": ["string", "null"]},
-            "image_os": {"type": ["string", "null"]},
-            "os": {"type": "string"},
-            "kernel": {"type": "string"},
-            "arch": {"type": "string"},
-            "cpu_model": {"type": ["string", "null"]},
-            "cpu_cores": {"type": ["integer", "null"]},
-            "ram_bytes": {"type": ["integer", "null"]}
+            "runner_label": {
+              "type": "string"
+            },
+            "runner_os": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "image_os": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "os": {
+              "type": "string"
+            },
+            "kernel": {
+              "type": "string"
+            },
+            "arch": {
+              "type": "string"
+            },
+            "cpu_model": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cpu_cores": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "ram_bytes": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
           }
         },
-        "toolchain": {"type": "object"},
-        "config": {"type": "object"}
+        "toolchain": {
+          "type": "object"
+        },
+        "config": {
+          "type": "object"
+        }
       }
     },
     "series": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["track", "component", "scenario_id", "stage", "metric_kind", "instrument", "unit", "status"],
+        "required": [
+          "track",
+          "component",
+          "scenario_id",
+          "stage",
+          "metric_kind",
+          "instrument",
+          "unit",
+          "status",
+          "stats"
+        ],
         "properties": {
-          "track": {"enum": ["A", "B"]},
-          "component": {"type": "string"},
-          "scenario_id": {"type": "string"},
-          "stage": {"enum": ["process", "rendering", "full_render", "binary", "equivalence"]},
-          "metric_kind": {"enum": ["wall_time_ms", "cpu_time_ms", "peak_rss_kib", "alloc_bytes_per_op", "allocs_per_op", "binary_size_bytes", "equivalence_verdict"]},
-          "instrument": {"enum": ["testing.B", "criterion", "wait4_rusage", "http_poll", "proc_status_VmRSS", "sigterm_to_exit", "pty_first_output", "substring_tiers"]},
-          "unit": {"type": "string"},
-          "status": {"enum": ["ok", "build_failure", "bench_failure", "missing_measurement", "equivalence_failure", "invalid_run"]},
-          "stats": {
-            "type": ["object", "null"],
-            "properties": {
-              "n": {"type": "integer"},
-              "median": {"type": "number"},
-              "mean": {"type": "number"},
-              "p95": {"type": ["number", "null"]},
-              "min": {"type": "number"},
-              "max": {"type": "number"},
-              "stdev": {"type": ["number", "null"]},
-              "raw_values": {"type": "array", "items": {"type": "number"}},
-              "quantile_method": {"const": "type7_linear"}
-            }
+          "track": {
+            "enum": [
+              "A",
+              "B"
+            ]
           },
-          "failure": {"type": "object"},
-          "notes": {"type": "object"}
+          "component": {
+            "type": "string"
+          },
+          "scenario_id": {
+            "type": "string"
+          },
+          "stage": {
+            "enum": [
+              "process",
+              "rendering",
+              "full_render",
+              "binary",
+              "equivalence"
+            ]
+          },
+          "metric_kind": {
+            "enum": [
+              "wall_time_ms",
+              "cpu_time_ms",
+              "peak_rss_kib",
+              "alloc_bytes_per_op",
+              "allocs_per_op",
+              "binary_size_bytes",
+              "equivalence_verdict",
+              "instant_rss_kib"
+            ]
+          },
+          "instrument": {
+            "enum": [
+              "testing.B",
+              "criterion",
+              "wait4_rusage",
+              "http_poll",
+              "proc_status_VmRSS",
+              "sigterm_to_exit",
+              "pty_first_output",
+              "substring_tiers",
+              "proc_status_VmRSS_group"
+            ]
+          },
+          "unit": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "build_failure",
+              "bench_failure",
+              "missing_measurement",
+              "equivalence_failure",
+              "invalid_run"
+            ]
+          },
+          "stats": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "n": {
+                "type": "integer"
+              },
+              "median": {
+                "type": "number"
+              },
+              "mean": {
+                "type": "number"
+              },
+              "p95": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              },
+              "stdev": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "raw_values": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "quantile_method": {
+                "const": "type7_linear"
+              },
+              "cv": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "flagged_outliers": {
+                "type": "array"
+              }
+            },
+            "required": [
+              "n",
+              "median",
+              "mean",
+              "p95",
+              "min",
+              "max",
+              "stdev",
+              "raw_values",
+              "quantile_method"
+            ]
+          },
+          "failure": {
+            "type": "object"
+          },
+          "notes": {
+            "type": "object"
+          }
         }
       }
     }

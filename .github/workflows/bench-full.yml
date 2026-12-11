@@ -42,7 +42,38 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  resolve:
+    name: Resolve refs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      upstream_sha: ${{ steps.r.outputs.upstream_sha }}
+      fork_sha: ${{ steps.r.outputs.fork_sha }}
+      upstream_short: ${{ steps.r.outputs.upstream_short }}
+      fork_short: ${{ steps.r.outputs.fork_short }}
+    steps:
+      - id: r
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPSTREAM_REF: ${{ inputs.upstream_ref || 'main' }}
+          FORK_REF: ${{ inputs.fork_ref || 'main' }}
+        run: |
+          get_sha() {
+            for i in 1 2 3; do
+              sha=$(gh api "repos/$1/commits/$2" --jq .sha 2>/dev/null) && [ -n "$sha" ] && { echo "$sha"; return 0; }
+              sleep 5
+            done
+            return 1
+          }
+          UP_SHA=$(get_sha charmbracelet/crush "$UPSTREAM_REF")
+          FK_SHA=$(get_sha dunecache/crush "$FORK_REF")
+          echo "upstream_sha=$UP_SHA" >> "$GITHUB_OUTPUT"
+          echo "fork_sha=$FK_SHA" >> "$GITHUB_OUTPUT"
+          echo "upstream_short=${UP_SHA:0:12}" >> "$GITHUB_OUTPUT"
+          echo "fork_short=${FK_SHA:0:12}" >> "$GITHUB_OUTPUT"
+
   bench:
+    needs: resolve
     name: Full suite (${{ matrix.arch }})
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 300
@@ -59,29 +90,16 @@ jobs:
       GOEXPERIMENT: greenteagc
       GOFLAGS: -mod=readonly
     steps:
-      - name: Resolve upstream/fork SHAs
-        id: resolve
-        env:
-          GH_TOKEN: ${{ github.token }}
-          UPSTREAM_REF: ${{ inputs.upstream_ref || 'main' }}
-          FORK_REF: ${{ inputs.fork_ref || 'main' }}
-        run: |
-          UP_SHA=$(gh api "repos/charmbracelet/crush/commits/$UPSTREAM_REF" --jq .sha)
-          FK_SHA=$(gh api "repos/dunecache/crush/commits/$FORK_REF" --jq .sha)
-          echo "upstream_sha=$UP_SHA" >> "$GITHUB_OUTPUT"
-          echo "fork_sha=$FK_SHA" >> "$GITHUB_OUTPUT"
-          echo "upstream_short=${UP_SHA:0:12}" >> "$GITHUB_OUTPUT"
-          echo "fork_short=${FK_SHA:0:12}" >> "$GITHUB_OUTPUT"
-
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: bench
           fetch-depth: 1
+          persist-credentials: false
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: charmbracelet/crush
-          ref: ${{ steps.resolve.outputs.upstream_sha }}
+          ref: ${{ needs.resolve.outputs.upstream_sha }}
           path: upstream
           fetch-depth: 1
           persist-credentials: false
@@ -89,7 +107,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: dunecache/crush
-          ref: ${{ steps.resolve.outputs.fork_sha }}
+          ref: ${{ needs.resolve.outputs.fork_sha }}
           path: fork
           fetch-depth: 1
           persist-credentials: false
@@ -104,6 +122,8 @@ jobs:
             bench/experiments/render/go/go.sum
 
       - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          toolchain: "1.99.1"
       - uses: Swatinem/rust-cache@e9d7b9f1e587218970671bac74e5511ed9506e6a # v2
         with:
           workspaces: bench/experiments/render/rust
@@ -118,15 +138,15 @@ jobs:
             go version; rustc --version; cargo --version
             grep -m1 'model name' /proc/cpuinfo || true
             lscpu | grep -E 'Model name|CPU\(s\)|Architecture' || true
-            echo "upstream_sha=${{ steps.resolve.outputs.upstream_sha }}"
-            echo "fork_sha=${{ steps.resolve.outputs.fork_sha }}"
+            echo "upstream_sha=${{ needs.resolve.outputs.upstream_sha }}"
+            echo "fork_sha=${{ needs.resolve.outputs.fork_sha }}"
           } | tee "results/specs-${{ matrix.arch }}.txt"
 
       - name: Build both binaries (identical flags)
         working-directory: bench
         env:
-          UP_SHA: ${{ steps.resolve.outputs.upstream_sha }}
-          FK_SHA: ${{ steps.resolve.outputs.fork_sha }}
+          UP_SHA: ${{ needs.resolve.outputs.upstream_sha }}
+          FK_SHA: ${{ needs.resolve.outputs.fork_sha }}
         run: |
           VERSION=${UP_SHA:0:12} bash scripts/build_app.sh "$GITHUB_WORKSPACE/upstream" "$GITHUB_WORKSPACE/results/crush-upstream"
           VERSION=${FK_SHA:0:12} bash scripts/build_app.sh "$GITHUB_WORKSPACE/fork" "$GITHUB_WORKSPACE/results/crush-fork"
@@ -155,15 +175,14 @@ jobs:
           python3 scripts/run_components.py --profile full \
             --out "results/history/components-full-${{ matrix.arch }}.json"
 
-      - name: Compare vs latest committed baseline (same arch)
+      - name: Compare vs latest committed baseline (same arch, gated)
         working-directory: bench
-        continue-on-error: true
         run: |
-          BASE=$(ls -t results/history/app-full-${{ matrix.arch }}-*.json 2>/dev/null | grep -v 'app-full-${{ matrix.arch }}.json' | head -1 || true)
+          NOW=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          BASE=$(python3 scripts/baseline.py results/history 'app-full-${{ matrix.arch }}-*.json' ${{ matrix.arch }} full "$NOW")
           if [ -n "$BASE" ]; then
             python3 scripts/compare.py "$BASE" "results/history/app-full-${{ matrix.arch }}.json" \
-              --out "results/compare-app-${{ matrix.arch }}.md" || true
-            cat "results/compare-app-${{ matrix.arch }}.md" >> "$GITHUB_STEP_SUMMARY" || true
+              --out "results/compare-app-${{ matrix.arch }}.md" | tee -a "$GITHUB_STEP_SUMMARY"
           else
             echo "No committed baseline for ${{ matrix.arch }} yet; skipping compare." >> "$GITHUB_STEP_SUMMARY"
           fi
@@ -175,8 +194,11 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: bench-${{ matrix.arch }}-up${{ steps.resolve.outputs.upstream_short }}-fk${{ steps.resolve.outputs.fork_short }}-run${{ github.run_id }}
-          path: results/
+          name: bench-${{ matrix.arch }}-up${{ needs.resolve.outputs.upstream_short }}-fk${{ needs.resolve.outputs.fork_short }}-run${{ github.run_id }}
+          path: |
+            results/
+            !results/crush-upstream
+            !results/crush-fork
           retention-days: 30
 
       - name: Assert Crush trees unmodified
@@ -188,7 +210,7 @@ jobs:
   commit-history:
     name: Commit history + dashboard
     needs: bench
-    if: ${{ inputs.commit_history && github.ref == 'refs/heads/main' }}
+    if: ${{ (inputs.commit_history || github.event_name == 'schedule') && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -218,5 +240,7 @@ jobs:
             echo "No history changes to commit."
           else
             git commit -m "bench: record full-suite results (run ${{ github.run_id }}) [skip ci]"
-            git push
+            for i in 1 2 3; do
+              git fetch origin main && git rebase origin/main && git push && break || sleep 10
+            done
           fi

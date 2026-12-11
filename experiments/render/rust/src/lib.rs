@@ -21,10 +21,35 @@ pub fn segs_to_ansi(segs: &[(Style, &str)], out: &mut String) {
     }
 }
 
+fn visible_len(s: &str) -> usize {
+    let mut n = 0usize;
+    let mut chars = s.chars();
+    while let Some(c) = chars.next() {
+        if c == '\x1b' {
+            match chars.next() {
+                Some('[') => {
+                    for c2 in chars.by_ref() {
+                        if c2.is_ascii_alphabetic() { break; }
+                    }
+                }
+                Some(']') => {
+                    for c2 in chars.by_ref() {
+                        if c2 == '\x07' { break; }
+                    }
+                }
+                _ => {}
+            }
+            continue;
+        }
+        n += 1;
+    }
+    n
+}
+
 fn wrap_text(text: &str, width: usize, out: &mut String) {
     let mut col = 0usize;
     for word in text.split_whitespace() {
-        let wl = word.chars().count();
+        let wl = visible_len(word);
         if col > 0 && col + 1 + wl > width {
             out.push('\n');
             col = 0;
@@ -53,13 +78,22 @@ pub fn render_parse_only(md: &str) -> String {
 }
 
 /// Full from-scratch render: parse + syntect-highlight every fenced line.
+fn syntax_for<'a>(ss: &'a SyntaxSet, info: &str) -> &'a syntect::parsing::SyntaxReference {
+    let token = info.split_whitespace().next().unwrap_or("go");
+    ss.find_syntax_by_token(token)
+        .or_else(|| ss.find_syntax_by_token("go"))
+        .unwrap_or_else(|| ss.find_syntax_plain_text())
+}
+
 pub fn render_fence_full(ss: &SyntaxSet, theme: &Theme, md: &str) -> String {
-    let syntax = ss.find_syntax_by_token("go").unwrap();
-    let mut hl = HighlightLines::new(syntax, theme);
+    let mut hl = HighlightLines::new(syntax_for(ss, "go"), theme);
     let mut out = String::with_capacity(md.len() * 4);
     let mut in_fence = false;
     for line in LinesWithEndings::from(md) {
         if line.starts_with("```") {
+            if !in_fence {
+                hl = HighlightLines::new(syntax_for(ss, line.trim_start_matches('`')), theme);
+            }
             in_fence = !in_fence;
             continue;
         }
@@ -81,14 +115,19 @@ pub fn render_e2e(ss: &SyntaxSet, theme: &Theme, md: &str, width: usize) -> Stri
     let mut in_fence = false;
     let mut hl: Option<HighlightLines> = None;
     let mut link_dest = String::new();
+    let mut link_text = String::new();
+    let mut link_depth = 0usize;
+    let mut image_dest = String::new();
+    let mut image_alt = String::new();
+    let mut in_image = false;
     let mut list_stack: Vec<Option<u64>> = Vec::new();
+    let mut pending_marker: Vec<Option<String>> = Vec::new();
     let opts = Options::ENABLE_TABLES | Options::ENABLE_STRIKETHROUGH | Options::ENABLE_TASKLISTS;
     for ev in Parser::new_ext(md, opts) {
         match ev {
             Event::Start(Tag::CodeBlock(kind)) => {
-                if matches!(kind, CodeBlockKind::Fenced(_)) {
-                    let syntax = ss.find_syntax_by_token("go").unwrap();
-                    hl = Some(HighlightLines::new(syntax, theme));
+                if let CodeBlockKind::Fenced(info) = kind {
+                    hl = Some(HighlightLines::new(syntax_for(ss, &info), theme));
                     in_fence = true;
                 }
             }
@@ -126,8 +165,22 @@ pub fn render_e2e(ss: &SyntaxSet, theme: &Theme, md: &str, width: usize) -> Stri
                     } else {
                         out.push_str(&t);
                     }
+                } else if in_image {
+                    image_alt.push_str(&t);
                 } else {
-                    buf.push_str(&t);
+                    if let Some(Some(m)) = pending_marker.last_mut() {
+                        let m = m.clone();
+                        buf.push_str(&m);
+                        *pending_marker.last_mut().unwrap() = None;
+                    }
+                    if link_depth > 0 {
+                        link_text.push_str(&t);
+                    }
+                    let mut text = t.replace(" www.", " http://www.");
+                    if text.starts_with("www.") {
+                        text = format!("http://{}", text);
+                    }
+                    buf.push_str(&text);
                 }
             }
             Event::SoftBreak => {
@@ -141,6 +194,11 @@ pub fn render_e2e(ss: &SyntaxSet, theme: &Theme, md: &str, width: usize) -> Stri
                 }
             }
             Event::Code(t) => {
+                if let Some(Some(m)) = pending_marker.last() {
+                    let m = m.clone();
+                    buf.push_str(&m);
+                    *pending_marker.last_mut().unwrap() = None;
+                }
                 buf.push_str(&format!("\x1b[36m{}\x1b[0m", t));
             }
             Event::Start(Tag::Strong) => buf.push_str("\x1b[1m"),
@@ -150,22 +208,87 @@ pub fn render_e2e(ss: &SyntaxSet, theme: &Theme, md: &str, width: usize) -> Stri
                 list_stack.pop();
             }
             Event::Start(Tag::Item) => {
-                match list_stack.last_mut() {
+                if !buf.trim().is_empty()
+                    && buf.chars().any(|c| !c.is_whitespace())
+                    && list_stack.len() > 1
+                {
+                    wrap_text(&buf, width, &mut out);
+                    buf.clear();
+                }
+                let prefix = match list_stack.last_mut() {
                     Some(Some(n)) => {
-                        buf.push_str(&format!("{}. ", n));
+                        let p = format!("{}. ", n);
                         *n += 1;
+                        p
                     }
-                    _ => buf.push_str("- "),
+                    _ => "- ".to_string(),
+                };
+                pending_marker.push(Some(prefix));
+            }
+            Event::End(TagEnd::Item) => {
+                pending_marker.pop();
+                if !buf.trim().is_empty() {
+                    wrap_text(&buf, width, &mut out);
+                    buf.clear();
                 }
             }
             Event::Start(Tag::Link { dest_url, .. }) => {
                 let _ = LinkType::Inline;
                 link_dest = dest_url.to_string();
+                link_text.clear();
+                link_depth += 1;
             }
             Event::End(TagEnd::Link) => {
-                if !link_dest.is_empty() {
+                link_depth = link_depth.saturating_sub(1);
+                if !link_dest.is_empty() && link_dest.trim() != link_text.trim() {
                     buf.push_str(&format!(" {}", link_dest));
-                    link_dest.clear();
+                }
+                link_dest.clear();
+                link_text.clear();
+            }
+            Event::TaskListMarker(checked) => {
+                if let Some(top) = pending_marker.last_mut() {
+                    *top = None;
+                }
+                buf.push_str(if checked { "[✓] " } else { "[ ] " });
+            }
+            Event::Start(Tag::Image { dest_url, .. }) => {
+                image_dest = dest_url.to_string();
+                image_alt.clear();
+                in_image = true;
+            }
+            Event::End(TagEnd::Image) => {
+                in_image = false;
+                if let Some(Some(m)) = pending_marker.last() {
+                    let m = m.clone();
+                    buf.push_str(&m);
+                    *pending_marker.last_mut().unwrap() = None;
+                }
+                buf.push_str(&format!("Image: {} → {}", image_alt.trim(), image_dest));
+                image_dest.clear();
+                image_alt.clear();
+            }
+            Event::Html(h) | Event::InlineHtml(h) => {
+                // Strip tags, keep text (glamour sanitizes HTML similarly via bluemonday).
+                let mut cur = String::new();
+                let mut in_tag = false;
+                for ch in h.chars() {
+                    match ch {
+                        '<' => in_tag = true,
+                        '>' => in_tag = false,
+                        _ => if !in_tag { cur.push(ch); }
+                    }
+                }
+                if in_fence {
+                    out.push_str(&cur);
+                } else {
+                    buf.push_str(&cur);
+                }
+            }
+            Event::End(TagEnd::TableHead) => {
+                if !buf.trim().is_empty() {
+                    wrap_text(&buf, width, &mut out);
+                    buf.clear();
                 }
             }
             Event::End(TagEnd::TableCell) => buf.push(' '),

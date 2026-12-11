@@ -58,16 +58,22 @@ def main(out_path=None):
     # group ok series by (runner,arch,track,component,scenario,metric)
     groups = {}
     gaps = []
+    verdicts = []
     for path, doc in docs:
         env = doc["envelope"]
         mach = (env["machine"].get("runner_label"), env["machine"].get("arch"))
+        prof = (env.get("config") or {}).get("profile", "")
         for s in doc["series"]:
-            key = (mach, s["track"], s["component"], s["scenario_id"], s["metric_kind"])
+            key = (mach, prof, s["track"], s["component"], s["scenario_id"],
+                   s["metric_kind"], s["instrument"])
+            if s["metric_kind"] == "equivalence_verdict":
+                verdicts.append((env["started_at_utc"], s["scenario_id"], s["status"]))
+                continue
             if s["status"] == "ok" and s.get("stats"):
                 groups.setdefault(key, []).append(
                     (env["started_at_utc"], s["stats"]["median"], s["unit"], path))
             else:
-                gaps.append((mach, s["track"], s["component"], s["scenario_id"],
+                gaps.append((mach, prof, s["track"], s["component"], s["scenario_id"],
                              s["metric_kind"], s["status"]))
 
     p_parts = ["<!doctype html><title>Crush performance dashboard</title>",
@@ -79,18 +85,24 @@ def main(out_path=None):
 
     for mach in sorted({k[0] for k in groups}, key=str):
         p_parts.append(f"<h2>Runner {html.escape(str(mach))}</h2>")
-        p_parts.append("<table><tr><th>Track</th><th>Component</th><th>Scenario</th>"
-                       "<th>Metric</th><th>Latest median</th><th>n</th><th>Trend</th></tr>")
+        p_parts.append("<table><tr><th>Profile</th><th>Track</th><th>Component</th><th>Scenario</th>"
+                       "<th>Metric</th><th>Instrument</th><th>Latest median</th><th>files</th><th>Trend</th></tr>")
         for key in sorted(k for k in groups if k[0] == mach):
-            _, track, comp, scen, metric = key
+            _, prof, track, comp, scen, metric, instr = key
             rows = sorted(groups[key])
             latest = rows[-1]
             p_parts.append(
-                f"<tr><td>{html.escape(track)}</td><td>{html.escape(comp)}</td>"
-                f"<td>{html.escape(scen)}</td><td>{html.escape(metric)}</td>"
+                f"<tr><td>{html.escape(prof)}</td><td>{html.escape(track)}</td><td>{html.escape(comp)}</td>"
+                f"<td>{html.escape(scen)}</td><td>{html.escape(metric)}</td><td>{html.escape(instr)}</td>"
                 f"<td>{latest[1]:.4g} {html.escape(latest[2])}</td><td>{len(rows)}</td>"
                 f"<td>{sparkline([r[1] for r in rows])}</td></tr>")
         p_parts.append("</table>")
+
+    if verdicts:
+        p_parts.append("<h2>Equivalence verdicts (not numeric measurements)</h2><ul>")
+        for ts, scen, st in sorted(verdicts):
+            p_parts.append(f"<li>{html.escape(ts)} {html.escape(scen)}: {html.escape(st)}</li>")
+        p_parts.append("</ul>")
 
     if gaps:
         p_parts.append("<h2>Coverage gaps (never plotted as zero)</h2><ul>")

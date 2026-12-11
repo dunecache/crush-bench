@@ -84,23 +84,59 @@ fn main() { println!("hi"); }
 """
 
 
+def extensions():
+    return """# Extensions
+
+- [ ] unchecked task
+- [x] checked task
+- parent item
+  - nested child one
+  - nested child two
+
+Some **bold**, ~~struck~~ text, a bare www.example.com link, and
+<https://example.com/autolink> inline. Plus <b>inline html</b> here.
+
+![alt text](https://example.com/img.png)
+
+<div class="x">raw html block text</div>
+
+| A | B |
+|---|---|
+| 1 | 2 |
+| 3 | 4 |
+| 5 | 6 |
+
+Unicode: cafe\u0301 \u2014 na\u00efve \u2026 emoji \U0001f980\U0001f525 CJK \u4e2d\u6587\u30c6\u30b9\u30c8 and averylongtokenwithoutanyspaces____________________end.
+"""
+
+
 FIXTURES = {
     "prose": prose,
     "fence": fence,
     "list": list_fixture,
     "mixed": mixed,
     "small": small,
+    "extensions": extensions,
 }
 
 
 def generate(out_dir=OUT_DIR):
+    """Write fixtures only when missing or byte-identical. Drift vs a
+    committed fixture is an error, never a silent overwrite (reviewer m3)."""
     os.makedirs(out_dir, exist_ok=True)
     written = {}
     for name, fn in FIXTURES.items():
         path = os.path.join(out_dir, f"{name}.md")
         data = fn().encode()
-        with open(path, "wb") as f:
-            f.write(data)
+        if os.path.exists(path):
+            with open(path, "rb") as f:
+                if f.read() != data:
+                    raise ValueError(
+                        f"fixture {name}.md differs from committed bytes; "
+                        "refusing to overwrite (update generator + fixture together)")
+        else:
+            with open(path, "wb") as f:
+                f.write(data)
         written[name] = {"path": path, "bytes": len(data)}
     return written
 

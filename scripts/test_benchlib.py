@@ -56,10 +56,31 @@ def test_series_never_zero_fills():
     assert rec["raw_values"] == []
 
 
+def test_measure_process_rejects_nonzero():
+    r = benchlib.measure_process(["/bin/false"], warmup=0, reps=2)
+    assert r["failure"] is not None and r["reps"] == []
+    r = benchlib.measure_process(["/bin/false"], warmup=1, reps=2)
+    assert r["failure"] is not None
+    r = benchlib.measure_process(["/bin/true"], warmup=0, reps=2)
+    assert r["failure"] is None and len(r["reps"]) == 2
+
+
+def test_amdahl_direction():
+    import compare as cmp_mod
+    # 2x faster component at f=0.5 -> e2e speedup >1
+    assert cmp_mod.amdahl(0.5, 2.0) > 1.0
+    # 2x slower component -> e2e speedup <1
+    assert cmp_mod.amdahl(0.5, 0.5) < 1.0
+    assert cmp_mod.amdahl(0.0, 2.0) is None
+    assert cmp_mod.amdahl(1.5, 2.0) is None
+
+
 if __name__ == "__main__":
     test_quantile()
     test_outlier_flagging_preserves_values()
     test_status_taxonomy()
     test_go_bench_parse()
     test_series_never_zero_fills()
+    test_measure_process_rejects_nonzero()
+    test_amdahl_direction()
     print("benchlib tests ok")

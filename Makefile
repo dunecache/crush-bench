@@ -15,18 +15,16 @@ fixtures:
 	$(PYTHON) scripts/gen_fixtures.py
 
 equivalence:
-	$(PYTHON) scripts/equivalence.py
+	$(PYTHON) scripts/equivalence.py --out results/history/local-equivalence.json
 
-components-light:
-	$(PYTHON) scripts/run_components.py --profile light --out results/history/local-components-light.json
+components-light: equivalence
+	$(PYTHON) scripts/run_components.py --profile light --equivalence-result results/history/local-equivalence.json --out results/history/local-components-light.json
 
-components-full:
-	$(PYTHON) scripts/run_components.py --profile full --out results/history/local-components-full.json
+components-full: equivalence
+	$(PYTHON) scripts/run_components.py --profile full --equivalence-result results/history/local-equivalence.json --out results/history/local-components-full.json
 
 clone:
-	@mkdir -p .src
-	@test -d $(UPSTREAM_DIR)/.git || git clone --filter=blob:none https://github.com/charmbracelet/crush.git $(UPSTREAM_DIR)
-	@test -d $(FORK_DIR)/.git || git clone --filter=blob:none https://github.com/dunecache/crush.git $(FORK_DIR)
+	$(PYTHON) scripts/update_src.py all
 
 build-apps:
 	bash scripts/build_app.sh $(UPSTREAM_DIR) $(UPSTREAM_BIN)

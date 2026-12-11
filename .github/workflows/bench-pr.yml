@@ -35,6 +35,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 1
+          persist-credentials: false
 
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
@@ -43,9 +44,12 @@ jobs:
           cache-dependency-path: experiments/render/go/go.sum
 
       - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          toolchain: "1.99.1"
       - uses: Swatinem/rust-cache@e9d7b9f1e587218970671bac74e5511ed9506e6a # v2
         with:
           workspaces: experiments/render/rust
+          save-if: ${{ github.ref == 'refs/heads/main' }}
 
       - name: Tool tests
         run: |
@@ -63,16 +67,17 @@ jobs:
           python3 scripts/run_components.py --profile light \
             --out results/pr/components-light-amd64.json
 
-      - name: Compare vs latest committed baseline (warn-only)
+      - name: Compare vs latest committed light baseline (warn-only)
         continue-on-error: true
         run: |
-          BASE=$(ls -t results/history/components-full-amd64-*.json 2>/dev/null | head -1 || true)
+          NOW=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          BASE=$(python3 scripts/baseline.py results/history 'components-*.json' amd64 light "$NOW")
           if [ -n "$BASE" ]; then
             python3 scripts/compare.py "$BASE" results/pr/components-light-amd64.json \
               --out results/pr/compare.md || true
             cat results/pr/compare.md >> "$GITHUB_STEP_SUMMARY" || true
           else
-            echo "No committed amd64 baseline yet; skipping compare (not a pass/fail)." >> "$GITHUB_STEP_SUMMARY"
+            echo "No committed light-profile amd64 baseline yet; skipping compare (not a pass/fail). Full-profile baselines are never compared against light runs." >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

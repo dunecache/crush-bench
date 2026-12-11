@@ -82,11 +82,17 @@ jobs:
           UP_SHA: ${{ needs.resolve.outputs.upstream_sha }}
           FK_SHA: ${{ needs.resolve.outputs.fork_sha }}
         run: |
+          COUNT=0
           for f in downloaded/*/results/history/*.json; do
             [ -f "$f" ] || continue
             base=$(basename "$f" .json)
             cp "$f" "results/history/${base}-${{ github.run_id }}.json"
+            COUNT=$((COUNT+1))
           done
+          if [ "$COUNT" -eq 0 ]; then
+            echo "No history artifacts to record; refusing to update latest-track.json." >&2
+            exit 1
+          fi
           python3 - <<PY
           import json, os, datetime
           rec = {
@@ -107,5 +113,7 @@ jobs:
             echo "No tracking changes to commit."
           else
             git commit -m "bench: upstream tracking ${UP_SHA:0:12} vs fork ${FK_SHA:0:12} [skip ci]"
-            git push
+            for i in 1 2 3; do
+              git fetch origin main && git rebase origin/main && git push && break || sleep 10
+            done
           fi

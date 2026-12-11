@@ -1,0 +1,12 @@
+{
+  "pairs": [
+    {"go": "BenchmarkGlamourProse", "rust": "prose_e2e", "metric": "wall_time_ms", "boundary": "full_render paired"},
+    {"go": "BenchmarkGlamourFenceFull", "rust": "fence_e2e", "metric": "wall_time_ms", "boundary": "full_render paired"},
+    {"go": "BenchmarkGlamourList2000", "rust": "list_e2e", "metric": "wall_time_ms", "boundary": "full_render paired"},
+    {"go": "BenchmarkGlamourMixed", "rust": "mixed_e2e", "metric": "wall_time_ms", "boundary": "full_render paired"},
+    {"go": "BenchmarkGlamourFenceGrowth", "rust": "fence_growth_full_rerender", "metric": "wall_time_ms", "boundary": "growth, same quadratic algorithm"},
+    {"go": "BenchmarkGlamourFenceGrowth", "rust": "fence_growth_incremental", "metric": "wall_time_ms", "boundary": "growth, algorithm+language (labelled in output)"},
+    {"go": "BenchmarkGlamourProseGrowth", "rust": "prose_growth_full_rerender", "metric": "wall_time_ms", "boundary": "growth, same quadratic algorithm"},
+    {"go": "BenchmarkChromaHighlightFenceOnce", "rust": "fence_parse_highlight", "metric": "wall_time_ms", "boundary": "highlight-only (Go: interior lines tokenised; Rust: syntect scan)"}
+  ]
+}

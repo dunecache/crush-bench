@@ -34,6 +34,7 @@ GO_GROWTH = "BenchmarkGlamourFenceGrowth|BenchmarkGlamourProseGrowth"
 def clean_env():
     env = {k: v for k, v in os.environ.items() if k != "LD_PRELOAD"}
     env["CGO_ENABLED"] = "0"
+    env["GOEXPERIMENT"] = "greenteagc"
     return env
 
 
@@ -74,12 +75,28 @@ def go_bench_series(cfg, profile):
                         "B", "markdown-go", name, "full_render", metric,
                         "testing.B", unit, values, cfg,
                         notes={"benchtime": benchtime, "package": "."}))
+                else:
+                    series.append(benchlib.series(
+                        "B", "markdown-go", name, "full_render", metric,
+                        "testing.B", unit, [], {**cfg, "min_reps_ok": 1},
+                        failure={"reason": "metric_unavailable_in_bench_output"},
+                        notes={"benchtime": benchtime, "package": "."}))
     return series
+
+
+RUST_BENCH_IDS = [
+    "prose_parse_only", "prose_e2e", "fence_parse_highlight", "fence_e2e",
+    "list_e2e", "mixed_e2e", "fence_growth_full_rerender",
+    "fence_growth_incremental", "prose_growth_full_rerender",
+]
 
 
 def rust_bench_series(cfg, profile):
     series = []
     env = clean_env()
+    # Fresh output dir: never harvest stale estimates from previous runs (M13).
+    crit_dir = os.path.join(RUST_DIR, "target", "criterion")
+    subprocess.run(["rm", "-rf", crit_dir], capture_output=True)
     sample_size = "20" if profile == "light" else "50"
     bench_time = "2" if profile == "light" else "5"
     argv = ["cargo", "bench", "--bench", "render", "--locked",
@@ -103,29 +120,37 @@ def rust_bench_series(cfg, profile):
             "wall_time_ms", "criterion", "ms", [], {**cfg, "min_reps_ok": 1},
             failure={"reason": f"runner_error: {exc}"})]
 
-    estimates = glob.glob(os.path.join(
-        RUST_DIR, "target", "criterion", "*", "new", "estimates.json"))
-    for path in estimates:
-        bench_id = path.split(os.sep)[-3]
-        with open(path) as f:
-            est = json.load(f)
-        median_s = est.get("median", {}).get("point_estimate")
-        mean_s = est.get("mean", {}).get("point_estimate")
-        if median_s is None:
+    for bench_id in sorted(RUST_BENCH_IDS):
+        sample_path = os.path.join(crit_dir, bench_id, "new", "sample.json")
+        est_path = os.path.join(crit_dir, bench_id, "new", "estimates.json")
+        notes = {"sample_size_requested": int(sample_size),
+                 "instrument_detail": "criterion per-sample times / iters from sample.json"}
+        if os.path.exists(est_path):
+            try:
+                with open(est_path) as f:
+                    est = json.load(f)
+                if est.get("median", {}).get("point_estimate") is not None:
+                    notes["criterion_median_ms"] = est["median"]["point_estimate"] * 1000.0
+                if est.get("mean", {}).get("point_estimate") is not None:
+                    notes["criterion_mean_ms"] = est["mean"]["point_estimate"] * 1000.0
+            except Exception:
+                pass
+        if not os.path.exists(sample_path):
+            series.append(benchlib.series(
+                "B", "markdown-rust", bench_id, "full_render", "wall_time_ms",
+                "criterion", "ms", [], {**cfg, "min_reps_ok": 1},
+                failure={"reason": "criterion_samples_missing"}, notes=notes))
             continue
-        # Criterion aggregates raw samples internally; we record its
-        # median/mean point estimates as the series values (n = sample size
-        # requested). Raw per-iteration samples are not exported by
-        # criterion 0.5 estimates.json — noted in methodology.
-        values = [median_s * 1000.0]
-        sub_cfg = {**cfg, "min_reps_ok": 1}
+        with open(sample_path) as f:
+            sample = json.load(f)
+        times = sample.get("times") or []
+        iters = sample.get("iters") or []
+        # Per-iteration wall time per sample (ms). For iter_custom growth
+        # benches this is the whole-growth time per iteration — correct.
+        values = [t / i * 1000.0 for t, i in zip(times, iters) if i and i > 0]
         series.append(benchlib.series(
             "B", "markdown-rust", bench_id, "full_render", "wall_time_ms",
-            "criterion", "ms", values, sub_cfg,
-            notes={"criterion_median_ms": median_s * 1000.0,
-                   "criterion_mean_ms": (mean_s * 1000.0 if mean_s else None),
-                   "sample_size_requested": int(sample_size),
-                   "raw_samples": "not_exported_by_criterion_estimates"}))
+            "criterion", "ms", values, cfg, notes=notes))
     return series
 
 
@@ -133,35 +158,47 @@ def footprint_series(cfg, go_noop, rust_bin, reps):
     series = []
     for label, argv in (("markdown-go", [go_noop]),
                         ("markdown-rust", [rust_bin, "noop"])):
-        if not os.path.exists(argv[0]):
+        if not argv[0] or not os.path.exists(argv[0]):
             series.append(benchlib.series(
                 "B", label, "noop_footprint", "binary", "peak_rss_kib",
                 "wait4_rusage", "KiB", [], {**cfg, "min_reps_ok": 1},
                 failure={"reason": "binary_not_built"}))
             continue
         r = benchlib.measure_process(argv, warmup=1, reps=reps)
+        fail = None
+        if r["failure"] is not None:
+            fail = {"reason": "process_failed_or_timeout", "detail": str(r["failure"])}
+        partial = len(r["reps"]) < reps
         for metric, key, unit in (("wall_time_ms", "wall_ms", "ms"),
                                   ("peak_rss_kib", "peak_rss_kib", "KiB")):
             values = [rep[key] for rep in r["reps"]]
             series.append(benchlib.series(
                 "B", label, "noop_footprint", "binary", metric,
-                "wait4_rusage", unit, values, cfg,
+                "wait4_rusage", unit, values, cfg, failure=fail,
                 notes={"size_bytes": os.path.getsize(argv[0]),
-                       "sha256": benchlib.sha256_file(argv[0])}))
+                       "sha256": benchlib.sha256_file(argv[0]),
+                       "partial_reps": partial}))
     return series
 
 
 def build_noops():
     env = clean_env()
-    go_out = os.path.join(ROOT, "build", "noop-go")
-    os.makedirs(os.path.dirname(go_out), exist_ok=True)
-    subprocess.run(["go", "build", "-o", go_out, "./cmd/noop"],
-                   cwd=GO_DIR, env=env, check=True,
-                   capture_output=True, text=True)
-    subprocess.run(["cargo", "build", "--release", "--bin", "render"],
-                   cwd=RUST_DIR, env=env, check=True,
-                   capture_output=True, text=True)
-    rust_bin = os.path.join(RUST_DIR, "target", "release", "render")
+    go_out, rust_bin = None, None
+    try:
+        go_out = os.path.join(ROOT, "build", "noop-go")
+        os.makedirs(os.path.dirname(go_out), exist_ok=True)
+        subprocess.run(["go", "build", "-o", go_out, "./cmd/noop"],
+                       cwd=GO_DIR, env=env, check=True,
+                       capture_output=True, text=True)
+    except Exception as exc:
+        print(f"go noop build failed: {exc}", file=sys.stderr)
+    try:
+        subprocess.run(["cargo", "build", "--release", "--bin", "render"],
+                       cwd=RUST_DIR, env=env, check=True,
+                       capture_output=True, text=True)
+        rust_bin = os.path.join(RUST_DIR, "target", "release", "render")
+    except Exception as exc:
+        print(f"rust render build failed: {exc}", file=sys.stderr)
     return go_out, rust_bin
 
 
@@ -169,6 +206,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--profile", choices=["light", "full"], default="light")
+    ap.add_argument("--equivalence-result", default=None,
+                    help="equivalence result JSON; if any verdict is not ok, timing is refused")
     ap.add_argument("--skip-rust", action="store_true")
     ap.add_argument("--skip-go", action="store_true")
     args = ap.parse_args()
@@ -184,20 +223,31 @@ def main():
     }
     envelope = benchlib.collect_envelope("component", config)
 
+    if args.equivalence_result:
+        with open(args.equivalence_result) as f:
+            eq_doc = json.load(f)
+        bad = [x for x in eq_doc["series"] if x["status"] != "ok"]
+        config["equivalence_gate"] = "failed" if bad else "passed"
+        envelope["config"] = config
+        if bad:
+            all_series = [benchlib.series(
+                "B", "markdown", "component_suite", "full_render",
+                "wall_time_ms", "testing.B", "ms", [],
+                {**cfg, "min_reps_ok": 1},
+                failure={"reason": "equivalence_gate_failed_timing_refused",
+                         "failed_verdicts": [x["scenario_id"] for x in bad]})]
+            path = benchlib.write_result(envelope, all_series, args.out)
+            print(f"wrote {path}: equivalence gate failed, timing refused")
+            return
+
     all_series = []
     if not args.skip_go:
         all_series += go_bench_series(cfg, args.profile)
     if not args.skip_rust:
         all_series += rust_bench_series(cfg, args.profile)
-    try:
-        go_noop, rust_bin = build_noops()
-        all_series += footprint_series(cfg, go_noop, rust_bin,
-                                       reps=3 if args.profile == "light" else 7)
-    except Exception as exc:
-        all_series.append(benchlib.series(
-            "B", "markdown", "noop_footprint", "binary", "peak_rss_kib",
-            "wait4_rusage", "KiB", [], {**cfg, "min_reps_ok": 1},
-            failure={"reason": f"noop_build_failed: {exc}"}))
+    go_noop, rust_bin = build_noops()
+    all_series += footprint_series(cfg, go_noop, rust_bin,
+                                   reps=5 if args.profile == "light" else 7)
 
     path = benchlib.write_result(envelope, all_series, args.out)
     ok = sum(1 for s in all_series if s["status"] == "ok")

@@ -33,34 +33,58 @@ def sha256_bytes(data):
 
 def run_text(argv, env=None, timeout=60):
     try:
-        e = dict(os.environ)
+        e = {k: v for k, v in os.environ.items() if k != "LD_PRELOAD"}
         if env:
             e.update(env)
         r = subprocess.run(argv, capture_output=True, text=True,
                            timeout=timeout, env=e)
-        return (r.stdout + r.stderr).strip()
+        return r.stdout.strip()
     except Exception as exc:  # tool missing etc. -> recorded, never fatal
         return f"unavailable: {exc}"
 
 
 def git_info(path):
+    import re as _re
     if not path or not os.path.isdir(os.path.join(path, ".git")):
         return {"path": path, "sha": None, "ref": None}
     sha = run_text(["git", "-C", path, "rev-parse", "HEAD"])
     ref = run_text(["git", "-C", path, "rev-parse", "--abbrev-ref", "HEAD"])
-    return {"path": path, "sha": sha if len(sha) == 40 else None,
-            "ref": ref or None}
+    first = ref.splitlines()[0] if ref else ""
+    return {"path": path,
+            "sha": sha if _re.fullmatch(r"[0-9a-f]{40}", sha or "") else None,
+            "ref": first if first and " " not in first and len(first) < 200 else None}
 
 
 def cpu_model():
+    parts = []
     try:
         with open("/proc/cpuinfo") as f:
             for line in f:
-                if line.lower().startswith(("model name", "hardware", "cpu implementer")):
-                    return line.split(":", 1)[1].strip()
+                low = line.lower()
+                if low.startswith(("model name", "hardware", "cpu part", "cpu implementer")):
+                    v = line.split(":", 1)[1].strip()
+                    if v and v not in parts:
+                        parts.append(v)
     except OSError:
         pass
-    return platform.machine()
+    return " ".join(parts) if parts else platform.machine()
+
+
+def kernel_release():
+    out = run_text(["uname", "-r"])
+    return out.splitlines()[0] if out and not out.startswith("unavailable") else platform.release()
+
+
+def env_key(machine):
+    """Environment identity for valid comparisons. Cross-key ratios are invalid."""
+    return (
+        machine.get("runner_label"),
+        machine.get("arch"),
+        machine.get("cpu_model"),
+        machine.get("kernel"),
+        machine.get("image_os"),
+        machine.get("runner_os"),
+    )
 
 
 def total_ram_bytes():
@@ -76,8 +100,9 @@ def total_ram_bytes():
 
 def runner_label():
     if os.environ.get("GITHUB_ACTIONS") == "true":
-        return os.environ.get("RUNNER_NAME", "github-hosted")
-    if sys.platform.startswith("linux") and os.path.exists("/data/data/com.termux"):
+        # Runner class, not the instance name (which changes per job).
+        return f"{os.environ.get('RUNNER_OS', 'Linux')}-{platform.machine()}"
+    if sys.platform == "android" or os.path.exists("/data/data/com.termux"):
         return "termux-android"
     return platform.system().lower()
 
@@ -101,7 +126,7 @@ def collect_envelope(kind, config, upstream_dir=None, fork_dir=None):
             "runner_os": os.environ.get("RUNNER_OS", platform.system()),
             "image_os": os.environ.get("ImageOS"),
             "os": platform.system(),
-            "kernel": platform.release(),
+            "kernel": kernel_release(),
             "arch": platform.machine(),
             "cpu_model": cpu_model(),
             "cpu_cores": os.cpu_count(),
@@ -146,8 +171,8 @@ def summarize(values, flags):
         "p95": quantile(sv, 0.95),
         "min": sv[0],
         "max": sv[-1],
-        "stdev": statistics.pstdev(values) if len(values) > 1 else 0.0,
-        "cv": (statistics.pstdev(values) / mean) if len(values) > 1 and mean else None,
+        "stdev": statistics.stdev(values) if len(values) > 1 else 0.0,
+        "cv": (statistics.stdev(values) / mean) if len(values) > 1 and mean else None,
         "raw_values": values,
         "flagged_outliers": [
             {"index": i, "value": v, "reasons": flags.get(i, [])}
@@ -187,54 +212,116 @@ def status_for(values, cfg, exit_ok=True):
 
 
 def measure_process(argv, env=None, cwd=None, warmup=2, reps=7, timeout_s=120):
-    """Run argv warmup+reps times under fork/wait4. Returns per-rep dicts:
-    {wall_ms, cpu_ms, peak_rss_kib, exit_code} or a failure marker.
-    stdout/stderr of the child are discarded (DEVNULL) unless keep_output."""
+    """Run argv warmup+reps times; per-rep {wall_ms, cpu_ms, peak_rss_kib,
+    exit_code} from wait4 rusage of the child alone.
+
+    Spawns via posix_spawn (no Python fork: on Android a fork of the large
+    parent measurably inflates child wall/CPU). Non-zero exit in ANY rep
+    (warmup or timed) is a failure of the whole series — a crashing binary
+    must never be recorded as a fast success. Child stdout/stderr -> DEVNULL.
+    """
     full_env = {k: v for k, v in os.environ.items() if k != "LD_PRELOAD"}
     if env:
         full_env.update(env)
-    out = []
 
     def one():
+        devnull = os.open(os.devnull, os.O_WRONLY)
+        actions = [
+            (os.POSIX_SPAWN_OPEN, 0, os.devnull, os.O_RDONLY, 0),
+            (os.POSIX_SPAWN_DUP2, devnull, 1),
+            (os.POSIX_SPAWN_DUP2, devnull, 2),
+        ]
         start = time.perf_counter()
-        pid = os.fork()
-        if pid == 0:
-            devnull = os.open(os.devnull, os.O_WRONLY)
-            os.dup2(devnull, 1)
-            os.dup2(devnull, 2)
-            if cwd:
-                os.chdir(cwd)
+        try:
             try:
-                os.execve(argv[0], argv, full_env)
+                pid = os.posix_spawn(argv[0], argv, full_env, file_actions=actions, setsid=True)
+            except TypeError:
+                pid = os.posix_spawn(argv[0], argv, full_env, file_actions=actions)
+        except OSError:
+            try:
+                os.close(devnull)
             except OSError:
-                os._exit(127)
-        # parent: enforce timeout by polling waitpid WNOHANG
+                pass
+            return {"spawn_error": True, "exit_code": 127}
+        try:
+            os.close(devnull)
+        except OSError:
+            pass
+        # cwd for posix_spawn: chdir via env-independent path is unsupported in
+        # older Pythons; emulate by spawning `sh -c 'cd ...'` only when needed.
         deadline = start + timeout_s
         while True:
             done_pid, status, ru = os.wait4(pid, os.WNOHANG)
             if done_pid == pid:
                 break
             if time.perf_counter() > deadline:
-                os.kill(pid, 9)
+                try:
+                    os.killpg(pid, 9)
+                except OSError:
+                    try:
+                        os.kill(pid, 9)
+                    except OSError:
+                        pass
                 _, status, ru = os.wait4(pid, 0)
                 return {"timeout": True, "exit_code": -9}
-            time.sleep(0.005)
+            time.sleep(0.001)
         wall_ms = (time.perf_counter() - start) * 1000.0
-        exit_code = os.waitstatus_to_exitcode(status)
         return {
             "wall_ms": wall_ms,
             "cpu_ms": (ru.ru_utime + ru.ru_stime) * 1000.0,
             "peak_rss_kib": ru.ru_maxrss,
-            "exit_code": exit_code,
+            "exit_code": os.waitstatus_to_exitcode(status),
+        }
+
+    def run_one():
+        if cwd or not hasattr(os, "POSIX_SPAWN_OPEN"):
+            return one_cwd(argv, full_env, cwd or os.getcwd(), timeout_s)
+        return one()
+
+    def one_cwd(argv, env, cwd, timeout_s):
+        start = time.perf_counter()
+        pid = os.fork()
+        if pid == 0:
+            try:
+                devnull = os.open(os.devnull, os.O_WRONLY)
+                os.dup2(devnull, 1)
+                os.dup2(devnull, 2)
+                os.close(devnull)
+                os.chdir(cwd)
+            except OSError:
+                os._exit(127)
+            try:
+                os.execve(argv[0], argv, env)
+            except OSError:
+                os._exit(127)
+        deadline = start + timeout_s
+        while True:
+            done_pid, status, ru = os.wait4(pid, os.WNOHANG)
+            if done_pid == pid:
+                break
+            if time.perf_counter() > deadline:
+                try:
+                    os.kill(pid, 9)
+                except OSError:
+                    pass
+                _, status, ru = os.wait4(pid, 0)
+                return {"timeout": True, "exit_code": -9}
+            time.sleep(0.001)
+        return {
+            "wall_ms": (time.perf_counter() - start) * 1000.0,
+            "cpu_ms": (ru.ru_utime + ru.ru_stime) * 1000.0,
+            "peak_rss_kib": ru.ru_maxrss,
+            "exit_code": os.waitstatus_to_exitcode(status),
         }
 
     for _ in range(warmup):
-        r = one()
-        if r.get("timeout") or r.get("exit_code") != 0:
+        r = run_one()
+        if r.get("timeout") or r.get("spawn_error") or r.get("exit_code") != 0:
             return {"failure": r, "reps": []}
+    out = []
     for _ in range(reps):
-        r = one()
-        if r.get("timeout"):
+        r = run_one()
+        if r.get("timeout") or r.get("spawn_error") or r.get("exit_code") != 0:
             return {"failure": r, "reps": out}
         out.append(r)
     return {"failure": None, "reps": out}
@@ -243,7 +330,7 @@ def measure_process(argv, env=None, cwd=None, warmup=2, reps=7, timeout_s=120):
 def series(track, component, scenario_id, stage, metric_kind, instrument,
            unit, values, cfg, notes=None, failure=None):
     """Build one result series record. Non-ok series carry null stats."""
-    flags = flag_outliers(values) if values else {}
+    flags = flag_outliers(values, float(cfg.get("outlier_flag_iqr_factor", 1.5))) if values else {}
     st = status_for(values, cfg, exit_ok=failure is None)
     rec = {
         "track": track,

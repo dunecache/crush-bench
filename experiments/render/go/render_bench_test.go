@@ -147,7 +147,20 @@ func BenchmarkGoldmarkParseWalkProse(b *testing.B) {
 }
 
 func BenchmarkChromaHighlightFenceOnce(b *testing.B) {
-	code := fixture(b, "fence.md")
+	// Highlight-only boundary: fence interior lines only (matches the
+	// Rust fence_parse_highlight scenario; see config/scenario-map.json).
+	var interior []string
+	inFence := false
+	for _, ln := range strings.SplitAfter(fixture(b, "fence.md"), "\n") {
+		if strings.HasPrefix(ln, "```") {
+			inFence = !inFence
+			continue
+		}
+		if inFence {
+			interior = append(interior, ln)
+		}
+	}
+	code := strings.Join(interior, "")
 	lexer := lexers.Get("go")
 	style := styles.Get("monokai")
 	f := formatters.Get("terminal16m")
