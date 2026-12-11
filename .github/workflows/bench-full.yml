@@ -131,7 +131,10 @@ jobs:
             fork/supervisor
           save-if: ${{ github.ref == 'refs/heads/main' }}
 
-      - uses: arduino/setup-task@b91d5d2c96a56797b48ac1e0e89220bf64044611 # v2.0.0
+      - name: Install task (go-task, pinned)
+        run: |
+          go install github.com/go-task/task/v3/cmd/task@v3.49.1
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
 
       - name: Runner specs
         run: |

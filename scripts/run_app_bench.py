@@ -215,8 +215,10 @@ def server_probe(binary, dirs_label, env_extra=None):
     argv = [binary, "--data-dir", probe_td, "--cwd", proj,
             "server", "--host", f"http://127.0.0.1:{port}"]
     start = time.perf_counter()
+    err_path = os.path.join(probe_td, "server-stderr.log")
+    errf = open(err_path, "wb")
     proc = subprocess.Popen(argv, env=env, stdout=subprocess.DEVNULL,
-                            stderr=subprocess.DEVNULL, start_new_session=True)
+                            stderr=errf, start_new_session=True)
     try:
         deadline = start + 60
         while time.perf_counter() < deadline:
@@ -253,6 +255,20 @@ def server_probe(binary, dirs_label, env_extra=None):
     finally:
         if proc.poll() is None:
             proc.kill()
+    try:
+        errf.flush()
+        errf.close()
+    except Exception:
+        pass
+    try:
+        with open(err_path, errors="replace") as f:
+            data = f.read()
+        if data.strip():
+            res["stderr_tail"] = data[-1500:]
+    except OSError:
+        pass
+    if res["ready_ms"] is None:
+        res["exit_code"] = proc.poll()
     return res
 
 
@@ -306,6 +322,10 @@ def server_series(specs, dirs, cfg):
                 continue
             if r["ready_ms"] is None:
                 values[label]["failed_reps"] += 1
+                if r.get("stderr_tail"):
+                    values[label]["stderr_tail"] = r["stderr_tail"][-500:]
+                if r.get("exit_code") is not None:
+                    values[label]["exit_code"] = r["exit_code"]
                 continue
             values[label]["ready"].append(r["ready_ms"])
             if r["idle_rss_kib"] is not None:
@@ -320,6 +340,10 @@ def server_series(specs, dirs, cfg):
         notes = {"probe_reps": 2, "failed_reps": v["failed_reps"],
                  "execution_order": order_seq, "server_mode": label,
                  "warmup_extraction_spawn": label == "fork-rust"}
+        if v.get("stderr_tail"):
+            notes["stderr_tail"] = v["stderr_tail"]
+        if v.get("exit_code") is not None:
+            notes["exit_code"] = v["exit_code"]
         out.append(benchlib.series(
             "A", spec["component"], "server_readiness", "process",
             "wall_time_ms", "http_poll", "ms", v["ready"], probe_cfg, notes=notes))
