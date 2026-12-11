@@ -1,0 +1,10 @@
+{
+  "upstream": {
+    "repo": "https://github.com/charmbracelet/crush.git",
+    "ref": "main"
+  },
+  "fork": {
+    "repo": "https://github.com/dunecache/crush.git",
+    "ref": "origin/main"
+  }
+}

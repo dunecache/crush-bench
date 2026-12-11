@@ -1,0 +1,11 @@
+{
+  "microbench_ratio_fail": 1.10,
+  "microbench_ratio_warn": 1.03,
+  "process_wall_ratio_fail": 1.10,
+  "process_wall_ratio_warn": 1.05,
+  "peak_rss_ratio_warn": 1.05,
+  "peak_rss_abs_warn_bytes": 5242880,
+  "min_reps_ok": 5,
+  "outlier_flag_iqr_factor": 1.5,
+  "outlier_invalid_fraction": 0.10
+}

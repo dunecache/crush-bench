@@ -1,0 +1,8 @@
+.src/
+build/
+profiles/*.prof
+profiles/*.out
+__pycache__/
+*.pyc
+results/history/local-*.json
+target/

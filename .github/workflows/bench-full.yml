@@ -1,0 +1,222 @@
+name: bench-full
+
+# Full application + component suite. Manual, weekly scheduled, and
+# callable from upstream-tracking. Results are only comparable within
+# the same matrix cell (runner/arch) — never across cells.
+
+on:
+  workflow_dispatch:
+    inputs:
+      upstream_ref:
+        description: "Upstream ref (branch/tag/SHA)"
+        required: true
+        default: "main"
+      fork_ref:
+        description: "Fork ref (branch/tag/SHA)"
+        required: true
+        default: "main"
+      commit_history:
+        description: "Commit JSON results + dashboard back to main"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_call:
+    inputs:
+      upstream_ref:
+        required: true
+        type: string
+      fork_ref:
+        required: true
+        type: string
+      commit_history:
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bench-full
+  cancel-in-progress: false
+
+jobs:
+  bench:
+    name: Full suite (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    env:
+      CGO_ENABLED: "0"
+      GOEXPERIMENT: greenteagc
+      GOFLAGS: -mod=readonly
+    steps:
+      - name: Resolve upstream/fork SHAs
+        id: resolve
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPSTREAM_REF: ${{ inputs.upstream_ref || 'main' }}
+          FORK_REF: ${{ inputs.fork_ref || 'main' }}
+        run: |
+          UP_SHA=$(gh api "repos/charmbracelet/crush/commits/$UPSTREAM_REF" --jq .sha)
+          FK_SHA=$(gh api "repos/dunecache/crush/commits/$FORK_REF" --jq .sha)
+          echo "upstream_sha=$UP_SHA" >> "$GITHUB_OUTPUT"
+          echo "fork_sha=$FK_SHA" >> "$GITHUB_OUTPUT"
+          echo "upstream_short=${UP_SHA:0:12}" >> "$GITHUB_OUTPUT"
+          echo "fork_short=${FK_SHA:0:12}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: bench
+          fetch-depth: 1
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: charmbracelet/crush
+          ref: ${{ steps.resolve.outputs.upstream_sha }}
+          path: upstream
+          fetch-depth: 1
+          persist-credentials: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: dunecache/crush
+          ref: ${{ steps.resolve.outputs.fork_sha }}
+          path: fork
+          fetch-depth: 1
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27.4"
+          cache: true
+          cache-dependency-path: |
+            upstream/go.sum
+            fork/go.sum
+            bench/experiments/render/go/go.sum
+
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+      - uses: Swatinem/rust-cache@e9d7b9f1e587218970671bac74e5511ed9506e6a # v2
+        with:
+          workspaces: bench/experiments/render/rust
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+
+      - name: Runner specs
+        run: |
+          mkdir -p results
+          {
+            echo "runner=$RUNNER_NAME image=$ImageOS arch=$(uname -m)"
+            uname -a; nproc; free -h
+            go version; rustc --version; cargo --version
+            grep -m1 'model name' /proc/cpuinfo || true
+            lscpu | grep -E 'Model name|CPU\(s\)|Architecture' || true
+            echo "upstream_sha=${{ steps.resolve.outputs.upstream_sha }}"
+            echo "fork_sha=${{ steps.resolve.outputs.fork_sha }}"
+          } | tee "results/specs-${{ matrix.arch }}.txt"
+
+      - name: Build both binaries (identical flags)
+        working-directory: bench
+        env:
+          UP_SHA: ${{ steps.resolve.outputs.upstream_sha }}
+          FK_SHA: ${{ steps.resolve.outputs.fork_sha }}
+        run: |
+          VERSION=${UP_SHA:0:12} bash scripts/build_app.sh "$GITHUB_WORKSPACE/upstream" "$GITHUB_WORKSPACE/results/crush-upstream"
+          VERSION=${FK_SHA:0:12} bash scripts/build_app.sh "$GITHUB_WORKSPACE/fork" "$GITHUB_WORKSPACE/results/crush-fork"
+          ls -lh "$GITHUB_WORKSPACE/results"/crush-*
+
+      - name: Application benchmarks (upstream vs fork)
+        working-directory: bench
+        run: |
+          python3 scripts/run_app_bench.py \
+            --upstream-dir "$GITHUB_WORKSPACE/upstream" \
+            --fork-dir "$GITHUB_WORKSPACE/fork" \
+            --upstream-bin "$GITHUB_WORKSPACE/results/crush-upstream" \
+            --fork-bin "$GITHUB_WORKSPACE/results/crush-fork" \
+            --profile full \
+            --out "results/history/app-full-${{ matrix.arch }}.json"
+
+      - name: Equivalence gate (Go vs Rust renderer output)
+        working-directory: bench
+        run: |
+          python3 scripts/equivalence.py \
+            --out "results/history/equivalence-${{ matrix.arch }}.json"
+
+      - name: Component benchmarks (Go vs Rust markdown)
+        working-directory: bench
+        run: |
+          python3 scripts/run_components.py --profile full \
+            --out "results/history/components-full-${{ matrix.arch }}.json"
+
+      - name: Compare vs latest committed baseline (same arch)
+        working-directory: bench
+        continue-on-error: true
+        run: |
+          BASE=$(ls -t results/history/app-full-${{ matrix.arch }}-*.json 2>/dev/null | grep -v 'app-full-${{ matrix.arch }}.json' | head -1 || true)
+          if [ -n "$BASE" ]; then
+            python3 scripts/compare.py "$BASE" "results/history/app-full-${{ matrix.arch }}.json" \
+              --out "results/compare-app-${{ matrix.arch }}.md" || true
+            cat "results/compare-app-${{ matrix.arch }}.md" >> "$GITHUB_STEP_SUMMARY" || true
+          else
+            echo "No committed baseline for ${{ matrix.arch }} yet; skipping compare." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Regenerate dashboard
+        working-directory: bench
+        run: python3 scripts/report.py "results/dashboard-${{ matrix.arch }}.html"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: bench-${{ matrix.arch }}-up${{ steps.resolve.outputs.upstream_short }}-fk${{ steps.resolve.outputs.fork_short }}-run${{ github.run_id }}
+          path: results/
+          retention-days: 30
+
+      - name: Assert Crush trees unmodified
+        run: |
+          test -z "$(git -C "$GITHUB_WORKSPACE/upstream" status --porcelain)" || { echo "upstream tree modified"; exit 1; }
+          test -z "$(git -C "$GITHUB_WORKSPACE/fork" status --porcelain)" || { echo "fork tree modified"; exit 1; }
+          echo "Crush trees clean."
+
+  commit-history:
+    name: Commit history + dashboard
+    needs: bench
+    if: ${{ inputs.commit_history && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          pattern: bench-*-run${{ github.run_id }}
+          path: downloaded
+          merge-multiple: false
+
+      - name: Record results
+        run: |
+          for f in downloaded/*/results/history/*.json; do
+            [ -f "$f" ] || continue
+            base=$(basename "$f" .json)
+            cp "$f" "results/history/${base}-${{ github.run_id }}.json"
+          done
+          python3 scripts/report.py
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add results/history dashboard/index.html
+          if git diff --cached --quiet; then
+            echo "No history changes to commit."
+          else
+            git commit -m "bench: record full-suite results (run ${{ github.run_id }}) [skip ci]"
+            git push
+          fi

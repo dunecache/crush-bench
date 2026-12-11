@@ -1,0 +1,28 @@
+[package]
+name = "render-bench-rust"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "render"
+path = "src/main.rs"
+
+[dependencies]
+pulldown-cmark = "0.13"
+syntect = "5"
+
+[dev-dependencies]
+criterion = "0.5"
+
+[[bench]]
+name = "render"
+harness = false
+
+[profile.release]
+opt-level = 3
+
+[profile.bench]
+opt-level = 3
