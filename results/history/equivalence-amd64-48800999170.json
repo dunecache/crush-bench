@@ -1,0 +1,513 @@
+{
+ "envelope": {
+  "config": {
+   "extensions_note": "go=glamour(dark, goldmark default+GFM via glamour) rust=pulldown-cmark(options default in renderer)",
+   "fixtures": {
+    "extensions": {
+     "bytes": 506,
+     "sha256": "ed701df99e6788ef6edf66b588ea2d6f1d5510e28cdd35e02290b01a08512470"
+    },
+    "fence": {
+     "bytes": 50209,
+     "sha256": "395377031cf5a2c8c338154192505179db4b70941a6f44ac2df9ef1231358f21"
+    },
+    "list": {
+     "bytes": 116890,
+     "sha256": "a976725e0933ac7b3f8129333710401cf94989c938207eb97df5b7eb39758ca6"
+    },
+    "mixed": {
+     "bytes": 695,
+     "sha256": "bf175f2b58c90b46dcb4d32c65c1c3e76726791dd48a69cc1374da5851cb5c72"
+    },
+    "prose": {
+     "bytes": 147525,
+     "sha256": "c16057c38c8d9d3059be1f2b18a3b9cd41e8af36bcc919178c264e6a9fda9f94"
+    },
+    "small": {
+     "bytes": 134,
+     "sha256": "afbe8e805a97d7971daee6a1c05c4677b8499db42b7b2a785260a3e682ccaa85"
+    }
+   },
+   "go_bin_sha256": "879a3184e6e16fd7db91e6fd5ea44390414565227f44fc2ac04773ffa46d1767",
+   "rust_bin_sha256": "5409bea5af2941d298f873a2e3a2b5b2afb413d9808032c7dcc93d58809706ce",
+   "widths": [
+    80,
+    120
+   ]
+  },
+  "git": {
+   "bench_repo": {
+    "path": "/home/runner/work/crush-bench/crush-bench/bench",
+    "ref": "main",
+    "sha": "f3c9f21f2c6982cfda707daf9b57b8de075e45be"
+   },
+   "fork": {
+    "path": null,
+    "ref": null,
+    "sha": null
+   },
+   "upstream": {
+    "path": null,
+    "ref": null,
+    "sha": null
+   }
+  },
+  "kind": "equivalence",
+  "machine": {
+   "arch": "x86_64",
+   "cpu_cores": 4,
+   "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+   "image_os": "ubuntu24",
+   "kernel": "7.0.0-1018-aws",
+   "os": "Linux",
+   "ram_bytes": 16464273408,
+   "runner_label": "Linux-x86_64",
+   "runner_os": "Linux"
+  },
+  "run_id": "fd2c2854-93a9-4c3b-af86-fdba9e30eaff",
+  "schema_version": 1,
+  "started_at_utc": "2026-12-11T14:20:55Z",
+  "toolchain": {
+   "cargo_version": "cargo 1.99.1 (5f94df478 2026-08-27)",
+   "cgo_enabled": "0",
+   "go_version": "go version go1.27.4 linux/amd64",
+   "goexperiment": "greenteagc",
+   "python_version": "3.12.3",
+   "rustc_version": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+  }
+ },
+ "series": [
+  {
+   "component": "markdown",
+   "instrument": "substring_tiers",
+   "metric_kind": "equivalence_verdict",
+   "notes": {
+    "divergence": "D1_wrap_or_whitespace_only",
+    "tiers": {
+     "collapsed_equal": true,
+     "raw_equal": false,
+     "text_equal": false
+    }
+   },
+   "raw_values": [
+    1.0
+   ],
+   "scenario_id": "equivalence_prose_w80",
+   "stage": "equivalence",
+   "stats": {
+    "cv": null,
+    "flagged_outliers": [],
+    "max": 1.0,
+    "mean": 1.0,
+    "median": 1.0,
+    "min": 1.0,
+    "n": 1,
+    "p95": 1.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     1.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "verdict"
+  },
+  {
+   "component": "markdown",
+   "instrument": "substring_tiers",
+   "metric_kind": "equivalence_verdict",
+   "notes": {
+    "divergence": "D1_wrap_or_whitespace_only",
+    "tiers": {
+     "collapsed_equal": true,
+     "raw_equal": false,
+     "text_equal": false
+    }
+   },
+   "raw_values": [
+    1.0
+   ],
+   "scenario_id": "equivalence_fence_w80",
+   "stage": "equivalence",
+   "stats": {
+    "cv": null,
+    "flagged_outliers": [],
+    "max": 1.0,
+    "mean": 1.0,
+    "median": 1.0,
+    "min": 1.0,
+    "n": 1,
+    "p95": 1.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     1.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "verdict"
+  },
+  {
+   "component": "markdown",
+   "instrument": "substring_tiers",
+   "metric_kind": "equivalence_verdict",
+   "notes": {
+    "divergence": "D1_wrap_or_whitespace_only",
+    "tiers": {
+     "collapsed_equal": true,
+     "raw_equal": false,
+     "text_equal": false
+    }
+   },
+   "raw_values": [
+    1.0
+   ],
+   "scenario_id": "equivalence_list_w80",
+   "stage": "equivalence",
+   "stats": {
+    "cv": null,
+    "flagged_outliers": [],
+    "max": 1.0,
+    "mean": 1.0,
+    "median": 1.0,
+    "min": 1.0,
+    "n": 1,
+    "p95": 1.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     1.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "verdict"
+  },
+  {
+   "component": "markdown",
+   "instrument": "substring_tiers",
+   "metric_kind": "equivalence_verdict",
+   "notes": {
+    "divergence": "D1_wrap_or_whitespace_only",
+    "tiers": {
+     "collapsed_equal": true,
+     "raw_equal": false,
+     "text_equal": false
+    }
+   },
+   "raw_values": [
+    1.0
+   ],
+   "scenario_id": "equivalence_mixed_w80",
+   "stage": "equivalence",
+   "stats": {
+    "cv": null,
+    "flagged_outliers": [],
+    "max": 1.0,
+    "mean": 1.0,
+    "median": 1.0,
+    "min": 1.0,
+    "n": 1,
+    "p95": 1.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     1.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "verdict"
+  },
+  {
+   "component": "markdown",
+   "instrument": "substring_tiers",
+   "metric_kind": "equivalence_verdict",
+   "notes": {
+    "divergence": "D1_wrap_or_whitespace_only",
+    "tiers": {
+     "collapsed_equal": true,
+     "raw_equal": false,
+     "text_equal": false
+    }
+   },
+   "raw_values": [
+    1.0
+   ],
+   "scenario_id": "equivalence_small_w80",
+   "stage": "equivalence",
+   "stats": {
+    "cv": null,
+    "flagged_outliers": [],
+    "max": 1.0,
+    "mean": 1.0,
+    "median": 1.0,
+    "min": 1.0,
+    "n": 1,
+    "p95": 1.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     1.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "verdict"
+  },
+  {
+   "component": "markdown",
+   "instrument": "substring_tiers",
+   "metric_kind": "equivalence_verdict",
+   "notes": {
+    "divergence": "D1_wrap_or_whitespace_only",
+    "tiers": {
+     "collapsed_equal": true,
+     "raw_equal": false,
+     "text_equal": false
+    }
+   },
+   "raw_values": [
+    1.0
+   ],
+   "scenario_id": "equivalence_extensions_w80",
+   "stage": "equivalence",
+   "stats": {
+    "cv": null,
+    "flagged_outliers": [],
+    "max": 1.0,
+    "mean": 1.0,
+    "median": 1.0,
+    "min": 1.0,
+    "n": 1,
+    "p95": 1.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     1.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "verdict"
+  },
+  {
+   "component": "markdown",
+   "instrument": "substring_tiers",
+   "metric_kind": "equivalence_verdict",
+   "notes": {
+    "divergence": "D1_wrap_or_whitespace_only",
+    "tiers": {
+     "collapsed_equal": true,
+     "raw_equal": false,
+     "text_equal": false
+    }
+   },
+   "raw_values": [
+    1.0
+   ],
+   "scenario_id": "equivalence_prose_w120",
+   "stage": "equivalence",
+   "stats": {
+    "cv": null,
+    "flagged_outliers": [],
+    "max": 1.0,
+    "mean": 1.0,
+    "median": 1.0,
+    "min": 1.0,
+    "n": 1,
+    "p95": 1.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     1.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "verdict"
+  },
+  {
+   "component": "markdown",
+   "instrument": "substring_tiers",
+   "metric_kind": "equivalence_verdict",
+   "notes": {
+    "divergence": "D1_wrap_or_whitespace_only",
+    "tiers": {
+     "collapsed_equal": true,
+     "raw_equal": false,
+     "text_equal": false
+    }
+   },
+   "raw_values": [
+    1.0
+   ],
+   "scenario_id": "equivalence_fence_w120",
+   "stage": "equivalence",
+   "stats": {
+    "cv": null,
+    "flagged_outliers": [],
+    "max": 1.0,
+    "mean": 1.0,
+    "median": 1.0,
+    "min": 1.0,
+    "n": 1,
+    "p95": 1.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     1.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "verdict"
+  },
+  {
+   "component": "markdown",
+   "instrument": "substring_tiers",
+   "metric_kind": "equivalence_verdict",
+   "notes": {
+    "divergence": "D1_wrap_or_whitespace_only",
+    "tiers": {
+     "collapsed_equal": true,
+     "raw_equal": false,
+     "text_equal": false
+    }
+   },
+   "raw_values": [
+    1.0
+   ],
+   "scenario_id": "equivalence_list_w120",
+   "stage": "equivalence",
+   "stats": {
+    "cv": null,
+    "flagged_outliers": [],
+    "max": 1.0,
+    "mean": 1.0,
+    "median": 1.0,
+    "min": 1.0,
+    "n": 1,
+    "p95": 1.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     1.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "verdict"
+  },
+  {
+   "component": "markdown",
+   "instrument": "substring_tiers",
+   "metric_kind": "equivalence_verdict",
+   "notes": {
+    "divergence": "D1_wrap_or_whitespace_only",
+    "tiers": {
+     "collapsed_equal": true,
+     "raw_equal": false,
+     "text_equal": false
+    }
+   },
+   "raw_values": [
+    1.0
+   ],
+   "scenario_id": "equivalence_mixed_w120",
+   "stage": "equivalence",
+   "stats": {
+    "cv": null,
+    "flagged_outliers": [],
+    "max": 1.0,
+    "mean": 1.0,
+    "median": 1.0,
+    "min": 1.0,
+    "n": 1,
+    "p95": 1.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     1.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "verdict"
+  },
+  {
+   "component": "markdown",
+   "instrument": "substring_tiers",
+   "metric_kind": "equivalence_verdict",
+   "notes": {
+    "divergence": "D1_wrap_or_whitespace_only",
+    "tiers": {
+     "collapsed_equal": true,
+     "raw_equal": false,
+     "text_equal": false
+    }
+   },
+   "raw_values": [
+    1.0
+   ],
+   "scenario_id": "equivalence_small_w120",
+   "stage": "equivalence",
+   "stats": {
+    "cv": null,
+    "flagged_outliers": [],
+    "max": 1.0,
+    "mean": 1.0,
+    "median": 1.0,
+    "min": 1.0,
+    "n": 1,
+    "p95": 1.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     1.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "verdict"
+  },
+  {
+   "component": "markdown",
+   "instrument": "substring_tiers",
+   "metric_kind": "equivalence_verdict",
+   "notes": {
+    "divergence": "D1_wrap_or_whitespace_only",
+    "tiers": {
+     "collapsed_equal": true,
+     "raw_equal": false,
+     "text_equal": false
+    }
+   },
+   "raw_values": [
+    1.0
+   ],
+   "scenario_id": "equivalence_extensions_w120",
+   "stage": "equivalence",
+   "stats": {
+    "cv": null,
+    "flagged_outliers": [],
+    "max": 1.0,
+    "mean": 1.0,
+    "median": 1.0,
+    "min": 1.0,
+    "n": 1,
+    "p95": 1.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     1.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "verdict"
+  }
+ ]
+}

@@ -1,0 +1,346 @@
+<!doctype html><title>Crush performance dashboard</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:2rem;background:#0d1117;color:#e6edf3}
+h1,h2{color:#58a6ff} table{border-collapse:collapse;margin:1rem 0}
+th,td{border:1px solid #30363d;padding:.35rem .6rem;text-align:right}
+th{background:#161b22} td:first-child,th:first-child{text-align:left}
+.FAIL_REGRESSION{color:#f85149;font-weight:bold} .WARN_REGRESSION,.WARN_RSS{color:#d29922}
+.OK{color:#3fb950} .SKIP,.INVALID_COMPARISON{color:#8b949e}
+code{background:#161b22;padding:.1rem .3rem} .gap{color:#d29922}
+</style>
+<h1>Crush performance dashboard</h1>
+<p>6 history file(s). Every value below is read from results/history/*.json at generation time. Cross-runner/arch comparisons are never pooled.</p>
+<h2>Runner (&#x27;Linux-aarch64&#x27;, &#x27;aarch64&#x27;)</h2>
+<table><tr><th>Profile</th><th>Track</th><th>Component</th><th>Scenario</th><th>Metric</th><th>Instrument</th><th>Latest median</th><th>files</th><th>Trend</th></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkColdRenderLargeMessage/content=144KB</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.159e+08 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkColdRenderLargeMessage/content=144KB</td><td>allocs_per_op</td><td>testing.B</td><td>1.145e+07 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkColdRenderLargeMessage/content=144KB</td><td>wall_time_ms</td><td>testing.B</td><td>315.3 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkColdRenderLargeMessage/reasoning=100KB</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.263e+08 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkColdRenderLargeMessage/reasoning=100KB</td><td>allocs_per_op</td><td>testing.B</td><td>1.267e+07 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkColdRenderLargeMessage/reasoning=100KB</td><td>wall_time_ms</td><td>testing.B</td><td>335.4 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkDrawIdle/msgs=20</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.559e+05 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkDrawIdle/msgs=20</td><td>allocs_per_op</td><td>testing.B</td><td>160 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkDrawIdle/msgs=20</td><td>wall_time_ms</td><td>testing.B</td><td>0.2641 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkDrawIdle/msgs=200</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.625e+05 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkDrawIdle/msgs=200</td><td>allocs_per_op</td><td>testing.B</td><td>260 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkDrawIdle/msgs=200</td><td>wall_time_ms</td><td>testing.B</td><td>0.2865 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkDrawIdle/msgs=800</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.595e+05 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkDrawIdle/msgs=800</td><td>allocs_per_op</td><td>testing.B</td><td>225 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkDrawIdle/msgs=800</td><td>wall_time_ms</td><td>testing.B</td><td>0.2597 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkDrawStreaming/blank-every-8</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>5.953e+05 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkDrawStreaming/blank-every-8</td><td>allocs_per_op</td><td>testing.B</td><td>1.284e+04 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkDrawStreaming/blank-every-8</td><td>wall_time_ms</td><td>testing.B</td><td>0.9407 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkDrawStreaming/no-blank-lines</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>5.953e+05 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkDrawStreaming/no-blank-lines</td><td>allocs_per_op</td><td>testing.B</td><td>1.284e+04 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkDrawStreaming/no-blank-lines</td><td>wall_time_ms</td><td>testing.B</td><td>0.9533 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkFindBoundaryAfter/full-scan</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>0 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkFindBoundaryAfter/full-scan</td><td>allocs_per_op</td><td>testing.B</td><td>0 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkFindBoundaryAfter/full-scan</td><td>wall_time_ms</td><td>testing.B</td><td>0.1392 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkFindBoundaryAfter/incremental</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>0 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkFindBoundaryAfter/incremental</td><td>allocs_per_op</td><td>testing.B</td><td>0 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkFindBoundaryAfter/incremental</td><td>wall_time_ms</td><td>testing.B</td><td>0.101 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkStreamingThinkingSteadyState</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.925e+07 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkStreamingThinkingSteadyState</td><td>allocs_per_op</td><td>testing.B</td><td>2.105e+06 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkStreamingThinkingSteadyState</td><td>wall_time_ms</td><td>testing.B</td><td>58.56 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkThemeSwitchDraw/msgs=1600</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>2.404e+06 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkThemeSwitchDraw/msgs=1600</td><td>allocs_per_op</td><td>testing.B</td><td>9.434e+04 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkThemeSwitchDraw/msgs=1600</td><td>wall_time_ms</td><td>testing.B</td><td>5.343 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkThemeSwitchDraw/msgs=40</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.347e+06 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkThemeSwitchDraw/msgs=40</td><td>allocs_per_op</td><td>testing.B</td><td>9.608e+04 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkThemeSwitchDraw/msgs=40</td><td>wall_time_ms</td><td>testing.B</td><td>3.752 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkThemeSwitchDraw/msgs=400</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.549e+06 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkThemeSwitchDraw/msgs=400</td><td>allocs_per_op</td><td>testing.B</td><td>9.075e+04 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkThemeSwitchDraw/msgs=400</td><td>wall_time_ms</td><td>testing.B</td><td>4.06 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>server_idle_rss</td><td>instant_rss_kib</td><td>proc_status_VmRSS_group</td><td>4.64e+04 KiB</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>server_readiness</td><td>wall_time_ms</td><td>http_poll</td><td>42.01 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>server_shutdown</td><td>wall_time_ms</td><td>sigterm_to_exit</td><td>3.199 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>startup_dirs</td><td>cpu_time_ms</td><td>wait4_rusage</td><td>33.74 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>startup_dirs</td><td>peak_rss_kib</td><td>wait4_rusage</td><td>4.077e+04 KiB</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>startup_dirs</td><td>wall_time_ms</td><td>wait4_rusage</td><td>27.58 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>startup_help</td><td>cpu_time_ms</td><td>wait4_rusage</td><td>36.94 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>startup_help</td><td>peak_rss_kib</td><td>wait4_rusage</td><td>4.218e+04 KiB</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>startup_help</td><td>wall_time_ms</td><td>wait4_rusage</td><td>28.93 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>startup_models</td><td>cpu_time_ms</td><td>wait4_rusage</td><td>46.84 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>startup_models</td><td>peak_rss_kib</td><td>wait4_rusage</td><td>4.422e+04 KiB</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>startup_models</td><td>wall_time_ms</td><td>wait4_rusage</td><td>38.13 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>startup_version</td><td>cpu_time_ms</td><td>wait4_rusage</td><td>32.02 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>startup_version</td><td>peak_rss_kib</td><td>wait4_rusage</td><td>3.995e+04 KiB</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>startup_version</td><td>wall_time_ms</td><td>wait4_rusage</td><td>26.35 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>tui_first_frame</td><td>wall_time_ms</td><td>pty_first_output</td><td>68.25 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkColdRenderLargeMessage/content=144KB</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.15e+08 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkColdRenderLargeMessage/content=144KB</td><td>allocs_per_op</td><td>testing.B</td><td>1.145e+07 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkColdRenderLargeMessage/content=144KB</td><td>wall_time_ms</td><td>testing.B</td><td>344.5 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkColdRenderLargeMessage/reasoning=100KB</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.264e+08 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkColdRenderLargeMessage/reasoning=100KB</td><td>allocs_per_op</td><td>testing.B</td><td>1.267e+07 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkColdRenderLargeMessage/reasoning=100KB</td><td>wall_time_ms</td><td>testing.B</td><td>338 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkDrawIdle/msgs=20</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.626e+05 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkDrawIdle/msgs=20</td><td>allocs_per_op</td><td>testing.B</td><td>325 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkDrawIdle/msgs=20</td><td>wall_time_ms</td><td>testing.B</td><td>0.293 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkDrawIdle/msgs=200</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.696e+05 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkDrawIdle/msgs=200</td><td>allocs_per_op</td><td>testing.B</td><td>535 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkDrawIdle/msgs=200</td><td>wall_time_ms</td><td>testing.B</td><td>0.3144 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkDrawIdle/msgs=800</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.673e+05 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkDrawIdle/msgs=800</td><td>allocs_per_op</td><td>testing.B</td><td>470 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkDrawIdle/msgs=800</td><td>wall_time_ms</td><td>testing.B</td><td>0.3102 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkDrawStreaming/blank-every-8</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.689e+05 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkDrawStreaming/blank-every-8</td><td>allocs_per_op</td><td>testing.B</td><td>1.314e+04 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkDrawStreaming/blank-every-8</td><td>wall_time_ms</td><td>testing.B</td><td>0.6901 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkDrawStreaming/no-blank-lines</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.689e+05 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkDrawStreaming/no-blank-lines</td><td>allocs_per_op</td><td>testing.B</td><td>1.314e+04 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkDrawStreaming/no-blank-lines</td><td>wall_time_ms</td><td>testing.B</td><td>0.6964 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkFindBoundaryAfter/full-scan</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>0 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkFindBoundaryAfter/full-scan</td><td>allocs_per_op</td><td>testing.B</td><td>0 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkFindBoundaryAfter/full-scan</td><td>wall_time_ms</td><td>testing.B</td><td>0.09513 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkFindBoundaryAfter/incremental</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>0 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkFindBoundaryAfter/incremental</td><td>allocs_per_op</td><td>testing.B</td><td>0 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkFindBoundaryAfter/incremental</td><td>wall_time_ms</td><td>testing.B</td><td>0.01502 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkStreamingThinkingSteadyState</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.923e+07 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkStreamingThinkingSteadyState</td><td>allocs_per_op</td><td>testing.B</td><td>2.105e+06 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkStreamingThinkingSteadyState</td><td>wall_time_ms</td><td>testing.B</td><td>59.27 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkThemeSwitchDraw/msgs=1600</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>2.955e+06 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkThemeSwitchDraw/msgs=1600</td><td>allocs_per_op</td><td>testing.B</td><td>1.339e+05 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkThemeSwitchDraw/msgs=1600</td><td>wall_time_ms</td><td>testing.B</td><td>6.06 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkThemeSwitchDraw/msgs=40</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.934e+06 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkThemeSwitchDraw/msgs=40</td><td>allocs_per_op</td><td>testing.B</td><td>1.39e+05 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkThemeSwitchDraw/msgs=40</td><td>wall_time_ms</td><td>testing.B</td><td>5.423 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkThemeSwitchDraw/msgs=400</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>2.124e+06 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkThemeSwitchDraw/msgs=400</td><td>allocs_per_op</td><td>testing.B</td><td>1.303e+05 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkThemeSwitchDraw/msgs=400</td><td>wall_time_ms</td><td>testing.B</td><td>5.499 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>server_idle_rss</td><td>instant_rss_kib</td><td>proc_status_VmRSS_group</td><td>6.632e+04 KiB</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>server_readiness</td><td>wall_time_ms</td><td>http_poll</td><td>42.18 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>server_shutdown</td><td>wall_time_ms</td><td>sigterm_to_exit</td><td>7.26 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>startup_dirs</td><td>cpu_time_ms</td><td>wait4_rusage</td><td>41.47 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>startup_dirs</td><td>peak_rss_kib</td><td>wait4_rusage</td><td>6e+04 KiB</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>startup_dirs</td><td>wall_time_ms</td><td>wait4_rusage</td><td>31.99 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>startup_help</td><td>cpu_time_ms</td><td>wait4_rusage</td><td>41.36 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>startup_help</td><td>peak_rss_kib</td><td>wait4_rusage</td><td>6.09e+04 KiB</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>startup_help</td><td>wall_time_ms</td><td>wait4_rusage</td><td>32.74 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>startup_models</td><td>cpu_time_ms</td><td>wait4_rusage</td><td>52.52 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>startup_models</td><td>peak_rss_kib</td><td>wait4_rusage</td><td>6.396e+04 KiB</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>startup_models</td><td>wall_time_ms</td><td>wait4_rusage</td><td>42.77 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>startup_version</td><td>cpu_time_ms</td><td>wait4_rusage</td><td>36.03 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>startup_version</td><td>peak_rss_kib</td><td>wait4_rusage</td><td>5.917e+04 KiB</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>startup_version</td><td>wall_time_ms</td><td>wait4_rusage</td><td>29.56 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>tui_first_frame</td><td>wall_time_ms</td><td>pty_first_output</td><td>74.01 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkChromaHighlightFenceOnce</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>5.208e+07 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkChromaHighlightFenceOnce</td><td>allocs_per_op</td><td>testing.B</td><td>7.424e+05 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkChromaHighlightFenceOnce</td><td>wall_time_ms</td><td>testing.B</td><td>116.9 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourFenceFull</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>9.253e+07 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourFenceFull</td><td>allocs_per_op</td><td>testing.B</td><td>2.27e+06 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourFenceFull</td><td>wall_time_ms</td><td>testing.B</td><td>159.1 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourFenceGrowth</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>2.495e+10 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourFenceGrowth</td><td>allocs_per_op</td><td>testing.B</td><td>6.888e+08 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourFenceGrowth</td><td>wall_time_ms</td><td>testing.B</td><td>4.773e+04 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourList2000</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>8.122e+07 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourList2000</td><td>allocs_per_op</td><td>testing.B</td><td>8.34e+06 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourList2000</td><td>wall_time_ms</td><td>testing.B</td><td>266.5 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourMixed</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>7.862e+05 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourMixed</td><td>allocs_per_op</td><td>testing.B</td><td>5.187e+04 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourMixed</td><td>wall_time_ms</td><td>testing.B</td><td>2.376 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourProse</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>6.147e+07 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourProse</td><td>allocs_per_op</td><td>testing.B</td><td>7.191e+06 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourProse</td><td>wall_time_ms</td><td>testing.B</td><td>211.5 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourProseGrowth</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>3.707e+10 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourProseGrowth</td><td>allocs_per_op</td><td>testing.B</td><td>3.974e+09 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourProseGrowth</td><td>wall_time_ms</td><td>testing.B</td><td>1.183e+05 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGoldmarkParseWalkProse</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.727e+08 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGoldmarkParseWalkProse</td><td>allocs_per_op</td><td>testing.B</td><td>5559 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGoldmarkParseWalkProse</td><td>wall_time_ms</td><td>testing.B</td><td>41.66 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>noop_footprint</td><td>peak_rss_kib</td><td>wait4_rusage</td><td>1.776e+04 KiB</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>noop_footprint</td><td>wall_time_ms</td><td>wait4_rusage</td><td>16.37 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-rust</td><td>fence_e2e</td><td>wall_time_ms</td><td>criterion</td><td>43.01 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-rust</td><td>fence_growth_full_rerender</td><td>wall_time_ms</td><td>criterion</td><td>1.261e+04 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-rust</td><td>fence_growth_incremental</td><td>wall_time_ms</td><td>criterion</td><td>42.34 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-rust</td><td>fence_parse_highlight</td><td>wall_time_ms</td><td>criterion</td><td>41.86 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-rust</td><td>list_e2e</td><td>wall_time_ms</td><td>criterion</td><td>1.87 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-rust</td><td>mixed_e2e</td><td>wall_time_ms</td><td>criterion</td><td>0.08254 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-rust</td><td>noop_footprint</td><td>peak_rss_kib</td><td>wait4_rusage</td><td>1.967e+04 KiB</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-rust</td><td>noop_footprint</td><td>wall_time_ms</td><td>wait4_rusage</td><td>1.333 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-rust</td><td>prose_e2e</td><td>wall_time_ms</td><td>criterion</td><td>0.6652 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-rust</td><td>prose_growth_full_rerender</td><td>wall_time_ms</td><td>criterion</td><td>366.6 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-rust</td><td>prose_parse_only</td><td>wall_time_ms</td><td>criterion</td><td>0.1995 ms</td><td>1</td><td></td></tr>
+</table>
+<h2>Runner (&#x27;Linux-x86_64&#x27;, &#x27;x86_64&#x27;)</h2>
+<table><tr><th>Profile</th><th>Track</th><th>Component</th><th>Scenario</th><th>Metric</th><th>Instrument</th><th>Latest median</th><th>files</th><th>Trend</th></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkColdRenderLargeMessage/content=144KB</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.16e+08 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkColdRenderLargeMessage/content=144KB</td><td>allocs_per_op</td><td>testing.B</td><td>1.145e+07 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkColdRenderLargeMessage/content=144KB</td><td>wall_time_ms</td><td>testing.B</td><td>262.6 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkColdRenderLargeMessage/reasoning=100KB</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.263e+08 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkColdRenderLargeMessage/reasoning=100KB</td><td>allocs_per_op</td><td>testing.B</td><td>1.267e+07 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkColdRenderLargeMessage/reasoning=100KB</td><td>wall_time_ms</td><td>testing.B</td><td>276.9 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkDrawIdle/msgs=20</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.559e+05 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkDrawIdle/msgs=20</td><td>allocs_per_op</td><td>testing.B</td><td>160 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkDrawIdle/msgs=20</td><td>wall_time_ms</td><td>testing.B</td><td>0.2035 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkDrawIdle/msgs=200</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.625e+05 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkDrawIdle/msgs=200</td><td>allocs_per_op</td><td>testing.B</td><td>260 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkDrawIdle/msgs=200</td><td>wall_time_ms</td><td>testing.B</td><td>0.2227 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkDrawIdle/msgs=800</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.595e+05 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkDrawIdle/msgs=800</td><td>allocs_per_op</td><td>testing.B</td><td>225 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkDrawIdle/msgs=800</td><td>wall_time_ms</td><td>testing.B</td><td>0.2032 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkDrawStreaming/blank-every-8</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>5.953e+05 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkDrawStreaming/blank-every-8</td><td>allocs_per_op</td><td>testing.B</td><td>1.284e+04 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkDrawStreaming/blank-every-8</td><td>wall_time_ms</td><td>testing.B</td><td>0.6669 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkDrawStreaming/no-blank-lines</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>5.953e+05 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkDrawStreaming/no-blank-lines</td><td>allocs_per_op</td><td>testing.B</td><td>1.284e+04 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkDrawStreaming/no-blank-lines</td><td>wall_time_ms</td><td>testing.B</td><td>0.7901 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkFindBoundaryAfter/full-scan</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>0 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkFindBoundaryAfter/full-scan</td><td>allocs_per_op</td><td>testing.B</td><td>0 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkFindBoundaryAfter/full-scan</td><td>wall_time_ms</td><td>testing.B</td><td>0.1606 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkFindBoundaryAfter/incremental</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>0 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkFindBoundaryAfter/incremental</td><td>allocs_per_op</td><td>testing.B</td><td>0 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkFindBoundaryAfter/incremental</td><td>wall_time_ms</td><td>testing.B</td><td>0.1157 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkStreamingThinkingSteadyState</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.921e+07 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkStreamingThinkingSteadyState</td><td>allocs_per_op</td><td>testing.B</td><td>2.105e+06 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkStreamingThinkingSteadyState</td><td>wall_time_ms</td><td>testing.B</td><td>47.55 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkThemeSwitchDraw/msgs=1600</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>2.404e+06 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkThemeSwitchDraw/msgs=1600</td><td>allocs_per_op</td><td>testing.B</td><td>9.434e+04 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkThemeSwitchDraw/msgs=1600</td><td>wall_time_ms</td><td>testing.B</td><td>4.024 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkThemeSwitchDraw/msgs=40</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.371e+06 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkThemeSwitchDraw/msgs=40</td><td>allocs_per_op</td><td>testing.B</td><td>9.608e+04 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkThemeSwitchDraw/msgs=40</td><td>wall_time_ms</td><td>testing.B</td><td>3.137 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkThemeSwitchDraw/msgs=400</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.549e+06 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkThemeSwitchDraw/msgs=400</td><td>allocs_per_op</td><td>testing.B</td><td>9.075e+04 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>BenchmarkThemeSwitchDraw/msgs=400</td><td>wall_time_ms</td><td>testing.B</td><td>3.091 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>server_idle_rss</td><td>instant_rss_kib</td><td>proc_status_VmRSS_group</td><td>5.028e+04 KiB</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>server_readiness</td><td>wall_time_ms</td><td>http_poll</td><td>41.64 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>server_shutdown</td><td>wall_time_ms</td><td>sigterm_to_exit</td><td>3.185 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>startup_dirs</td><td>cpu_time_ms</td><td>wait4_rusage</td><td>27.99 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>startup_dirs</td><td>peak_rss_kib</td><td>wait4_rusage</td><td>4.314e+04 KiB</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>startup_dirs</td><td>wall_time_ms</td><td>wait4_rusage</td><td>20.86 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>startup_help</td><td>cpu_time_ms</td><td>wait4_rusage</td><td>31.58 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>startup_help</td><td>peak_rss_kib</td><td>wait4_rusage</td><td>4.468e+04 KiB</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>startup_help</td><td>wall_time_ms</td><td>wait4_rusage</td><td>22.4 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>startup_models</td><td>cpu_time_ms</td><td>wait4_rusage</td><td>38.74 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>startup_models</td><td>peak_rss_kib</td><td>wait4_rusage</td><td>4.756e+04 KiB</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>startup_models</td><td>wall_time_ms</td><td>wait4_rusage</td><td>29.37 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>startup_version</td><td>cpu_time_ms</td><td>wait4_rusage</td><td>27.31 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>startup_version</td><td>peak_rss_kib</td><td>wait4_rusage</td><td>4.238e+04 KiB</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>startup_version</td><td>wall_time_ms</td><td>wait4_rusage</td><td>21 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-fork</td><td>tui_first_frame</td><td>wall_time_ms</td><td>pty_first_output</td><td>57.77 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkColdRenderLargeMessage/content=144KB</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.15e+08 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkColdRenderLargeMessage/content=144KB</td><td>allocs_per_op</td><td>testing.B</td><td>1.145e+07 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkColdRenderLargeMessage/content=144KB</td><td>wall_time_ms</td><td>testing.B</td><td>287.3 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkColdRenderLargeMessage/reasoning=100KB</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.263e+08 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkColdRenderLargeMessage/reasoning=100KB</td><td>allocs_per_op</td><td>testing.B</td><td>1.267e+07 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkColdRenderLargeMessage/reasoning=100KB</td><td>wall_time_ms</td><td>testing.B</td><td>278.1 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkDrawIdle/msgs=20</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.626e+05 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkDrawIdle/msgs=20</td><td>allocs_per_op</td><td>testing.B</td><td>325 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkDrawIdle/msgs=20</td><td>wall_time_ms</td><td>testing.B</td><td>0.2297 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkDrawIdle/msgs=200</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.696e+05 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkDrawIdle/msgs=200</td><td>allocs_per_op</td><td>testing.B</td><td>535 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkDrawIdle/msgs=200</td><td>wall_time_ms</td><td>testing.B</td><td>0.2844 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkDrawIdle/msgs=800</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.673e+05 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkDrawIdle/msgs=800</td><td>allocs_per_op</td><td>testing.B</td><td>470 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkDrawIdle/msgs=800</td><td>wall_time_ms</td><td>testing.B</td><td>0.232 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkDrawStreaming/blank-every-8</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.689e+05 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkDrawStreaming/blank-every-8</td><td>allocs_per_op</td><td>testing.B</td><td>1.314e+04 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkDrawStreaming/blank-every-8</td><td>wall_time_ms</td><td>testing.B</td><td>0.5294 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkDrawStreaming/no-blank-lines</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.689e+05 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkDrawStreaming/no-blank-lines</td><td>allocs_per_op</td><td>testing.B</td><td>1.314e+04 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkDrawStreaming/no-blank-lines</td><td>wall_time_ms</td><td>testing.B</td><td>0.5384 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkFindBoundaryAfter/full-scan</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>0 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkFindBoundaryAfter/full-scan</td><td>allocs_per_op</td><td>testing.B</td><td>0 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkFindBoundaryAfter/full-scan</td><td>wall_time_ms</td><td>testing.B</td><td>0.09527 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkFindBoundaryAfter/incremental</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>0 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkFindBoundaryAfter/incremental</td><td>allocs_per_op</td><td>testing.B</td><td>0 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkFindBoundaryAfter/incremental</td><td>wall_time_ms</td><td>testing.B</td><td>0.01857 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkStreamingThinkingSteadyState</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.921e+07 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkStreamingThinkingSteadyState</td><td>allocs_per_op</td><td>testing.B</td><td>2.105e+06 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkStreamingThinkingSteadyState</td><td>wall_time_ms</td><td>testing.B</td><td>47.76 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkThemeSwitchDraw/msgs=1600</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>2.955e+06 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkThemeSwitchDraw/msgs=1600</td><td>allocs_per_op</td><td>testing.B</td><td>1.339e+05 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkThemeSwitchDraw/msgs=1600</td><td>wall_time_ms</td><td>testing.B</td><td>4.518 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkThemeSwitchDraw/msgs=40</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.911e+06 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkThemeSwitchDraw/msgs=40</td><td>allocs_per_op</td><td>testing.B</td><td>1.39e+05 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkThemeSwitchDraw/msgs=40</td><td>wall_time_ms</td><td>testing.B</td><td>4.387 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkThemeSwitchDraw/msgs=400</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>2.101e+06 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkThemeSwitchDraw/msgs=400</td><td>allocs_per_op</td><td>testing.B</td><td>1.303e+05 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>BenchmarkThemeSwitchDraw/msgs=400</td><td>wall_time_ms</td><td>testing.B</td><td>4.493 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>server_idle_rss</td><td>instant_rss_kib</td><td>proc_status_VmRSS_group</td><td>6.939e+04 KiB</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>server_readiness</td><td>wall_time_ms</td><td>http_poll</td><td>40.83 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>server_shutdown</td><td>wall_time_ms</td><td>sigterm_to_exit</td><td>3.196 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>startup_dirs</td><td>cpu_time_ms</td><td>wait4_rusage</td><td>34.46 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>startup_dirs</td><td>peak_rss_kib</td><td>wait4_rusage</td><td>6.236e+04 KiB</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>startup_dirs</td><td>wall_time_ms</td><td>wait4_rusage</td><td>24.8 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>startup_help</td><td>cpu_time_ms</td><td>wait4_rusage</td><td>35.58 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>startup_help</td><td>peak_rss_kib</td><td>wait4_rusage</td><td>6.409e+04 KiB</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>startup_help</td><td>wall_time_ms</td><td>wait4_rusage</td><td>26.09 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>startup_models</td><td>cpu_time_ms</td><td>wait4_rusage</td><td>44.02 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>startup_models</td><td>peak_rss_kib</td><td>wait4_rusage</td><td>6.722e+04 KiB</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>startup_models</td><td>wall_time_ms</td><td>wait4_rusage</td><td>33.68 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>startup_version</td><td>cpu_time_ms</td><td>wait4_rusage</td><td>31.61 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>startup_version</td><td>peak_rss_kib</td><td>wait4_rusage</td><td>6.23e+04 KiB</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>startup_version</td><td>wall_time_ms</td><td>wait4_rusage</td><td>24.08 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>A</td><td>crush-upstream</td><td>tui_first_frame</td><td>wall_time_ms</td><td>pty_first_output</td><td>65 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkChromaHighlightFenceOnce</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>5.203e+07 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkChromaHighlightFenceOnce</td><td>allocs_per_op</td><td>testing.B</td><td>7.423e+05 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkChromaHighlightFenceOnce</td><td>wall_time_ms</td><td>testing.B</td><td>83.99 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourFenceFull</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>9.249e+07 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourFenceFull</td><td>allocs_per_op</td><td>testing.B</td><td>2.27e+06 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourFenceFull</td><td>wall_time_ms</td><td>testing.B</td><td>117.2 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourFenceGrowth</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>2.492e+10 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourFenceGrowth</td><td>allocs_per_op</td><td>testing.B</td><td>6.887e+08 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourFenceGrowth</td><td>wall_time_ms</td><td>testing.B</td><td>3.586e+04 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourList2000</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>8.122e+07 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourList2000</td><td>allocs_per_op</td><td>testing.B</td><td>8.34e+06 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourList2000</td><td>wall_time_ms</td><td>testing.B</td><td>218 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourMixed</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>7.635e+05 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourMixed</td><td>allocs_per_op</td><td>testing.B</td><td>5.183e+04 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourMixed</td><td>wall_time_ms</td><td>testing.B</td><td>1.807 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourProse</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>6.134e+07 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourProse</td><td>allocs_per_op</td><td>testing.B</td><td>7.191e+06 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourProse</td><td>wall_time_ms</td><td>testing.B</td><td>169 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourProseGrowth</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>3.703e+10 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourProseGrowth</td><td>allocs_per_op</td><td>testing.B</td><td>3.974e+09 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGlamourProseGrowth</td><td>wall_time_ms</td><td>testing.B</td><td>9.487e+04 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGoldmarkParseWalkProse</td><td>alloc_bytes_per_op</td><td>testing.B</td><td>1.727e+08 B</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGoldmarkParseWalkProse</td><td>allocs_per_op</td><td>testing.B</td><td>5560 count</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>BenchmarkGoldmarkParseWalkProse</td><td>wall_time_ms</td><td>testing.B</td><td>38.08 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>noop_footprint</td><td>peak_rss_kib</td><td>wait4_rusage</td><td>1.891e+04 KiB</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-go</td><td>noop_footprint</td><td>wall_time_ms</td><td>wait4_rusage</td><td>13.1 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-rust</td><td>fence_e2e</td><td>wall_time_ms</td><td>criterion</td><td>33.34 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-rust</td><td>fence_growth_full_rerender</td><td>wall_time_ms</td><td>criterion</td><td>9581 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-rust</td><td>fence_growth_incremental</td><td>wall_time_ms</td><td>criterion</td><td>31.93 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-rust</td><td>fence_parse_highlight</td><td>wall_time_ms</td><td>criterion</td><td>31.78 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-rust</td><td>list_e2e</td><td>wall_time_ms</td><td>criterion</td><td>1.504 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-rust</td><td>mixed_e2e</td><td>wall_time_ms</td><td>criterion</td><td>0.06449 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-rust</td><td>noop_footprint</td><td>peak_rss_kib</td><td>wait4_rusage</td><td>2.084e+04 KiB</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-rust</td><td>noop_footprint</td><td>wall_time_ms</td><td>wait4_rusage</td><td>1.2 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-rust</td><td>prose_e2e</td><td>wall_time_ms</td><td>criterion</td><td>0.5626 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-rust</td><td>prose_growth_full_rerender</td><td>wall_time_ms</td><td>criterion</td><td>306.1 ms</td><td>1</td><td></td></tr>
+<tr><td>full</td><td>B</td><td>markdown-rust</td><td>prose_parse_only</td><td>wall_time_ms</td><td>criterion</td><td>0.1657 ms</td><td>1</td><td></td></tr>
+</table>
+<h2>Equivalence verdicts (not numeric measurements)</h2><ul>
+<li>2026-12-11T14:20:55Z equivalence_extensions_w120: ok</li>
+<li>2026-12-11T14:20:55Z equivalence_extensions_w80: ok</li>
+<li>2026-12-11T14:20:55Z equivalence_fence_w120: ok</li>
+<li>2026-12-11T14:20:55Z equivalence_fence_w80: ok</li>
+<li>2026-12-11T14:20:55Z equivalence_list_w120: ok</li>
+<li>2026-12-11T14:20:55Z equivalence_list_w80: ok</li>
+<li>2026-12-11T14:20:55Z equivalence_mixed_w120: ok</li>
+<li>2026-12-11T14:20:55Z equivalence_mixed_w80: ok</li>
+<li>2026-12-11T14:20:55Z equivalence_prose_w120: ok</li>
+<li>2026-12-11T14:20:55Z equivalence_prose_w80: ok</li>
+<li>2026-12-11T14:20:55Z equivalence_small_w120: ok</li>
+<li>2026-12-11T14:20:55Z equivalence_small_w80: ok</li>
+<li>2026-12-11T14:21:22Z equivalence_extensions_w120: ok</li>
+<li>2026-12-11T14:21:22Z equivalence_extensions_w80: ok</li>
+<li>2026-12-11T14:21:22Z equivalence_fence_w120: ok</li>
+<li>2026-12-11T14:21:22Z equivalence_fence_w80: ok</li>
+<li>2026-12-11T14:21:22Z equivalence_list_w120: ok</li>
+<li>2026-12-11T14:21:22Z equivalence_list_w80: ok</li>
+<li>2026-12-11T14:21:22Z equivalence_mixed_w120: ok</li>
+<li>2026-12-11T14:21:22Z equivalence_mixed_w80: ok</li>
+<li>2026-12-11T14:21:22Z equivalence_prose_w120: ok</li>
+<li>2026-12-11T14:21:22Z equivalence_prose_w80: ok</li>
+<li>2026-12-11T14:21:22Z equivalence_small_w120: ok</li>
+<li>2026-12-11T14:21:22Z equivalence_small_w80: ok</li>
+</ul>
+<h2>Provenance</h2><ul>
+<li><code>app-full-amd64-48800999170.json</code> 2026-12-11T14:19:57Z kind=app upstream=e833ada3a10a fork=36beaa3e9c6e</li>
+<li><code>app-full-arm64-48800999170.json</code> 2026-12-11T14:20:14Z kind=app upstream=e833ada3a10a fork=36beaa3e9c6e</li>
+<li><code>components-full-amd64-48800999170.json</code> 2026-12-11T14:20:57Z kind=component upstream=None fork=None</li>
+<li><code>components-full-arm64-48800999170.json</code> 2026-12-11T14:21:25Z kind=component upstream=None fork=None</li>
+<li><code>equivalence-amd64-48800999170.json</code> 2026-12-11T14:20:55Z kind=equivalence upstream=None fork=None</li>
+<li><code>equivalence-arm64-48800999170.json</code> 2026-12-11T14:21:22Z kind=equivalence upstream=None fork=None</li>
+</ul>

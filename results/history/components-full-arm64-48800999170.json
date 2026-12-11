@@ -1,0 +1,2634 @@
+{
+ "envelope": {
+  "config": {
+   "fixtures": {
+    "extensions": {
+     "bytes": 506,
+     "sha256": "ed701df99e6788ef6edf66b588ea2d6f1d5510e28cdd35e02290b01a08512470"
+    },
+    "fence": {
+     "bytes": 50209,
+     "sha256": "395377031cf5a2c8c338154192505179db4b70941a6f44ac2df9ef1231358f21"
+    },
+    "list": {
+     "bytes": 116890,
+     "sha256": "a976725e0933ac7b3f8129333710401cf94989c938207eb97df5b7eb39758ca6"
+    },
+    "mixed": {
+     "bytes": 695,
+     "sha256": "bf175f2b58c90b46dcb4d32c65c1c3e76726791dd48a69cc1374da5851cb5c72"
+    },
+    "prose": {
+     "bytes": 147525,
+     "sha256": "c16057c38c8d9d3059be1f2b18a3b9cd41e8af36bcc919178c264e6a9fda9f94"
+    },
+    "small": {
+     "bytes": 134,
+     "sha256": "afbe8e805a97d7971daee6a1c05c4677b8499db42b7b2a785260a3e682ccaa85"
+    }
+   },
+   "gomaxprocs": "runner_default",
+   "profile": "full"
+  },
+  "git": {
+   "bench_repo": {
+    "path": "/home/runner/work/crush-bench/crush-bench/bench",
+    "ref": "main",
+    "sha": "f3c9f21f2c6982cfda707daf9b57b8de075e45be"
+   },
+   "fork": {
+    "path": null,
+    "ref": null,
+    "sha": null
+   },
+   "upstream": {
+    "path": null,
+    "ref": null,
+    "sha": null
+   }
+  },
+  "kind": "component",
+  "machine": {
+   "arch": "aarch64",
+   "cpu_cores": 4,
+   "cpu_model": "0x41 0xd49",
+   "image_os": "ubuntu24-arm64",
+   "kernel": "7.0.0-1020-azure",
+   "os": "Linux",
+   "ram_bytes": 16715862016,
+   "runner_label": "Linux-aarch64",
+   "runner_os": "Linux"
+  },
+  "run_id": "cacba933-5cd5-405e-8059-ff640027d4b0",
+  "schema_version": 1,
+  "started_at_utc": "2026-12-11T14:21:25Z",
+  "toolchain": {
+   "cargo_version": "cargo 1.99.1 (5f94df478 2026-08-27)",
+   "cgo_enabled": "0",
+   "go_version": "go version go1.27.4 linux/arm64",
+   "goexperiment": "greenteagc",
+   "python_version": "3.12.3",
+   "rustc_version": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+  }
+ },
+ "series": [
+  {
+   "component": "markdown-go",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "benchtime": "5x",
+    "package": ".",
+    "single_shot_workload": false
+   },
+   "raw_values": [
+    212.09070699999998,
+    211.473319,
+    211.168458,
+    210.584453,
+    211.858575
+   ],
+   "scenario_id": "BenchmarkGlamourProse",
+   "stage": "full_render",
+   "stats": {
+    "cv": 0.002803361289142715,
+    "flagged_outliers": [],
+    "max": 212.09070699999998,
+    "mean": 211.4351024,
+    "median": 211.473319,
+    "min": 210.584453,
+    "n": 5,
+    "p95": 212.04428059999998,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     212.09070699999998,
+     211.473319,
+     211.168458,
+     210.584453,
+     211.858575
+    ],
+    "stdev": 0.5927289812340859
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "ms"
+  },
+  {
+   "component": "markdown-go",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "benchtime": "5x",
+    "package": ".",
+    "single_shot_workload": false
+   },
+   "raw_values": [
+    61468254.0,
+    61310945.0,
+    61395444.0,
+    61522768.0,
+    61495073.0
+   ],
+   "scenario_id": "BenchmarkGlamourProse",
+   "stage": "full_render",
+   "stats": {
+    "cv": 0.0013933002795013573,
+    "flagged_outliers": [
+     {
+      "index": 1,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 61310945.0
+     }
+    ],
+    "max": 61522768.0,
+    "mean": 61438496.8,
+    "median": 61468254.0,
+    "min": 61310945.0,
+    "n": 5,
+    "p95": 61517229.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     61468254.0,
+     61310945.0,
+     61395444.0,
+     61522768.0,
+     61495073.0
+    ],
+    "stdev": 85602.27476358323
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "B"
+  },
+  {
+   "component": "markdown-go",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "benchtime": "5x",
+    "package": ".",
+    "single_shot_workload": false
+   },
+   "raw_values": [
+    7190990.0,
+    7190963.0,
+    7190971.0,
+    7190986.0,
+    7190986.0
+   ],
+   "scenario_id": "BenchmarkGlamourProse",
+   "stage": "full_render",
+   "stats": {
+    "cv": 1.6139711423394638e-06,
+    "flagged_outliers": [
+     {
+      "index": 1,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 7190963.0
+     }
+    ],
+    "max": 7190990.0,
+    "mean": 7190979.2,
+    "median": 7190986.0,
+    "min": 7190963.0,
+    "n": 5,
+    "p95": 7190989.2,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     7190990.0,
+     7190963.0,
+     7190971.0,
+     7190986.0,
+     7190986.0
+    ],
+    "stdev": 11.606032913963324
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "count"
+  },
+  {
+   "component": "markdown-go",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "benchtime": "5x",
+    "package": ".",
+    "single_shot_workload": false
+   },
+   "raw_values": [
+    158.693875,
+    160.796846,
+    158.801899,
+    159.953564,
+    159.113664
+   ],
+   "scenario_id": "BenchmarkGlamourFenceFull",
+   "stage": "full_render",
+   "stats": {
+    "cv": 0.005582361713073798,
+    "flagged_outliers": [],
+    "max": 160.796846,
+    "mean": 159.4719696,
+    "median": 159.113664,
+    "min": 158.693875,
+    "n": 5,
+    "p95": 160.6281896,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     158.693875,
+     160.796846,
+     158.801899,
+     159.953564,
+     159.113664
+    ],
+    "stdev": 0.8902302174035086
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "ms"
+  },
+  {
+   "component": "markdown-go",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "benchtime": "5x",
+    "package": ".",
+    "single_shot_workload": false
+   },
+   "raw_values": [
+    92532667.0,
+    92223206.0,
+    92750003.0,
+    92693382.0,
+    92360416.0
+   ],
+   "scenario_id": "BenchmarkGlamourFenceFull",
+   "stage": "full_render",
+   "stats": {
+    "cv": 0.0023949117377345714,
+    "flagged_outliers": [],
+    "max": 92750003.0,
+    "mean": 92511934.8,
+    "median": 92532667.0,
+    "min": 92223206.0,
+    "n": 5,
+    "p95": 92738678.8,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     92532667.0,
+     92223206.0,
+     92750003.0,
+     92693382.0,
+     92360416.0
+    ],
+    "stdev": 221557.91853305537
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "B"
+  },
+  {
+   "component": "markdown-go",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "benchtime": "5x",
+    "package": ".",
+    "single_shot_workload": false
+   },
+   "raw_values": [
+    2270693.0,
+    2269378.0,
+    2270452.0,
+    2270491.0,
+    2269740.0
+   ],
+   "scenario_id": "BenchmarkGlamourFenceFull",
+   "stage": "full_render",
+   "stats": {
+    "cv": 0.0002478581967938802,
+    "flagged_outliers": [],
+    "max": 2270693.0,
+    "mean": 2270150.8,
+    "median": 2270452.0,
+    "min": 2269378.0,
+    "n": 5,
+    "p95": 2270652.6,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     2270693.0,
+     2269378.0,
+     2270452.0,
+     2270491.0,
+     2269740.0
+    ],
+    "stdev": 562.6754837381845
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "count"
+  },
+  {
+   "component": "markdown-go",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "benchtime": "5x",
+    "package": ".",
+    "single_shot_workload": false
+   },
+   "raw_values": [
+    266.452605,
+    266.35924,
+    268.675323,
+    264.902218,
+    267.99565
+   ],
+   "scenario_id": "BenchmarkGlamourList2000",
+   "stage": "full_render",
+   "stats": {
+    "cv": 0.005568268725306375,
+    "flagged_outliers": [],
+    "max": 268.675323,
+    "mean": 266.87700720000004,
+    "median": 266.452605,
+    "min": 264.902218,
+    "n": 5,
+    "p95": 268.5393884,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     266.452605,
+     266.35924,
+     268.675323,
+     264.902218,
+     267.99565
+    ],
+    "stdev": 1.4860428926951246
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "ms"
+  },
+  {
+   "component": "markdown-go",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "benchtime": "5x",
+    "package": ".",
+    "single_shot_workload": false
+   },
+   "raw_values": [
+    81232219.0,
+    81217896.0,
+    81218113.0,
+    81204289.0,
+    81218129.0
+   ],
+   "scenario_id": "BenchmarkGlamourList2000",
+   "stage": "full_render",
+   "stats": {
+    "cv": 0.0001215964006419634,
+    "flagged_outliers": [
+     {
+      "index": 0,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 81232219.0
+     },
+     {
+      "index": 3,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 81204289.0
+     }
+    ],
+    "max": 81232219.0,
+    "mean": 81218129.2,
+    "median": 81218113.0,
+    "min": 81204289.0,
+    "n": 5,
+    "p95": 81229401.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     81232219.0,
+     81217896.0,
+     81218113.0,
+     81204289.0,
+     81218129.0
+    ],
+    "stdev": 9875.832177593948
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "B"
+  },
+  {
+   "component": "markdown-go",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "benchtime": "5x",
+    "package": ".",
+    "single_shot_workload": false
+   },
+   "raw_values": [
+    8340477.0,
+    8340474.0,
+    8340475.0,
+    8340475.0,
+    8340475.0
+   ],
+   "scenario_id": "BenchmarkGlamourList2000",
+   "stage": "full_render",
+   "stats": {
+    "cv": 1.3134085153929023e-07,
+    "flagged_outliers": [],
+    "max": 8340477.0,
+    "mean": 8340475.2,
+    "median": 8340475.0,
+    "min": 8340474.0,
+    "n": 5,
+    "p95": 8340476.6,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     8340477.0,
+     8340474.0,
+     8340475.0,
+     8340475.0,
+     8340475.0
+    ],
+    "stdev": 1.0954451150103321
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "count"
+  },
+  {
+   "component": "markdown-go",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "benchtime": "5x",
+    "package": ".",
+    "single_shot_workload": false
+   },
+   "raw_values": [
+    2.053963,
+    2.302982,
+    2.388353,
+    2.376016,
+    2.390316
+   ],
+   "scenario_id": "BenchmarkGlamourMixed",
+   "stage": "full_render",
+   "stats": {
+    "cv": 0.062286151320591995,
+    "flagged_outliers": [
+     {
+      "index": 0,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 2.053963
+     }
+    ],
+    "max": 2.390316,
+    "mean": 2.302326,
+    "median": 2.376016,
+    "min": 2.053963,
+    "n": 5,
+    "p95": 2.3899234,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     2.053963,
+     2.302982,
+     2.388353,
+     2.376016,
+     2.390316
+    ],
+    "stdev": 0.14340302562533327
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "ms"
+  },
+  {
+   "component": "markdown-go",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "benchtime": "5x",
+    "package": ".",
+    "single_shot_workload": false
+   },
+   "raw_values": [
+    747572.0,
+    774262.0,
+    800606.0,
+    786609.0,
+    786248.0
+   ],
+   "scenario_id": "BenchmarkGlamourMixed",
+   "stage": "full_render",
+   "stats": {
+    "cv": 0.025570698636942137,
+    "flagged_outliers": [
+     {
+      "index": 0,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 747572.0
+     }
+    ],
+    "max": 800606.0,
+    "mean": 779059.4,
+    "median": 786248.0,
+    "min": 747572.0,
+    "n": 5,
+    "p95": 797806.6,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     747572.0,
+     774262.0,
+     800606.0,
+     786609.0,
+     786248.0
+    ],
+    "stdev": 19921.09313767696
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "B"
+  },
+  {
+   "component": "markdown-go",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "benchtime": "5x",
+    "package": ".",
+    "single_shot_workload": false
+   },
+   "raw_values": [
+    51771.0,
+    51824.0,
+    51876.0,
+    51874.0,
+    51873.0
+   ],
+   "scenario_id": "BenchmarkGlamourMixed",
+   "stage": "full_render",
+   "stats": {
+    "cv": 0.000888813267370634,
+    "flagged_outliers": [
+     {
+      "index": 0,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 51771.0
+     }
+    ],
+    "max": 51876.0,
+    "mean": 51843.6,
+    "median": 51873.0,
+    "min": 51771.0,
+    "n": 5,
+    "p95": 51875.6,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     51771.0,
+     51824.0,
+     51876.0,
+     51874.0,
+     51873.0
+    ],
+    "stdev": 46.0792795082562
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "count"
+  },
+  {
+   "component": "markdown-go",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "benchtime": "5x",
+    "package": ".",
+    "single_shot_workload": false
+   },
+   "raw_values": [
+    36.155556,
+    38.992022,
+    41.660197,
+    43.059177999999996,
+    43.009716999999995
+   ],
+   "scenario_id": "BenchmarkGoldmarkParseWalkProse",
+   "stage": "full_render",
+   "stats": {
+    "cv": 0.07322864726802181,
+    "flagged_outliers": [],
+    "max": 43.059177999999996,
+    "mean": 40.575334,
+    "median": 41.660197,
+    "min": 36.155556,
+    "n": 5,
+    "p95": 43.04928579999999,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     36.155556,
+     38.992022,
+     41.660197,
+     43.059177999999996,
+     43.009716999999995
+    ],
+    "stdev": 2.971276821268172
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "ms"
+  },
+  {
+   "component": "markdown-go",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "benchtime": "5x",
+    "package": ".",
+    "single_shot_workload": false
+   },
+   "raw_values": [
+    172706468.0,
+    172706446.0,
+    172706468.0,
+    172706625.0,
+    172706401.0
+   ],
+   "scenario_id": "BenchmarkGoldmarkParseWalkProse",
+   "stage": "full_render",
+   "stats": {
+    "cv": 4.904346314953226e-07,
+    "flagged_outliers": [
+     {
+      "index": 3,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 172706625.0
+     },
+     {
+      "index": 4,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 172706401.0
+     }
+    ],
+    "max": 172706625.0,
+    "mean": 172706481.6,
+    "median": 172706468.0,
+    "min": 172706401.0,
+    "n": 5,
+    "p95": 172706593.6,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     172706468.0,
+     172706446.0,
+     172706468.0,
+     172706625.0,
+     172706401.0
+    ],
+    "stdev": 84.70123966034971
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "B"
+  },
+  {
+   "component": "markdown-go",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "benchtime": "5x",
+    "package": ".",
+    "single_shot_workload": false
+   },
+   "raw_values": [
+    5559.0,
+    5559.0,
+    5559.0,
+    5560.0,
+    5558.0
+   ],
+   "scenario_id": "BenchmarkGoldmarkParseWalkProse",
+   "stage": "full_render",
+   "stats": {
+    "cv": 0.00012720035639261513,
+    "flagged_outliers": [],
+    "max": 5560.0,
+    "mean": 5559.0,
+    "median": 5559.0,
+    "min": 5558.0,
+    "n": 5,
+    "p95": 5559.8,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     5559.0,
+     5559.0,
+     5559.0,
+     5560.0,
+     5558.0
+    ],
+    "stdev": 0.7071067811865476
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "count"
+  },
+  {
+   "component": "markdown-go",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "benchtime": "5x",
+    "package": ".",
+    "single_shot_workload": false
+   },
+   "raw_values": [
+    117.56219899999999,
+    116.185733,
+    118.06859999999999,
+    116.859062,
+    116.451392
+   ],
+   "scenario_id": "BenchmarkChromaHighlightFenceOnce",
+   "stage": "full_render",
+   "stats": {
+    "cv": 0.006672082005105289,
+    "flagged_outliers": [],
+    "max": 118.06859999999999,
+    "mean": 117.0253972,
+    "median": 116.859062,
+    "min": 116.185733,
+    "n": 5,
+    "p95": 117.9673198,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     117.56219899999999,
+     116.185733,
+     118.06859999999999,
+     116.859062,
+     116.451392
+    ],
+    "stdev": 0.7808030467984188
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "ms"
+  },
+  {
+   "component": "markdown-go",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "benchtime": "5x",
+    "package": ".",
+    "single_shot_workload": false
+   },
+   "raw_values": [
+    52004920.0,
+    51991907.0,
+    52379041.0,
+    52083148.0,
+    52374710.0
+   ],
+   "scenario_id": "BenchmarkChromaHighlightFenceOnce",
+   "stage": "full_render",
+   "stats": {
+    "cv": 0.003737560678180279,
+    "flagged_outliers": [],
+    "max": 52379041.0,
+    "mean": 52166745.2,
+    "median": 52083148.0,
+    "min": 51991907.0,
+    "n": 5,
+    "p95": 52378174.8,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     52004920.0,
+     51991907.0,
+     52379041.0,
+     52083148.0,
+     52374710.0
+    ],
+    "stdev": 194976.3755681698
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "B"
+  },
+  {
+   "component": "markdown-go",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "benchtime": "5x",
+    "package": ".",
+    "single_shot_workload": false
+   },
+   "raw_values": [
+    742254.0,
+    742223.0,
+    742958.0,
+    742412.0,
+    742971.0
+   ],
+   "scenario_id": "BenchmarkChromaHighlightFenceOnce",
+   "stage": "full_render",
+   "stats": {
+    "cv": 0.0005022476203315868,
+    "flagged_outliers": [],
+    "max": 742971.0,
+    "mean": 742563.6,
+    "median": 742412.0,
+    "min": 742223.0,
+    "n": 5,
+    "p95": 742968.3999999999,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     742254.0,
+     742223.0,
+     742958.0,
+     742412.0,
+     742971.0
+    ],
+    "stdev": 372.9508010448563
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "count"
+  },
+  {
+   "component": "markdown-go",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "benchtime": "1x",
+    "package": ".",
+    "single_shot_workload": true
+   },
+   "raw_values": [
+    47732.464372999995
+   ],
+   "scenario_id": "BenchmarkGlamourFenceGrowth",
+   "stage": "full_render",
+   "stats": {
+    "cv": null,
+    "flagged_outliers": [],
+    "max": 47732.464372999995,
+    "mean": 47732.464372999995,
+    "median": 47732.464372999995,
+    "min": 47732.464372999995,
+    "n": 1,
+    "p95": 47732.464372999995,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     47732.464372999995
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "ms"
+  },
+  {
+   "component": "markdown-go",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "benchtime": "1x",
+    "package": ".",
+    "single_shot_workload": true
+   },
+   "raw_values": [
+    24946463584.0
+   ],
+   "scenario_id": "BenchmarkGlamourFenceGrowth",
+   "stage": "full_render",
+   "stats": {
+    "cv": null,
+    "flagged_outliers": [],
+    "max": 24946463584.0,
+    "mean": 24946463584.0,
+    "median": 24946463584.0,
+    "min": 24946463584.0,
+    "n": 1,
+    "p95": 24946463584.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     24946463584.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "B"
+  },
+  {
+   "component": "markdown-go",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "benchtime": "1x",
+    "package": ".",
+    "single_shot_workload": true
+   },
+   "raw_values": [
+    688773797.0
+   ],
+   "scenario_id": "BenchmarkGlamourFenceGrowth",
+   "stage": "full_render",
+   "stats": {
+    "cv": null,
+    "flagged_outliers": [],
+    "max": 688773797.0,
+    "mean": 688773797.0,
+    "median": 688773797.0,
+    "min": 688773797.0,
+    "n": 1,
+    "p95": 688773797.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     688773797.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "count"
+  },
+  {
+   "component": "markdown-go",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "benchtime": "1x",
+    "package": ".",
+    "single_shot_workload": true
+   },
+   "raw_values": [
+    118325.827616
+   ],
+   "scenario_id": "BenchmarkGlamourProseGrowth",
+   "stage": "full_render",
+   "stats": {
+    "cv": null,
+    "flagged_outliers": [],
+    "max": 118325.827616,
+    "mean": 118325.827616,
+    "median": 118325.827616,
+    "min": 118325.827616,
+    "n": 1,
+    "p95": 118325.827616,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     118325.827616
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "ms"
+  },
+  {
+   "component": "markdown-go",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "benchtime": "1x",
+    "package": ".",
+    "single_shot_workload": true
+   },
+   "raw_values": [
+    37072214248.0
+   ],
+   "scenario_id": "BenchmarkGlamourProseGrowth",
+   "stage": "full_render",
+   "stats": {
+    "cv": null,
+    "flagged_outliers": [],
+    "max": 37072214248.0,
+    "mean": 37072214248.0,
+    "median": 37072214248.0,
+    "min": 37072214248.0,
+    "n": 1,
+    "p95": 37072214248.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     37072214248.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "B"
+  },
+  {
+   "component": "markdown-go",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "benchtime": "1x",
+    "package": ".",
+    "single_shot_workload": true
+   },
+   "raw_values": [
+    3973773436.0
+   ],
+   "scenario_id": "BenchmarkGlamourProseGrowth",
+   "stage": "full_render",
+   "stats": {
+    "cv": null,
+    "flagged_outliers": [],
+    "max": 3973773436.0,
+    "mean": 3973773436.0,
+    "median": 3973773436.0,
+    "min": 3973773436.0,
+    "n": 1,
+    "p95": 3973773436.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     3973773436.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "count"
+  },
+  {
+   "component": "markdown-rust",
+   "instrument": "criterion",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "criterion_mean_ms": 43016078946.66668,
+    "criterion_median_ms": 43014253833.33333,
+    "instrument_detail": "criterion per-sample times / iters from sample.json",
+    "sample_size_requested": 50
+   },
+   "raw_values": [
+    43.088673,
+    43.023722666666664,
+    43.013759666666665,
+    43.097916,
+    42.96584166666666,
+    43.01259433333333,
+    43.052808666666664,
+    43.057325666666664,
+    43.05303266666667,
+    42.97162566666666,
+    42.94606266666666,
+    42.996394,
+    43.011445333333334,
+    42.990906,
+    42.966775,
+    43.003781,
+    43.055888333333336,
+    43.11438033333334,
+    43.041818666666664,
+    43.016485333333335,
+    43.080009,
+    43.089113,
+    43.029693333333334,
+    43.04413366666667,
+    42.970583,
+    42.989719666666666,
+    43.00194333333334,
+    43.03748566666666,
+    42.96460966666666,
+    43.03978433333334,
+    42.970750333333335,
+    43.03921866666666,
+    42.96074766666666,
+    43.07762733333334,
+    43.02226866666666,
+    43.032815666666664,
+    43.00005,
+    43.019196666666666,
+    43.050512,
+    42.987751,
+    42.932865,
+    42.978411333333334,
+    42.95377333333334,
+    43.014748,
+    42.966552666666665,
+    42.994062,
+    42.96434466666666,
+    43.062404666666666,
+    43.059469,
+    42.98806733333333
+   ],
+   "scenario_id": "fence_e2e",
+   "stage": "full_render",
+   "stats": {
+    "cv": 0.0010132727232355385,
+    "flagged_outliers": [],
+    "max": 43.11438033333334,
+    "mean": 43.01607894666667,
+    "median": 43.01425383333333,
+    "min": 42.932865,
+    "n": 50,
+    "p95": 43.088915,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     43.088673,
+     43.023722666666664,
+     43.013759666666665,
+     43.097916,
+     42.96584166666666,
+     43.01259433333333,
+     43.052808666666664,
+     43.057325666666664,
+     43.05303266666667,
+     42.97162566666666,
+     42.94606266666666,
+     42.996394,
+     43.011445333333334,
+     42.990906,
+     42.966775,
+     43.003781,
+     43.055888333333336,
+     43.11438033333334,
+     43.041818666666664,
+     43.016485333333335,
+     43.080009,
+     43.089113,
+     43.029693333333334,
+     43.04413366666667,
+     42.970583,
+     42.989719666666666,
+     43.00194333333334,
+     43.03748566666666,
+     42.96460966666666,
+     43.03978433333334,
+     42.970750333333335,
+     43.03921866666666,
+     42.96074766666666,
+     43.07762733333334,
+     43.02226866666666,
+     43.032815666666664,
+     43.00005,
+     43.019196666666666,
+     43.050512,
+     42.987751,
+     42.932865,
+     42.978411333333334,
+     42.95377333333334,
+     43.014748,
+     42.966552666666665,
+     42.994062,
+     42.96434466666666,
+     43.062404666666666,
+     43.059469,
+     42.98806733333333
+    ],
+    "stdev": 0.04358701945720385
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "ms"
+  },
+  {
+   "component": "markdown-rust",
+   "instrument": "criterion",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "criterion_mean_ms": 12604774876320.0,
+    "criterion_median_ms": 12607022595500.0,
+    "instrument_detail": "criterion per-sample times / iters from sample.json",
+    "sample_size_requested": 50
+   },
+   "raw_values": [
+    12624.47144,
+    12536.429565,
+    12597.878895,
+    12571.488475,
+    12607.628093,
+    12609.651136,
+    12609.280065,
+    12610.410724,
+    12608.673326,
+    12610.238192,
+    12606.553862,
+    12607.263235,
+    12601.053878,
+    12605.608388,
+    12609.724173,
+    12600.47929,
+    12609.327816,
+    12610.182144,
+    12608.352971,
+    12606.634442,
+    12605.04318,
+    12609.271401,
+    12603.458363,
+    12610.576841,
+    12607.921639,
+    12606.2079,
+    12606.047296,
+    12606.035438,
+    12604.063956,
+    12609.909966,
+    12606.923965,
+    12612.546023,
+    12611.856882,
+    12608.210908,
+    12609.227412,
+    12608.638835,
+    12610.65788,
+    12607.476296,
+    12602.767606,
+    12602.209531,
+    12598.349941,
+    12603.747828,
+    12602.152921,
+    12604.685486,
+    12605.414463,
+    12603.497199,
+    12602.301616,
+    12607.121226,
+    12603.699805,
+    12607.391903
+   ],
+   "scenario_id": "fence_growth_full_rerender",
+   "stage": "full_render",
+   "stats": {
+    "cv": 0.0009386721690833943,
+    "flagged_outliers": [
+     {
+      "index": 0,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 12624.47144
+     },
+     {
+      "index": 1,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 12536.429565
+     },
+     {
+      "index": 2,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 12597.878895
+     },
+     {
+      "index": 3,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 12571.488475
+     },
+     {
+      "index": 40,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 12598.349941
+     }
+    ],
+    "max": 12624.47144,
+    "mean": 12604.774876320002,
+    "median": 12607.022595499999,
+    "min": 12536.429565,
+    "n": 50,
+    "p95": 12611.3173311,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     12624.47144,
+     12536.429565,
+     12597.878895,
+     12571.488475,
+     12607.628093,
+     12609.651136,
+     12609.280065,
+     12610.410724,
+     12608.673326,
+     12610.238192,
+     12606.553862,
+     12607.263235,
+     12601.053878,
+     12605.608388,
+     12609.724173,
+     12600.47929,
+     12609.327816,
+     12610.182144,
+     12608.352971,
+     12606.634442,
+     12605.04318,
+     12609.271401,
+     12603.458363,
+     12610.576841,
+     12607.921639,
+     12606.2079,
+     12606.047296,
+     12606.035438,
+     12604.063956,
+     12609.909966,
+     12606.923965,
+     12612.546023,
+     12611.856882,
+     12608.210908,
+     12609.227412,
+     12608.638835,
+     12610.65788,
+     12607.476296,
+     12602.767606,
+     12602.209531,
+     12598.349941,
+     12603.747828,
+     12602.152921,
+     12604.685486,
+     12605.414463,
+     12603.497199,
+     12602.301616,
+     12607.121226,
+     12603.699805,
+     12607.391903
+    ],
+    "stdev": 11.831751373963169
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "ms"
+  },
+  {
+   "component": "markdown-rust",
+   "instrument": "criterion",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "criterion_mean_ms": 42342139560.0,
+    "criterion_median_ms": 42337207500.0,
+    "instrument_detail": "criterion per-sample times / iters from sample.json",
+    "sample_size_requested": 50
+   },
+   "raw_values": [
+    42.398707333333334,
+    42.44072833333333,
+    42.37281733333334,
+    42.426117,
+    42.34782933333334,
+    42.41738566666666,
+    42.393309333333335,
+    42.370904,
+    42.40401166666666,
+    42.301355,
+    42.31830766666666,
+    42.308990333333334,
+    42.322158333333334,
+    42.36523733333333,
+    42.32724366666666,
+    42.346383,
+    42.357989,
+    42.30559,
+    42.348084666666665,
+    42.315614333333336,
+    42.409329,
+    42.343820666666666,
+    42.351036666666666,
+    42.343268333333334,
+    42.34678366666667,
+    42.36703766666666,
+    42.337597,
+    42.336818,
+    42.370158,
+    42.3606,
+    42.36909833333333,
+    42.31406833333334,
+    42.334355,
+    42.32480233333334,
+    42.33012266666666,
+    42.31415366666666,
+    42.35616666666667,
+    42.294582,
+    42.321666,
+    42.311521666666664,
+    42.316447,
+    42.29756066666666,
+    42.28608,
+    42.299702,
+    42.348467666666664,
+    42.316508666666664,
+    42.335557666666666,
+    42.288744,
+    42.31380433333334,
+    42.278357
+   ],
+   "scenario_id": "fence_growth_incremental",
+   "stage": "full_render",
+   "stats": {
+    "cv": 0.0008913434984977732,
+    "flagged_outliers": [
+     {
+      "index": 1,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 42.44072833333333
+     },
+     {
+      "index": 3,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 42.426117
+     },
+     {
+      "index": 5,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 42.41738566666666
+     }
+    ],
+    "max": 42.44072833333333,
+    "mean": 42.34213955999999,
+    "median": 42.337207500000005,
+    "min": 42.278357,
+    "n": 50,
+    "p95": 42.41376016666666,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     42.398707333333334,
+     42.44072833333333,
+     42.37281733333334,
+     42.426117,
+     42.34782933333334,
+     42.41738566666666,
+     42.393309333333335,
+     42.370904,
+     42.40401166666666,
+     42.301355,
+     42.31830766666666,
+     42.308990333333334,
+     42.322158333333334,
+     42.36523733333333,
+     42.32724366666666,
+     42.346383,
+     42.357989,
+     42.30559,
+     42.348084666666665,
+     42.315614333333336,
+     42.409329,
+     42.343820666666666,
+     42.351036666666666,
+     42.343268333333334,
+     42.34678366666667,
+     42.36703766666666,
+     42.337597,
+     42.336818,
+     42.370158,
+     42.3606,
+     42.36909833333333,
+     42.31406833333334,
+     42.334355,
+     42.32480233333334,
+     42.33012266666666,
+     42.31415366666666,
+     42.35616666666667,
+     42.294582,
+     42.321666,
+     42.311521666666664,
+     42.316447,
+     42.29756066666666,
+     42.28608,
+     42.299702,
+     42.348467666666664,
+     42.316508666666664,
+     42.335557666666666,
+     42.288744,
+     42.31380433333334,
+     42.278357
+    ],
+    "stdev": 0.037741390809291356
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "ms"
+  },
+  {
+   "component": "markdown-rust",
+   "instrument": "criterion",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "criterion_mean_ms": 41866417260.00001,
+    "criterion_median_ms": 41862040333.33333,
+    "instrument_detail": "criterion per-sample times / iters from sample.json",
+    "sample_size_requested": 50
+   },
+   "raw_values": [
+    41.90156666666667,
+    41.854126666666666,
+    41.887948,
+    41.900903,
+    41.86903866666666,
+    41.840795666666665,
+    41.880596,
+    41.84461733333334,
+    41.857628,
+    41.857605666666664,
+    41.885089666666666,
+    41.880953,
+    41.858595333333334,
+    41.86536066666667,
+    41.900297333333334,
+    41.852629666666665,
+    41.860043,
+    41.860814,
+    41.90718,
+    41.934925,
+    41.921207,
+    41.878209,
+    41.906572,
+    41.868926,
+    41.887892,
+    41.87701666666666,
+    41.87435033333334,
+    41.881769,
+    41.888937,
+    41.847731,
+    41.888209,
+    41.84191233333333,
+    41.863987,
+    41.852619,
+    41.84896833333334,
+    41.84994966666667,
+    41.857878,
+    41.80540466666666,
+    41.839962666666665,
+    41.817077,
+    41.84411466666666,
+    41.836405666666664,
+    41.833869,
+    41.871633,
+    41.86326666666666,
+    41.82724366666666,
+    41.852415,
+    41.925075,
+    41.821673,
+    41.84587633333334
+   ],
+   "scenario_id": "fence_parse_highlight",
+   "stage": "full_render",
+   "stats": {
+    "cv": 0.0006675754522570023,
+    "flagged_outliers": [
+     {
+      "index": 19,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 41.934925
+     },
+     {
+      "index": 20,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 41.921207
+     },
+     {
+      "index": 37,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 41.80540466666666
+     },
+     {
+      "index": 47,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 41.925075
+     }
+    ],
+    "max": 41.934925,
+    "mean": 41.86641726,
+    "median": 41.862040333333326,
+    "min": 41.80540466666666,
+    "n": 50,
+    "p95": 41.914894849999996,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     41.90156666666667,
+     41.854126666666666,
+     41.887948,
+     41.900903,
+     41.86903866666666,
+     41.840795666666665,
+     41.880596,
+     41.84461733333334,
+     41.857628,
+     41.857605666666664,
+     41.885089666666666,
+     41.880953,
+     41.858595333333334,
+     41.86536066666667,
+     41.900297333333334,
+     41.852629666666665,
+     41.860043,
+     41.860814,
+     41.90718,
+     41.934925,
+     41.921207,
+     41.878209,
+     41.906572,
+     41.868926,
+     41.887892,
+     41.87701666666666,
+     41.87435033333334,
+     41.881769,
+     41.888937,
+     41.847731,
+     41.888209,
+     41.84191233333333,
+     41.863987,
+     41.852619,
+     41.84896833333334,
+     41.84994966666667,
+     41.857878,
+     41.80540466666666,
+     41.839962666666665,
+     41.817077,
+     41.84411466666666,
+     41.836405666666664,
+     41.833869,
+     41.871633,
+     41.86326666666666,
+     41.82724366666666,
+     41.852415,
+     41.925075,
+     41.821673,
+     41.84587633333334
+    ],
+    "stdev": 0.027948992436724863
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "ms"
+  },
+  {
+   "component": "markdown-rust",
+   "instrument": "criterion",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "criterion_mean_ms": 1870687593.585492,
+    "criterion_median_ms": 1870325826.3457558,
+    "instrument_detail": "criterion per-sample times / iters from sample.json",
+    "sample_size_requested": 50
+   },
+   "raw_values": [
+    1.869952,
+    1.8720318333333332,
+    1.8720986666666668,
+    1.873136,
+    1.8709397333333333,
+    1.872202611111111,
+    1.8744202380952382,
+    1.8710142916666668,
+    1.870975037037037,
+    1.8691636666666667,
+    1.870298606060606,
+    1.8702332777777777,
+    1.8709878461538463,
+    1.872584761904762,
+    1.8728088666666667,
+    1.8699336041666668,
+    1.8718588039215687,
+    1.8724801296296296,
+    1.872986947368421,
+    1.8732459833333335,
+    1.871345492063492,
+    1.8716472424242425,
+    1.8690395652173915,
+    1.8696011527777778,
+    1.86899576,
+    1.8717140256410258,
+    1.8688906790123456,
+    1.8703041309523811,
+    1.869990287356322,
+    1.8690409888888888,
+    1.869720182795699,
+    1.8699252708333332,
+    1.870715181818182,
+    1.8698686470588237,
+    1.8696647714285712,
+    1.8694154074074074,
+    1.8697004684684684,
+    1.8700754385964913,
+    1.8693330341880343,
+    1.87197725,
+    1.8680263414634146,
+    1.8719735634920633,
+    1.8710745813953487,
+    1.8700770227272727,
+    1.8684066222222222,
+    1.8703475217391303,
+    1.8699970496453902,
+    1.870601423611111,
+    1.869137224489796,
+    1.8704204466666667
+   ],
+   "scenario_id": "list_e2e",
+   "stage": "full_render",
+   "stats": {
+    "cv": 0.0007546187452145484,
+    "flagged_outliers": [
+     {
+      "index": 6,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 1.8744202380952382
+     }
+    ],
+    "max": 1.8744202380952382,
+    "mean": 1.8706875935854925,
+    "median": 1.8703258263457556,
+    "min": 1.8680263414634146,
+    "n": 50,
+    "p95": 1.8730689263157896,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     1.869952,
+     1.8720318333333332,
+     1.8720986666666668,
+     1.873136,
+     1.8709397333333333,
+     1.872202611111111,
+     1.8744202380952382,
+     1.8710142916666668,
+     1.870975037037037,
+     1.8691636666666667,
+     1.870298606060606,
+     1.8702332777777777,
+     1.8709878461538463,
+     1.872584761904762,
+     1.8728088666666667,
+     1.8699336041666668,
+     1.8718588039215687,
+     1.8724801296296296,
+     1.872986947368421,
+     1.8732459833333335,
+     1.871345492063492,
+     1.8716472424242425,
+     1.8690395652173915,
+     1.8696011527777778,
+     1.86899576,
+     1.8717140256410258,
+     1.8688906790123456,
+     1.8703041309523811,
+     1.869990287356322,
+     1.8690409888888888,
+     1.869720182795699,
+     1.8699252708333332,
+     1.870715181818182,
+     1.8698686470588237,
+     1.8696647714285712,
+     1.8694154074074074,
+     1.8697004684684684,
+     1.8700754385964913,
+     1.8693330341880343,
+     1.87197725,
+     1.8680263414634146,
+     1.8719735634920633,
+     1.8710745813953487,
+     1.8700770227272727,
+     1.8684066222222222,
+     1.8703475217391303,
+     1.8699970496453902,
+     1.870601423611111,
+     1.869137224489796,
+     1.8704204466666667
+    ],
+    "stdev": 0.0014116559245599073
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "ms"
+  },
+  {
+   "component": "markdown-rust",
+   "instrument": "criterion",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "criterion_mean_ms": 82555393.8663616,
+    "criterion_median_ms": 82541603.43822844,
+    "instrument_detail": "criterion per-sample times / iters from sample.json",
+    "sample_size_requested": 50
+   },
+   "raw_values": [
+    0.08290114583333333,
+    0.08268920833333333,
+    0.08256224305555557,
+    0.08263870833333332,
+    0.08252742916666667,
+    0.08259293055555557,
+    0.08260802976190476,
+    0.08265552604166668,
+    0.08257499768518518,
+    0.08261037708333334,
+    0.08254182386363637,
+    0.08261482291666668,
+    0.08254138301282052,
+    0.0825996994047619,
+    0.08255796111111112,
+    0.08258541927083334,
+    0.08269162867647059,
+    0.08253375694444444,
+    0.08254426644736843,
+    0.08254718541666665,
+    0.08256766765873017,
+    0.08254877746212122,
+    0.08252711231884058,
+    0.08251881423611111,
+    0.08252674,
+    0.08249511298076924,
+    0.08249400231481482,
+    0.08255602008928571,
+    0.08251664942528736,
+    0.08250456458333334,
+    0.08248941666666668,
+    0.082503365234375,
+    0.08247985795454546,
+    0.08250016053921569,
+    0.08256068928571428,
+    0.08256990972222222,
+    0.08253837668918919,
+    0.08251276918859649,
+    0.08254631623931623,
+    0.08265640677083333,
+    0.0824829156504065,
+    0.0825333125,
+    0.08257050872093023,
+    0.08249096259469697,
+    0.08249568333333333,
+    0.0824895276268116,
+    0.0825207030141844,
+    0.08250739713541667,
+    0.08245746088435374,
+    0.08248994958333333
+   ],
+   "scenario_id": "mixed_e2e",
+   "stage": "full_render",
+   "stats": {
+    "cv": 0.0008947077947041095,
+    "flagged_outliers": [
+     {
+      "index": 0,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 0.08290114583333333
+     },
+     {
+      "index": 1,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 0.08268920833333333
+     },
+     {
+      "index": 7,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 0.08265552604166668
+     },
+     {
+      "index": 16,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 0.08269162867647059
+     },
+     {
+      "index": 39,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 0.08265640677083333
+     }
+    ],
+    "max": 0.08290114583333333,
+    "mean": 0.08255539386636165,
+    "median": 0.08254160343822844,
+    "min": 0.08245746088435374,
+    "n": 50,
+    "p95": 0.08267444763020833,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     0.08290114583333333,
+     0.08268920833333333,
+     0.08256224305555557,
+     0.08263870833333332,
+     0.08252742916666667,
+     0.08259293055555557,
+     0.08260802976190476,
+     0.08265552604166668,
+     0.08257499768518518,
+     0.08261037708333334,
+     0.08254182386363637,
+     0.08261482291666668,
+     0.08254138301282052,
+     0.0825996994047619,
+     0.08255796111111112,
+     0.08258541927083334,
+     0.08269162867647059,
+     0.08253375694444444,
+     0.08254426644736843,
+     0.08254718541666665,
+     0.08256766765873017,
+     0.08254877746212122,
+     0.08252711231884058,
+     0.08251881423611111,
+     0.08252674,
+     0.08249511298076924,
+     0.08249400231481482,
+     0.08255602008928571,
+     0.08251664942528736,
+     0.08250456458333334,
+     0.08248941666666668,
+     0.082503365234375,
+     0.08247985795454546,
+     0.08250016053921569,
+     0.08256068928571428,
+     0.08256990972222222,
+     0.08253837668918919,
+     0.08251276918859649,
+     0.08254631623931623,
+     0.08265640677083333,
+     0.0824829156504065,
+     0.0825333125,
+     0.08257050872093023,
+     0.08249096259469697,
+     0.08249568333333333,
+     0.0824895276268116,
+     0.0825207030141844,
+     0.08250739713541667,
+     0.08245746088435374,
+     0.08248994958333333
+    ],
+    "stdev": 7.386295438710161e-05
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "ms"
+  },
+  {
+   "component": "markdown-rust",
+   "instrument": "criterion",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "criterion_mean_ms": 665292292.1288787,
+    "criterion_median_ms": 665176228.0939476,
+    "instrument_detail": "criterion per-sample times / iters from sample.json",
+    "sample_size_requested": 50
+   },
+   "raw_values": [
+    0.6657358333333334,
+    0.6635213333333334,
+    0.6639345555555555,
+    0.6649389583333334,
+    0.6658997,
+    0.6662113055555555,
+    0.6649967142857143,
+    0.6648817916666666,
+    0.6651189074074074,
+    0.6631485833333334,
+    0.6638764090909091,
+    0.6635386944444445,
+    0.6648657948717949,
+    0.666181880952381,
+    0.6676907666666667,
+    0.6642704270833334,
+    0.6661700196078432,
+    0.6648016481481482,
+    0.6649558771929824,
+    0.6669271916666667,
+    0.6655092936507936,
+    0.665977909090909,
+    0.6631677391304348,
+    0.6638700416666666,
+    0.6683462,
+    0.6692457307692308,
+    0.6696420679012346,
+    0.6657307738095238,
+    0.6667326264367816,
+    0.6646636333333333,
+    0.6639742096774194,
+    0.663445125,
+    0.6636258232323233,
+    0.6662203284313726,
+    0.6654447571428572,
+    0.6653085138888889,
+    0.6661834324324324,
+    0.6668895350877193,
+    0.6643715598290598,
+    0.6638913625,
+    0.6652335487804879,
+    0.6641121547619048,
+    0.6655459418604651,
+    0.6662670075757575,
+    0.6657164555555555,
+    0.6655178224637681,
+    0.6641360390070923,
+    0.6638837673611111,
+    0.664915843537415,
+    0.66537897
+   ],
+   "scenario_id": "prose_e2e",
+   "stage": "full_render",
+   "stats": {
+    "cv": 0.002176228930846237,
+    "flagged_outliers": [
+     {
+      "index": 24,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 0.6683462
+     },
+     {
+      "index": 25,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 0.6692457307692308
+     },
+     {
+      "index": 26,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 0.6696420679012346
+     }
+    ],
+    "max": 0.6696420679012346,
+    "mean": 0.6652922921288789,
+    "median": 0.6651762280939477,
+    "min": 0.6631485833333334,
+    "n": 50,
+    "p95": 0.668051255,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     0.6657358333333334,
+     0.6635213333333334,
+     0.6639345555555555,
+     0.6649389583333334,
+     0.6658997,
+     0.6662113055555555,
+     0.6649967142857143,
+     0.6648817916666666,
+     0.6651189074074074,
+     0.6631485833333334,
+     0.6638764090909091,
+     0.6635386944444445,
+     0.6648657948717949,
+     0.666181880952381,
+     0.6676907666666667,
+     0.6642704270833334,
+     0.6661700196078432,
+     0.6648016481481482,
+     0.6649558771929824,
+     0.6669271916666667,
+     0.6655092936507936,
+     0.665977909090909,
+     0.6631677391304348,
+     0.6638700416666666,
+     0.6683462,
+     0.6692457307692308,
+     0.6696420679012346,
+     0.6657307738095238,
+     0.6667326264367816,
+     0.6646636333333333,
+     0.6639742096774194,
+     0.663445125,
+     0.6636258232323233,
+     0.6662203284313726,
+     0.6654447571428572,
+     0.6653085138888889,
+     0.6661834324324324,
+     0.6668895350877193,
+     0.6643715598290598,
+     0.6638913625,
+     0.6652335487804879,
+     0.6641121547619048,
+     0.6655459418604651,
+     0.6662670075757575,
+     0.6657164555555555,
+     0.6655178224637681,
+     0.6641360390070923,
+     0.6638837673611111,
+     0.664915843537415,
+     0.66537897
+    ],
+    "stdev": 0.0014478283335998725
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "ms"
+  },
+  {
+   "component": "markdown-rust",
+   "instrument": "criterion",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "criterion_mean_ms": 366665299660.0,
+    "criterion_median_ms": 366612296000.0,
+    "instrument_detail": "criterion per-sample times / iters from sample.json",
+    "sample_size_requested": 50
+   },
+   "raw_values": [
+    367.001406,
+    366.607885,
+    366.679876,
+    368.064373,
+    366.379709,
+    366.20695,
+    366.809161,
+    366.127458,
+    366.505779,
+    366.143883,
+    366.97151,
+    366.833237,
+    366.761194,
+    366.936371,
+    366.581783,
+    367.663061,
+    367.402903,
+    367.657948,
+    367.648837,
+    367.347907,
+    367.655228,
+    367.634668,
+    367.129006,
+    365.947059,
+    365.86254,
+    365.87194,
+    366.94755,
+    365.858611,
+    366.683266,
+    366.735636,
+    366.016827,
+    366.350978,
+    366.891627,
+    365.672608,
+    366.604603,
+    366.271592,
+    366.745802,
+    366.788101,
+    366.354469,
+    366.616707,
+    367.373638,
+    367.150329,
+    366.29921,
+    366.177282,
+    366.465211,
+    366.27808,
+    366.007539,
+    366.10316,
+    366.52139,
+    365.919095
+   ],
+   "scenario_id": "prose_growth_full_rerender",
+   "stage": "full_render",
+   "stats": {
+    "cv": 0.0015712164154920221,
+    "flagged_outliers": [
+     {
+      "index": 3,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 368.064373
+     }
+    ],
+    "max": 368.064373,
+    "mean": 366.66529966,
+    "median": 366.612296,
+    "min": 365.672608,
+    "n": 50,
+    "p95": 367.656724,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     367.001406,
+     366.607885,
+     366.679876,
+     368.064373,
+     366.379709,
+     366.20695,
+     366.809161,
+     366.127458,
+     366.505779,
+     366.143883,
+     366.97151,
+     366.833237,
+     366.761194,
+     366.936371,
+     366.581783,
+     367.663061,
+     367.402903,
+     367.657948,
+     367.648837,
+     367.347907,
+     367.655228,
+     367.634668,
+     367.129006,
+     365.947059,
+     365.86254,
+     365.87194,
+     366.94755,
+     365.858611,
+     366.683266,
+     366.735636,
+     366.016827,
+     366.350978,
+     366.891627,
+     365.672608,
+     366.604603,
+     366.271592,
+     366.745802,
+     366.788101,
+     366.354469,
+     366.616707,
+     367.373638,
+     367.150329,
+     366.29921,
+     366.177282,
+     366.465211,
+     366.27808,
+     366.007539,
+     366.10316,
+     366.52139,
+     365.919095
+    ],
+    "stdev": 0.5761105378170934
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "ms"
+  },
+  {
+   "component": "markdown-rust",
+   "instrument": "criterion",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "criterion_mean_ms": 199415662.1259144,
+    "criterion_median_ms": 199535300.0,
+    "instrument_detail": "criterion per-sample times / iters from sample.json",
+    "sample_size_requested": 50
+   },
+   "raw_values": [
+    0.1999953,
+    0.199546275,
+    0.19977955,
+    0.1998826875,
+    0.19970497,
+    0.19976841666666667,
+    0.19965762857142857,
+    0.199524325,
+    0.19967759444444444,
+    0.19981713,
+    0.19966793636363636,
+    0.19964795000000002,
+    0.19939466153846155,
+    0.1979325607142857,
+    0.19859638000000002,
+    0.1986127875,
+    0.19855775294117647,
+    0.19856390555555556,
+    0.19865903157894738,
+    0.19880250500000002,
+    0.19968454047619047,
+    0.19983917727272726,
+    0.19973855434782609,
+    0.19981406875000002,
+    0.19985824600000002,
+    0.19972476153846155,
+    0.19977181851851852,
+    0.19974576964285715,
+    0.19979138275862068,
+    0.1997572833333333,
+    0.19981323548387095,
+    0.20204048125000001,
+    0.1999264393939394,
+    0.19935186470588234,
+    0.19945604428571428,
+    0.19914859444444444,
+    0.19888344054054052,
+    0.1988159592105263,
+    0.1992109358974359,
+    0.198826845,
+    0.1988407487804878,
+    0.19904340952380953,
+    0.19907019534883721,
+    0.19949186022727272,
+    0.1991245911111111,
+    0.19912809347826088,
+    0.19917310212765957,
+    0.1991693791666667,
+    0.19910771530612245,
+    0.19964522
+   ],
+   "scenario_id": "prose_parse_only",
+   "stage": "full_render",
+   "stats": {
+    "cv": 0.0030394120611571354,
+    "flagged_outliers": [
+     {
+      "index": 13,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 0.1979325607142857
+     },
+     {
+      "index": 31,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 0.20204048125000001
+     }
+    ],
+    "max": 0.20204048125000001,
+    "mean": 0.19941566212591438,
+    "median": 0.1995353,
+    "min": 0.1979325607142857,
+    "n": 50,
+    "p95": 0.19990675104166666,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     0.1999953,
+     0.199546275,
+     0.19977955,
+     0.1998826875,
+     0.19970497,
+     0.19976841666666667,
+     0.19965762857142857,
+     0.199524325,
+     0.19967759444444444,
+     0.19981713,
+     0.19966793636363636,
+     0.19964795000000002,
+     0.19939466153846155,
+     0.1979325607142857,
+     0.19859638000000002,
+     0.1986127875,
+     0.19855775294117647,
+     0.19856390555555556,
+     0.19865903157894738,
+     0.19880250500000002,
+     0.19968454047619047,
+     0.19983917727272726,
+     0.19973855434782609,
+     0.19981406875000002,
+     0.19985824600000002,
+     0.19972476153846155,
+     0.19977181851851852,
+     0.19974576964285715,
+     0.19979138275862068,
+     0.1997572833333333,
+     0.19981323548387095,
+     0.20204048125000001,
+     0.1999264393939394,
+     0.19935186470588234,
+     0.19945604428571428,
+     0.19914859444444444,
+     0.19888344054054052,
+     0.1988159592105263,
+     0.1992109358974359,
+     0.198826845,
+     0.1988407487804878,
+     0.19904340952380953,
+     0.19907019534883721,
+     0.19949186022727272,
+     0.1991245911111111,
+     0.19912809347826088,
+     0.19917310212765957,
+     0.1991693791666667,
+     0.19910771530612245,
+     0.19964522
+    ],
+    "stdev": 0.0006061063686491403
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "ms"
+  },
+  {
+   "component": "markdown-go",
+   "instrument": "wait4_rusage",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "partial_reps": false,
+    "sha256": "29cd0a6a3ee7f90cd41f362a67782f98cc4c01e420432b7681e663885c8c8d17",
+    "size_bytes": 10819282
+   },
+   "raw_values": [
+    16.372564999983297,
+    16.393125999911717,
+    16.366389000040726,
+    16.408375000082742,
+    16.363077000050907,
+    16.595729000073334,
+    16.340450999905443
+   ],
+   "scenario_id": "noop_footprint",
+   "stage": "binary",
+   "stats": {
+    "cv": 0.005278447814194381,
+    "flagged_outliers": [
+     {
+      "index": 5,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 16.595729000073334
+     }
+    ],
+    "max": 16.595729000073334,
+    "mean": 16.405673142864025,
+    "median": 16.372564999983297,
+    "min": 16.340450999905443,
+    "n": 7,
+    "p95": 16.539522800076156,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     16.372564999983297,
+     16.393125999911717,
+     16.366389000040726,
+     16.408375000082742,
+     16.363077000050907,
+     16.595729000073334,
+     16.340450999905443
+    ],
+    "stdev": 0.08659648954133807
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "ms"
+  },
+  {
+   "component": "markdown-go",
+   "instrument": "wait4_rusage",
+   "metric_kind": "peak_rss_kib",
+   "notes": {
+    "partial_reps": false,
+    "sha256": "29cd0a6a3ee7f90cd41f362a67782f98cc4c01e420432b7681e663885c8c8d17",
+    "size_bytes": 10819282
+   },
+   "raw_values": [
+    17756,
+    17756,
+    17756,
+    17756,
+    17756,
+    17756,
+    17756
+   ],
+   "scenario_id": "noop_footprint",
+   "stage": "binary",
+   "stats": {
+    "cv": 0.0,
+    "flagged_outliers": [],
+    "max": 17756,
+    "mean": 17756.0,
+    "median": 17756,
+    "min": 17756,
+    "n": 7,
+    "p95": 17756.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     17756,
+     17756,
+     17756,
+     17756,
+     17756,
+     17756,
+     17756
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "KiB"
+  },
+  {
+   "component": "markdown-rust",
+   "instrument": "wait4_rusage",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "partial_reps": false,
+    "sha256": "636281e11d1e32153c6a0b5063c8879f5010538311fad7d0ea4dbcbd83ff182f",
+    "size_bytes": 2348664
+   },
+   "raw_values": [
+    1.359606000050917,
+    1.3427100000171777,
+    1.3421019998531847,
+    1.3014029998430487,
+    1.313036000055945,
+    1.3140440000825038,
+    1.3329650000741822
+   ],
+   "scenario_id": "noop_footprint",
+   "stage": "binary",
+   "stats": {
+    "cv": 0.015510405921774561,
+    "flagged_outliers": [],
+    "max": 1.359606000050917,
+    "mean": 1.329409428568137,
+    "median": 1.3329650000741822,
+    "min": 1.3014029998430487,
+    "n": 7,
+    "p95": 1.3545372000407951,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     1.359606000050917,
+     1.3427100000171777,
+     1.3421019998531847,
+     1.3014029998430487,
+     1.313036000055945,
+     1.3140440000825038,
+     1.3329650000741822
+    ],
+    "stdev": 0.020619679873326167
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "ms"
+  },
+  {
+   "component": "markdown-rust",
+   "instrument": "wait4_rusage",
+   "metric_kind": "peak_rss_kib",
+   "notes": {
+    "partial_reps": false,
+    "sha256": "636281e11d1e32153c6a0b5063c8879f5010538311fad7d0ea4dbcbd83ff182f",
+    "size_bytes": 2348664
+   },
+   "raw_values": [
+    19672,
+    19672,
+    19672,
+    19672,
+    19672,
+    19672,
+    19672
+   ],
+   "scenario_id": "noop_footprint",
+   "stage": "binary",
+   "stats": {
+    "cv": 0.0,
+    "flagged_outliers": [],
+    "max": 19672,
+    "mean": 19672.0,
+    "median": 19672,
+    "min": 19672,
+    "n": 7,
+    "p95": 19672.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     19672,
+     19672,
+     19672,
+     19672,
+     19672,
+     19672,
+     19672
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "B",
+   "unit": "KiB"
+  }
+ ]
+}

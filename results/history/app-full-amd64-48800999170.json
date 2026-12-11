@@ -1,0 +1,5098 @@
+{
+ "envelope": {
+  "config": {
+   "binaries": {
+    "fork": {
+     "go_version_m_sha256": "702f30e2aab54bd29aa6881a6c06f751337cafc92fdf96d31e1c126cb9d5291d",
+     "path": "/home/runner/work/crush-bench/crush-bench/results/crush-fork",
+     "sha256": "5ff029dec5a091a5caa95900dcb0ac8b59ba334b5bb2c51da2678bf4850866e4",
+     "size_bytes": 65081468
+    },
+    "upstream": {
+     "go_version_m_sha256": "013b4dd567fa035312b3cf844102a3c9196e54e9c0ce1d7dcd34bc2acd0935d3",
+     "path": "/home/runner/work/crush-bench/crush-bench/results/crush-upstream",
+     "sha256": "ab15bc2239b1c49a8b1379a1746179bf15e2f265e663bda652e38e6925b90151",
+     "size_bytes": 109609084
+    }
+   },
+   "cgo_enabled": "0",
+   "env_scrubbed": [
+    "LD_PRELOAD",
+    "provider auto-update disabled",
+    "metrics disabled",
+    "client_server=0",
+    "per-label isolated HOME/XDG/proj dirs"
+   ],
+   "goexperiment": "greenteagc",
+   "gomaxprocs": "runner_default",
+   "profile": "full",
+   "reps": 7,
+   "warmup": 2
+  },
+  "git": {
+   "bench_repo": {
+    "path": "/home/runner/work/crush-bench/crush-bench/bench",
+    "ref": "main",
+    "sha": "f3c9f21f2c6982cfda707daf9b57b8de075e45be"
+   },
+   "fork": {
+    "path": "/home/runner/work/crush-bench/crush-bench/fork",
+    "ref": "HEAD",
+    "sha": "36beaa3e9c6e99b4a3688033e0ddf8e9e8711643"
+   },
+   "upstream": {
+    "path": "/home/runner/work/crush-bench/crush-bench/upstream",
+    "ref": "HEAD",
+    "sha": "e833ada3a10a084c2068539a110d0f9cd72fed43"
+   }
+  },
+  "kind": "app",
+  "machine": {
+   "arch": "x86_64",
+   "cpu_cores": 4,
+   "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+   "image_os": "ubuntu24",
+   "kernel": "7.0.0-1018-aws",
+   "os": "Linux",
+   "ram_bytes": 16464273408,
+   "runner_label": "Linux-x86_64",
+   "runner_os": "Linux"
+  },
+  "run_id": "3ddfad31-2d00-4719-9241-b4a63b30aa24",
+  "schema_version": 1,
+  "started_at_utc": "2026-12-11T14:19:57Z",
+  "toolchain": {
+   "cargo_version": "cargo 1.99.1 (5f94df478 2026-08-27)",
+   "cgo_enabled": "0",
+   "go_version": "go version go1.27.4 linux/amd64",
+   "goexperiment": "greenteagc",
+   "python_version": "3.12.3",
+   "rustc_version": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+  }
+ },
+ "series": [
+  {
+   "component": "crush-upstream",
+   "instrument": "wait4_rusage",
+   "metric_kind": "wall_time_ms",
+   "raw_values": [
+    24.879614000013817,
+    24.146548000004486,
+    23.912773000006382,
+    26.17990800001735,
+    22.982404000003953,
+    24.077133999981015,
+    23.075497999997197
+   ],
+   "scenario_id": "startup_version",
+   "stage": "process",
+   "stats": {
+    "cv": 0.0453882585165998,
+    "flagged_outliers": [
+     {
+      "index": 3,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 26.17990800001735
+     }
+    ],
+    "max": 26.17990800001735,
+    "mean": 24.179125571432028,
+    "median": 24.077133999981015,
+    "min": 22.982404000003953,
+    "n": 7,
+    "p95": 25.78981980001629,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     24.879614000013817,
+     24.146548000004486,
+     23.912773000006382,
+     26.17990800001735,
+     22.982404000003953,
+     24.077133999981015,
+     23.075497999997197
+    ],
+    "stdev": 1.0974484021414856
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "wait4_rusage",
+   "metric_kind": "cpu_time_ms",
+   "raw_values": [
+    33.833,
+    31.665,
+    31.605,
+    32.489999999999995,
+    30.781999999999996,
+    31.134999999999994,
+    31.128999999999998
+   ],
+   "scenario_id": "startup_version",
+   "stage": "process",
+   "stats": {
+    "cv": 0.032960669863033636,
+    "flagged_outliers": [
+     {
+      "index": 0,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 33.833
+     }
+    ],
+    "max": 33.833,
+    "mean": 31.805571428571426,
+    "median": 31.605,
+    "min": 30.781999999999996,
+    "n": 7,
+    "p95": 33.430099999999996,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     33.833,
+     31.665,
+     31.605,
+     32.489999999999995,
+     30.781999999999996,
+     31.134999999999994,
+     31.128999999999998
+    ],
+    "stdev": 1.0483329396622778
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "wait4_rusage",
+   "metric_kind": "peak_rss_kib",
+   "raw_values": [
+    62936,
+    62872,
+    61784,
+    62108,
+    62232,
+    62296,
+    62616
+   ],
+   "scenario_id": "startup_version",
+   "stage": "process",
+   "stats": {
+    "cv": 0.006735873444672983,
+    "flagged_outliers": [],
+    "max": 62936,
+    "mean": 62406.28571428572,
+    "median": 62296,
+    "min": 61784,
+    "n": 7,
+    "p95": 62916.8,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     62936,
+     62872,
+     61784,
+     62108,
+     62232,
+     62296,
+     62616
+    ],
+    "stdev": 420.36084272353213
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "KiB"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "wait4_rusage",
+   "metric_kind": "wall_time_ms",
+   "raw_values": [
+    20.662676999990026,
+    21.00456200000167,
+    21.76224900000534,
+    23.846353999999792,
+    19.839990000008356,
+    20.5365879999988,
+    22.37626000001569
+   ],
+   "scenario_id": "startup_version",
+   "stage": "process",
+   "stats": {
+    "cv": 0.06300412087520035,
+    "flagged_outliers": [
+     {
+      "index": 3,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 23.846353999999792
+     }
+    ],
+    "max": 23.846353999999792,
+    "mean": 21.432668571431382,
+    "median": 21.00456200000167,
+    "min": 19.839990000008356,
+    "n": 7,
+    "p95": 23.40532580000456,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     20.662676999990026,
+     21.00456200000167,
+     21.76224900000534,
+     23.846353999999792,
+     19.839990000008356,
+     20.5365879999988,
+     22.37626000001569
+    ],
+    "stdev": 1.3503464413525703
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "wait4_rusage",
+   "metric_kind": "cpu_time_ms",
+   "raw_values": [
+    26.875999999999998,
+    27.43,
+    28.081999999999997,
+    27.311000000000003,
+    26.541999999999998,
+    26.209,
+    28.295
+   ],
+   "scenario_id": "startup_version",
+   "stage": "process",
+   "stats": {
+    "cv": 0.028209075455677697,
+    "flagged_outliers": [],
+    "max": 28.295,
+    "mean": 27.249285714285715,
+    "median": 27.311000000000003,
+    "min": 26.209,
+    "n": 7,
+    "p95": 28.2311,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     26.875999999999998,
+     27.43,
+     28.081999999999997,
+     27.311000000000003,
+     26.541999999999998,
+     26.209,
+     28.295
+    ],
+    "stdev": 0.7686771568276061
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "wait4_rusage",
+   "metric_kind": "peak_rss_kib",
+   "raw_values": [
+    42380,
+    43204,
+    42756,
+    42384,
+    41996,
+    41928,
+    42304
+   ],
+   "scenario_id": "startup_version",
+   "stage": "process",
+   "stats": {
+    "cv": 0.010390439612757003,
+    "flagged_outliers": [
+     {
+      "index": 1,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 43204
+     }
+    ],
+    "max": 43204,
+    "mean": 42421.71428571428,
+    "median": 42380,
+    "min": 41928,
+    "n": 7,
+    "p95": 43069.6,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     42380,
+     43204,
+     42756,
+     42384,
+     41996,
+     41928,
+     42304
+    ],
+    "stdev": 440.7802605553453
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "KiB"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "wait4_rusage",
+   "metric_kind": "wall_time_ms",
+   "raw_values": [
+    26.070938999993132,
+    25.36341999999081,
+    24.99764999998888,
+    26.156898000010642,
+    26.08723199998053,
+    26.0909120000008,
+    26.34639999999422
+   ],
+   "scenario_id": "startup_help",
+   "stage": "process",
+   "stats": {
+    "cv": 0.01908621654547849,
+    "flagged_outliers": [
+     {
+      "index": 1,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 25.36341999999081
+     },
+     {
+      "index": 2,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 24.99764999998888
+     }
+    ],
+    "max": 26.34639999999422,
+    "mean": 25.873350142851287,
+    "median": 26.08723199998053,
+    "min": 24.99764999998888,
+    "n": 7,
+    "p95": 26.289549399999146,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     26.070938999993132,
+     25.36341999999081,
+     24.99764999998888,
+     26.156898000010642,
+     26.08723199998053,
+     26.0909120000008,
+     26.34639999999422
+    ],
+    "stdev": 0.49382436358344645
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "wait4_rusage",
+   "metric_kind": "cpu_time_ms",
+   "raw_values": [
+    35.583999999999996,
+    35.901,
+    33.730999999999995,
+    36.077,
+    35.424,
+    37.071999999999996,
+    34.849
+   ],
+   "scenario_id": "startup_help",
+   "stage": "process",
+   "stats": {
+    "cv": 0.029366434381000034,
+    "flagged_outliers": [
+     {
+      "index": 2,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 33.730999999999995
+     },
+     {
+      "index": 5,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 37.071999999999996
+     }
+    ],
+    "max": 37.071999999999996,
+    "mean": 35.51971428571428,
+    "median": 35.583999999999996,
+    "min": 33.730999999999995,
+    "n": 7,
+    "p95": 36.7735,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     35.583999999999996,
+     35.901,
+     33.730999999999995,
+     36.077,
+     35.424,
+     37.071999999999996,
+     34.849
+    ],
+    "stdev": 1.0430873588032978
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "wait4_rusage",
+   "metric_kind": "peak_rss_kib",
+   "raw_values": [
+    64856,
+    63644,
+    63896,
+    64152,
+    64092,
+    64472,
+    63324
+   ],
+   "scenario_id": "startup_help",
+   "stage": "process",
+   "stats": {
+    "cv": 0.007945324523462574,
+    "flagged_outliers": [],
+    "max": 64856,
+    "mean": 64062.28571428572,
+    "median": 64092,
+    "min": 63324,
+    "n": 7,
+    "p95": 64740.8,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     64856,
+     63644,
+     63896,
+     64152,
+     64092,
+     64472,
+     63324
+    ],
+    "stdev": 508.9956497147804
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "KiB"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "wait4_rusage",
+   "metric_kind": "wall_time_ms",
+   "raw_values": [
+    22.69430100000136,
+    21.65195000000608,
+    23.46987999999328,
+    21.942513999988478,
+    22.732245999975476,
+    21.75152399999547,
+    22.397828999999092
+   ],
+   "scenario_id": "startup_help",
+   "stage": "process",
+   "stats": {
+    "cv": 0.02900385276243801,
+    "flagged_outliers": [],
+    "max": 23.46987999999328,
+    "mean": 22.37717771427989,
+    "median": 22.397828999999092,
+    "min": 21.65195000000608,
+    "n": 7,
+    "p95": 23.24858979998794,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     22.69430100000136,
+     21.65195000000608,
+     23.46987999999328,
+     21.942513999988478,
+     22.732245999975476,
+     21.75152399999547,
+     22.397828999999092
+    ],
+    "stdev": 0.649024367663883
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "wait4_rusage",
+   "metric_kind": "cpu_time_ms",
+   "raw_values": [
+    31.321,
+    28.767,
+    32.357,
+    32.308,
+    31.697999999999997,
+    31.584,
+    31.339
+   ],
+   "scenario_id": "startup_help",
+   "stage": "process",
+   "stats": {
+    "cv": 0.038599090413737894,
+    "flagged_outliers": [
+     {
+      "index": 1,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 28.767
+     }
+    ],
+    "max": 32.357,
+    "mean": 31.339142857142857,
+    "median": 31.584,
+    "min": 28.767,
+    "n": 7,
+    "p95": 32.3423,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     31.321,
+     28.767,
+     32.357,
+     32.308,
+     31.697999999999997,
+     31.584,
+     31.339
+    ],
+    "stdev": 1.2096624086319052
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "wait4_rusage",
+   "metric_kind": "peak_rss_kib",
+   "raw_values": [
+    45128,
+    44556,
+    45180,
+    44680,
+    44364,
+    45108,
+    44620
+   ],
+   "scenario_id": "startup_help",
+   "stage": "process",
+   "stats": {
+    "cv": 0.007306914518699464,
+    "flagged_outliers": [],
+    "max": 45180,
+    "mean": 44805.142857142855,
+    "median": 44680,
+    "min": 44364,
+    "n": 7,
+    "p95": 45164.4,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     45128,
+     44556,
+     45180,
+     44680,
+     44364,
+     45108,
+     44620
+    ],
+    "stdev": 327.3873488552607
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "KiB"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "wait4_rusage",
+   "metric_kind": "wall_time_ms",
+   "raw_values": [
+    24.707149999983358,
+    25.14744399999813,
+    24.108807000004617,
+    23.841200999981993,
+    24.79714100002184,
+    25.116091000001006,
+    25.03715000000284
+   ],
+   "scenario_id": "startup_dirs",
+   "stage": "process",
+   "stats": {
+    "cv": 0.02079668157628198,
+    "flagged_outliers": [],
+    "max": 25.14744399999813,
+    "mean": 24.67928342857054,
+    "median": 24.79714100002184,
+    "min": 23.841200999981993,
+    "n": 7,
+    "p95": 25.138038099998994,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     24.707149999983358,
+     25.14744399999813,
+     24.108807000004617,
+     23.841200999981993,
+     24.79714100002184,
+     25.116091000001006,
+     25.03715000000284
+    ],
+    "stdev": 0.5132471989947941
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "wait4_rusage",
+   "metric_kind": "cpu_time_ms",
+   "raw_values": [
+    34.456,
+    34.901999999999994,
+    34.275,
+    31.761999999999997,
+    36.07599999999999,
+    35.801,
+    32.589999999999996
+   ],
+   "scenario_id": "startup_dirs",
+   "stage": "process",
+   "stats": {
+    "cv": 0.0463762746231633,
+    "flagged_outliers": [],
+    "max": 36.07599999999999,
+    "mean": 34.266,
+    "median": 34.456,
+    "min": 31.761999999999997,
+    "n": 7,
+    "p95": 35.9935,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     34.456,
+     34.901999999999994,
+     34.275,
+     31.761999999999997,
+     36.07599999999999,
+     35.801,
+     32.589999999999996
+    ],
+    "stdev": 1.5891294262373137
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "wait4_rusage",
+   "metric_kind": "peak_rss_kib",
+   "raw_values": [
+    63000,
+    61848,
+    62360,
+    61660,
+    63068,
+    63452,
+    61528
+   ],
+   "scenario_id": "startup_dirs",
+   "stage": "process",
+   "stats": {
+    "cv": 0.012280671633208192,
+    "flagged_outliers": [],
+    "max": 63452,
+    "mean": 62416.57142857143,
+    "median": 62360,
+    "min": 61528,
+    "n": 7,
+    "p95": 63336.8,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     63000,
+     61848,
+     62360,
+     61660,
+     63068,
+     63452,
+     61528
+    ],
+    "stdev": 766.5174181849701
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "KiB"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "wait4_rusage",
+   "metric_kind": "wall_time_ms",
+   "raw_values": [
+    20.679378000011184,
+    20.855569000019614,
+    20.651952999998002,
+    20.797241999986227,
+    21.057533000004014,
+    20.890172000008533,
+    23.035827000001063
+   ],
+   "scenario_id": "startup_dirs",
+   "stage": "process",
+   "stats": {
+    "cv": 0.04010513328928405,
+    "flagged_outliers": [
+     {
+      "index": 6,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 23.035827000001063
+     }
+    ],
+    "max": 23.035827000001063,
+    "mean": 21.138239142861234,
+    "median": 20.855569000019614,
+    "min": 20.651952999998002,
+    "n": 7,
+    "p95": 22.442338800001945,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     20.679378000011184,
+     20.855569000019614,
+     20.651952999998002,
+     20.797241999986227,
+     21.057533000004014,
+     20.890172000008533,
+     23.035827000001063
+    ],
+    "stdev": 0.8477518983252113
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "wait4_rusage",
+   "metric_kind": "cpu_time_ms",
+   "raw_values": [
+    27.988999999999997,
+    27.512999999999998,
+    27.453,
+    28.009,
+    28.212,
+    27.947999999999997,
+    31.084999999999997
+   ],
+   "scenario_id": "startup_dirs",
+   "stage": "process",
+   "stats": {
+    "cv": 0.04421438292908762,
+    "flagged_outliers": [
+     {
+      "index": 6,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 31.084999999999997
+     }
+    ],
+    "max": 31.084999999999997,
+    "mean": 28.315571428571428,
+    "median": 27.988999999999997,
+    "min": 27.453,
+    "n": 7,
+    "p95": 30.223099999999995,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     27.988999999999997,
+     27.512999999999998,
+     27.453,
+     28.009,
+     28.212,
+     27.947999999999997,
+     31.084999999999997
+    ],
+    "stdev": 1.2519555179987898
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "wait4_rusage",
+   "metric_kind": "peak_rss_kib",
+   "raw_values": [
+    42696,
+    43976,
+    42764,
+    43136,
+    43016,
+    43596,
+    43720
+   ],
+   "scenario_id": "startup_dirs",
+   "stage": "process",
+   "stats": {
+    "cv": 0.011458773837783993,
+    "flagged_outliers": [],
+    "max": 43976,
+    "mean": 43272.0,
+    "median": 43136,
+    "min": 42696,
+    "n": 7,
+    "p95": 43899.2,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     42696,
+     43976,
+     42764,
+     43136,
+     43016,
+     43596,
+     43720
+    ],
+    "stdev": 495.84406150858894
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "KiB"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "wait4_rusage",
+   "metric_kind": "wall_time_ms",
+   "raw_values": [
+    34.534841999999344,
+    32.707406000014316,
+    32.83235800000739,
+    34.30469799999969,
+    33.19151399998077,
+    33.67746899999702,
+    34.31131900001105
+   ],
+   "scenario_id": "startup_models",
+   "stage": "process",
+   "stats": {
+    "cv": 0.02242524078498475,
+    "flagged_outliers": [],
+    "max": 34.534841999999344,
+    "mean": 33.65137228571565,
+    "median": 33.67746899999702,
+    "min": 32.707406000014316,
+    "n": 7,
+    "p95": 34.46778510000286,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     34.534841999999344,
+     32.707406000014316,
+     32.83235800000739,
+     34.30469799999969,
+     33.19151399998077,
+     33.67746899999702,
+     34.31131900001105
+    ],
+    "stdev": 0.7546401262523361
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "wait4_rusage",
+   "metric_kind": "cpu_time_ms",
+   "raw_values": [
+    43.211,
+    43.400999999999996,
+    42.973,
+    44.230999999999995,
+    44.02499999999999,
+    45.675999999999995,
+    45.393
+   ],
+   "scenario_id": "startup_models",
+   "stage": "process",
+   "stats": {
+    "cv": 0.023983503724683088,
+    "flagged_outliers": [],
+    "max": 45.675999999999995,
+    "mean": 44.129999999999995,
+    "median": 44.02499999999999,
+    "min": 42.973,
+    "n": 7,
+    "p95": 45.5911,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     43.211,
+     43.400999999999996,
+     42.973,
+     44.230999999999995,
+     44.02499999999999,
+     45.675999999999995,
+     45.393
+    ],
+    "stdev": 1.0583920193702645
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "wait4_rusage",
+   "metric_kind": "peak_rss_kib",
+   "raw_values": [
+    66520,
+    67868,
+    67224,
+    67356,
+    66584,
+    67480,
+    66076
+   ],
+   "scenario_id": "startup_models",
+   "stage": "process",
+   "stats": {
+    "cv": 0.009469458749203996,
+    "flagged_outliers": [],
+    "max": 67868,
+    "mean": 67015.42857142857,
+    "median": 67224,
+    "min": 66076,
+    "n": 7,
+    "p95": 67751.6,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     66520,
+     67868,
+     67224,
+     67356,
+     66584,
+     67480,
+     66076
+    ],
+    "stdev": 634.5998364173697
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "KiB"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "wait4_rusage",
+   "metric_kind": "wall_time_ms",
+   "raw_values": [
+    29.23514700000851,
+    29.413642000008622,
+    28.104184999989457,
+    29.359186999982967,
+    29.998549999987745,
+    29.37420599999996,
+    29.569319000017913
+   ],
+   "scenario_id": "startup_models",
+   "stage": "process",
+   "stats": {
+    "cv": 0.01978938213576834,
+    "flagged_outliers": [
+     {
+      "index": 2,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 28.104184999989457
+     },
+     {
+      "index": 4,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 29.998549999987745
+     }
+    ],
+    "max": 29.998549999987745,
+    "mean": 29.293462285713595,
+    "median": 29.37420599999996,
+    "min": 28.104184999989457,
+    "n": 7,
+    "p95": 29.869780699996795,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     29.23514700000851,
+     29.413642000008622,
+     28.104184999989457,
+     29.359186999982967,
+     29.998549999987745,
+     29.37420599999996,
+     29.569319000017913
+    ],
+    "stdev": 0.5796995192517042
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "wait4_rusage",
+   "metric_kind": "cpu_time_ms",
+   "raw_values": [
+    38.744,
+    38.724999999999994,
+    37.730999999999995,
+    39.06399999999999,
+    39.012,
+    39.391,
+    38.625
+   ],
+   "scenario_id": "startup_models",
+   "stage": "process",
+   "stats": {
+    "cv": 0.01345904207442606,
+    "flagged_outliers": [
+     {
+      "index": 2,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 37.730999999999995
+     },
+     {
+      "index": 5,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 39.391
+     }
+    ],
+    "max": 39.391,
+    "mean": 38.75599999999999,
+    "median": 38.744,
+    "min": 37.730999999999995,
+    "n": 7,
+    "p95": 39.292899999999996,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     38.744,
+     38.724999999999994,
+     37.730999999999995,
+     39.06399999999999,
+     39.012,
+     39.391,
+     38.625
+    ],
+    "stdev": 0.5216186346364563
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "wait4_rusage",
+   "metric_kind": "peak_rss_kib",
+   "raw_values": [
+    47108,
+    48064,
+    47236,
+    47748,
+    47488,
+    47560,
+    47624
+   ],
+   "scenario_id": "startup_models",
+   "stage": "process",
+   "stats": {
+    "cv": 0.00668795654970145,
+    "flagged_outliers": [
+     {
+      "index": 1,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 48064
+     }
+    ],
+    "max": 48064,
+    "mean": 47546.857142857145,
+    "median": 47560,
+    "min": 47108,
+    "n": 7,
+    "p95": 47969.2,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     47108,
+     48064,
+     47236,
+     47748,
+     47488,
+     47560,
+     47624
+    ],
+    "stdev": 317.9913146462906
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "KiB"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "http_poll",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "execution_order": [
+     "upstream",
+     "fork",
+     "fork",
+     "upstream"
+    ],
+    "failed_reps": 0,
+    "probe_reps": 2
+   },
+   "raw_values": [
+    40.09631099998501,
+    41.55664999998976
+   ],
+   "scenario_id": "server_readiness",
+   "stage": "process",
+   "stats": {
+    "cv": 0.025292790294153822,
+    "flagged_outliers": [],
+    "max": 41.55664999998976,
+    "mean": 40.82648049998738,
+    "median": 40.82648049998738,
+    "min": 40.09631099998501,
+    "n": 2,
+    "p95": 41.48363304998952,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     40.09631099998501,
+     41.55664999998976
+    ],
+    "stdev": 1.0326156097345411
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "proc_status_VmRSS_group",
+   "metric_kind": "instant_rss_kib",
+   "notes": {
+    "execution_order": [
+     "upstream",
+     "fork",
+     "fork",
+     "upstream"
+    ],
+    "failed_reps": 0,
+    "probe_reps": 2
+   },
+   "raw_values": [
+    69900,
+    68880
+   ],
+   "scenario_id": "server_idle_rss",
+   "stage": "process",
+   "stats": {
+    "cv": 0.010394133402655692,
+    "flagged_outliers": [],
+    "max": 69900,
+    "mean": 69390.0,
+    "median": 69390.0,
+    "min": 68880,
+    "n": 2,
+    "p95": 69849.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     69900,
+     68880
+    ],
+    "stdev": 721.2489168102785
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "KiB"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "sigterm_to_exit",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "execution_order": [
+     "upstream",
+     "fork",
+     "fork",
+     "upstream"
+    ],
+    "failed_reps": 0,
+    "probe_reps": 2
+   },
+   "raw_values": [
+    3.1845269999735137,
+    3.2064769999919918
+   ],
+   "scenario_id": "server_shutdown",
+   "stage": "process",
+   "stats": {
+    "cv": 0.004857137895765493,
+    "flagged_outliers": [],
+    "max": 3.2064769999919918,
+    "mean": 3.1955019999827527,
+    "median": 3.1955019999827527,
+    "min": 3.1845269999735137,
+    "n": 2,
+    "p95": 3.205379499991068,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     3.1845269999735137,
+     3.2064769999919918
+    ],
+    "stdev": 0.015520993860110653
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "http_poll",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "execution_order": [
+     "upstream",
+     "fork",
+     "fork",
+     "upstream"
+    ],
+    "failed_reps": 0,
+    "probe_reps": 2
+   },
+   "raw_values": [
+    41.651583999993136,
+    41.63243600001465
+   ],
+   "scenario_id": "server_readiness",
+   "stage": "process",
+   "stats": {
+    "cv": 0.00032514474279570274,
+    "flagged_outliers": [],
+    "max": 41.651583999993136,
+    "mean": 41.64201000000389,
+    "median": 41.64201000000389,
+    "min": 41.63243600001465,
+    "n": 2,
+    "p95": 41.65062659999421,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     41.651583999993136,
+     41.63243600001465
+    ],
+    "stdev": 0.013539680630947347
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "proc_status_VmRSS_group",
+   "metric_kind": "instant_rss_kib",
+   "notes": {
+    "execution_order": [
+     "upstream",
+     "fork",
+     "fork",
+     "upstream"
+    ],
+    "failed_reps": 0,
+    "probe_reps": 2
+   },
+   "raw_values": [
+    50464,
+    50100
+   ],
+   "scenario_id": "server_idle_rss",
+   "stage": "process",
+   "stats": {
+    "cv": 0.005118866957398339,
+    "flagged_outliers": [],
+    "max": 50464,
+    "mean": 50282.0,
+    "median": 50282.0,
+    "min": 50100,
+    "n": 2,
+    "p95": 50445.799999999996,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     50464,
+     50100
+    ],
+    "stdev": 257.3868683519033
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "KiB"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "sigterm_to_exit",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "execution_order": [
+     "upstream",
+     "fork",
+     "fork",
+     "upstream"
+    ],
+    "failed_reps": 0,
+    "probe_reps": 2
+   },
+   "raw_values": [
+    3.191242000013972,
+    3.1783729999972365
+   ],
+   "scenario_id": "server_shutdown",
+   "stage": "process",
+   "stats": {
+    "cv": 0.002857239308469134,
+    "flagged_outliers": [],
+    "max": 3.191242000013972,
+    "mean": 3.184807500005604,
+    "median": 3.184807500005604,
+    "min": 3.1783729999972365,
+    "n": 2,
+    "p95": 3.190598550013135,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     3.191242000013972,
+     3.1783729999972365
+    ],
+    "stdev": 0.009099757178923324
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "pty_first_output",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "threshold_bytes": 512,
+    "winsize": "80x24"
+   },
+   "raw_values": [
+    64.99883199998635
+   ],
+   "scenario_id": "tui_first_frame",
+   "stage": "process",
+   "stats": {
+    "cv": null,
+    "flagged_outliers": [],
+    "max": 64.99883199998635,
+    "mean": 64.99883199998635,
+    "median": 64.99883199998635,
+    "min": 64.99883199998635,
+    "n": 1,
+    "p95": 64.99883199998635,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     64.99883199998635
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "pty_first_output",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "threshold_bytes": 512,
+    "winsize": "80x24"
+   },
+   "raw_values": [
+    57.774786999999606
+   ],
+   "scenario_id": "tui_first_frame",
+   "stage": "process",
+   "stats": {
+    "cv": null,
+    "flagged_outliers": [],
+    "max": 57.774786999999606,
+    "mean": 57.774786999999606,
+    "median": 57.774786999999606,
+    "min": 57.774786999999606,
+    "n": 1,
+    "p95": 57.774786999999606,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     57.774786999999606
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "bench_file_sha256": "9355ad130ddc5c653292ecff3f8259927e0258cc7db9153cfd875685479617a7",
+    "bench_name": "BenchmarkColdRenderLargeMessage/content=144KB",
+    "benchtime": "1x",
+    "package": "./internal/ui/chat/"
+   },
+   "raw_values": [
+    291.53409,
+    284.213169,
+    285.836983,
+    287.934358,
+    287.27052199999997
+   ],
+   "scenario_id": "BenchmarkColdRenderLargeMessage/content=144KB",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.009527625714553832,
+    "flagged_outliers": [
+     {
+      "index": 0,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 291.53409
+     }
+    ],
+    "max": 291.53409,
+    "mean": 287.35782439999997,
+    "median": 287.27052199999997,
+    "min": 284.213169,
+    "n": 5,
+    "p95": 290.81414359999997,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     291.53409,
+     284.213169,
+     285.836983,
+     287.934358,
+     287.27052199999997
+    ],
+    "stdev": 2.7378377970316845
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "bench_file_sha256": "9355ad130ddc5c653292ecff3f8259927e0258cc7db9153cfd875685479617a7",
+    "bench_name": "BenchmarkColdRenderLargeMessage/content=144KB",
+    "benchtime": "1x",
+    "package": "./internal/ui/chat/"
+   },
+   "raw_values": [
+    115276256.0,
+    115023800.0,
+    114950904.0,
+    114951160.0,
+    114950936.0
+   ],
+   "scenario_id": "BenchmarkColdRenderLargeMessage/content=144KB",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.0012248172160314564,
+    "flagged_outliers": [
+     {
+      "index": 0,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 115276256.0
+     }
+    ],
+    "max": 115276256.0,
+    "mean": 115030611.2,
+    "median": 114951160.0,
+    "min": 114950904.0,
+    "n": 5,
+    "p95": 115225764.8,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     115276256.0,
+     115023800.0,
+     114950904.0,
+     114951160.0,
+     114950936.0
+    ],
+    "stdev": 140891.47296838087
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "B"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "bench_file_sha256": "9355ad130ddc5c653292ecff3f8259927e0258cc7db9153cfd875685479617a7",
+    "bench_name": "BenchmarkColdRenderLargeMessage/content=144KB",
+    "benchtime": "1x",
+    "package": "./internal/ui/chat/"
+   },
+   "raw_values": [
+    11459084.0,
+    11451560.0,
+    11451552.0,
+    11451555.0,
+    11451552.0
+   ],
+   "scenario_id": "BenchmarkColdRenderLargeMessage/content=144KB",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.0002939986671271767,
+    "flagged_outliers": [
+     {
+      "index": 0,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 11459084.0
+     }
+    ],
+    "max": 11459084.0,
+    "mean": 11453060.6,
+    "median": 11451555.0,
+    "min": 11451552.0,
+    "n": 5,
+    "p95": 11457579.2,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     11459084.0,
+     11451560.0,
+     11451552.0,
+     11451555.0,
+     11451552.0
+    ],
+    "stdev": 3367.184550926783
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "count"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "bench_file_sha256": "9355ad130ddc5c653292ecff3f8259927e0258cc7db9153cfd875685479617a7",
+    "bench_name": "BenchmarkColdRenderLargeMessage/reasoning=100KB",
+    "benchtime": "1x",
+    "package": "./internal/ui/chat/"
+   },
+   "raw_values": [
+    277.73369099999996,
+    277.788793,
+    278.153745,
+    278.600305,
+    278.060945
+   ],
+   "scenario_id": "BenchmarkColdRenderLargeMessage/reasoning=100KB",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.0012463849111621224,
+    "flagged_outliers": [],
+    "max": 278.600305,
+    "mean": 278.0674958,
+    "median": 278.060945,
+    "min": 277.73369099999996,
+    "n": 5,
+    "p95": 278.510993,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     277.73369099999996,
+     277.788793,
+     278.153745,
+     278.600305,
+     278.060945
+    ],
+    "stdev": 0.34657913104975685
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "bench_file_sha256": "9355ad130ddc5c653292ecff3f8259927e0258cc7db9153cfd875685479617a7",
+    "bench_name": "BenchmarkColdRenderLargeMessage/reasoning=100KB",
+    "benchtime": "1x",
+    "package": "./internal/ui/chat/"
+   },
+   "raw_values": [
+    126511296.0,
+    126182912.0,
+    126464064.0,
+    126323536.0,
+    126253456.0
+   ],
+   "scenario_id": "BenchmarkColdRenderLargeMessage/reasoning=100KB",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.0010975723152436433,
+    "flagged_outliers": [],
+    "max": 126511296.0,
+    "mean": 126347052.8,
+    "median": 126323536.0,
+    "min": 126182912.0,
+    "n": 5,
+    "p95": 126501849.60000001,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     126511296.0,
+     126182912.0,
+     126464064.0,
+     126323536.0,
+     126253456.0
+    ],
+    "stdev": 138675.02726590683
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "B"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "bench_file_sha256": "9355ad130ddc5c653292ecff3f8259927e0258cc7db9153cfd875685479617a7",
+    "bench_name": "BenchmarkColdRenderLargeMessage/reasoning=100KB",
+    "benchtime": "1x",
+    "package": "./internal/ui/chat/"
+   },
+   "raw_values": [
+    12673136.0,
+    12672849.0,
+    12672869.0,
+    12672859.0,
+    12672857.0
+   ],
+   "scenario_id": "BenchmarkColdRenderLargeMessage/reasoning=100KB",
+   "stage": "rendering",
+   "stats": {
+    "cv": 9.808799607263386e-06,
+    "flagged_outliers": [
+     {
+      "index": 0,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 12673136.0
+     }
+    ],
+    "max": 12673136.0,
+    "mean": 12672914.0,
+    "median": 12672859.0,
+    "min": 12672849.0,
+    "n": 5,
+    "p95": 12673082.6,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     12673136.0,
+     12672849.0,
+     12672869.0,
+     12672859.0,
+     12672857.0
+    ],
+    "stdev": 124.30607386608267
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "count"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "bench_file_sha256": "9355ad130ddc5c653292ecff3f8259927e0258cc7db9153cfd875685479617a7",
+    "bench_name": "BenchmarkColdRenderLargeMessage/content=144KB",
+    "benchtime": "1x",
+    "package": "./internal/ui/chat/"
+   },
+   "raw_values": [
+    265.01039399999996,
+    263.97014,
+    262.005267,
+    262.564462,
+    260.878446
+   ],
+   "scenario_id": "BenchmarkColdRenderLargeMessage/content=144KB",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.0061917013592054215,
+    "flagged_outliers": [],
+    "max": 265.01039399999996,
+    "mean": 262.8857418,
+    "median": 262.564462,
+    "min": 260.878446,
+    "n": 5,
+    "p95": 264.80234319999994,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     265.01039399999996,
+     263.97014,
+     262.005267,
+     262.564462,
+     260.878446
+    ],
+    "stdev": 1.6277100048187856
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "bench_file_sha256": "9355ad130ddc5c653292ecff3f8259927e0258cc7db9153cfd875685479617a7",
+    "bench_name": "BenchmarkColdRenderLargeMessage/content=144KB",
+    "benchtime": "1x",
+    "package": "./internal/ui/chat/"
+   },
+   "raw_values": [
+    116333328.0,
+    115939144.0,
+    115933648.0,
+    116003856.0,
+    116004064.0
+   ],
+   "scenario_id": "BenchmarkColdRenderLargeMessage/content=144KB",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.0014295871453583362,
+    "flagged_outliers": [
+     {
+      "index": 0,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 116333328.0
+     }
+    ],
+    "max": 116333328.0,
+    "mean": 116042808.0,
+    "median": 116003856.0,
+    "min": 115933648.0,
+    "n": 5,
+    "p95": 116267475.19999999,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     116333328.0,
+     115939144.0,
+     115933648.0,
+     116003856.0,
+     116004064.0
+    ],
+    "stdev": 165893.3066280855
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "B"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "bench_file_sha256": "9355ad130ddc5c653292ecff3f8259927e0258cc7db9153cfd875685479617a7",
+    "bench_name": "BenchmarkColdRenderLargeMessage/content=144KB",
+    "benchtime": "1x",
+    "package": "./internal/ui/chat/"
+   },
+   "raw_values": [
+    11462410.0,
+    11454869.0,
+    11454863.0,
+    11454865.0,
+    11454867.0
+   ],
+   "scenario_id": "BenchmarkColdRenderLargeMessage/content=144KB",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.00029448932706534203,
+    "flagged_outliers": [
+     {
+      "index": 0,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 11462410.0
+     }
+    ],
+    "max": 11462410.0,
+    "mean": 11456374.8,
+    "median": 11454867.0,
+    "min": 11454863.0,
+    "n": 5,
+    "p95": 11460901.8,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     11462410.0,
+     11454869.0,
+     11454863.0,
+     11454865.0,
+     11454867.0
+    ],
+    "stdev": 3373.7801054603424
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "count"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "bench_file_sha256": "9355ad130ddc5c653292ecff3f8259927e0258cc7db9153cfd875685479617a7",
+    "bench_name": "BenchmarkColdRenderLargeMessage/reasoning=100KB",
+    "benchtime": "1x",
+    "package": "./internal/ui/chat/"
+   },
+   "raw_values": [
+    276.897075,
+    282.112199,
+    277.154838,
+    275.145534,
+    274.810333
+   ],
+   "scenario_id": "BenchmarkColdRenderLargeMessage/reasoning=100KB",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.010540155431161278,
+    "flagged_outliers": [
+     {
+      "index": 1,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 282.112199
+     }
+    ],
+    "max": 282.112199,
+    "mean": 277.2239958,
+    "median": 276.897075,
+    "min": 274.810333,
+    "n": 5,
+    "p95": 281.1207268,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     276.897075,
+     282.112199,
+     277.154838,
+     275.145534,
+     274.810333
+    ],
+    "stdev": 2.9219840049796013
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "bench_file_sha256": "9355ad130ddc5c653292ecff3f8259927e0258cc7db9153cfd875685479617a7",
+    "bench_name": "BenchmarkColdRenderLargeMessage/reasoning=100KB",
+    "benchtime": "1x",
+    "package": "./internal/ui/chat/"
+   },
+   "raw_values": [
+    126440728.0,
+    126253096.0,
+    126323272.0,
+    126182456.0,
+    126323448.0
+   ],
+   "scenario_id": "BenchmarkColdRenderLargeMessage/reasoning=100KB",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.0007594747577771768,
+    "flagged_outliers": [
+     {
+      "index": 0,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 126440728.0
+     },
+     {
+      "index": 3,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 126182456.0
+     }
+    ],
+    "max": 126440728.0,
+    "mean": 126304600.0,
+    "median": 126323272.0,
+    "min": 126182456.0,
+    "n": 5,
+    "p95": 126417272.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     126440728.0,
+     126253096.0,
+     126323272.0,
+     126182456.0,
+     126323448.0
+    ],
+    "stdev": 95925.1554911432
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "B"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "bench_file_sha256": "9355ad130ddc5c653292ecff3f8259927e0258cc7db9153cfd875685479617a7",
+    "bench_name": "BenchmarkColdRenderLargeMessage/reasoning=100KB",
+    "benchtime": "1x",
+    "package": "./internal/ui/chat/"
+   },
+   "raw_values": [
+    12673175.0,
+    12672899.0,
+    12672903.0,
+    12672891.0,
+    12672905.0
+   ],
+   "scenario_id": "BenchmarkColdRenderLargeMessage/reasoning=100KB",
+   "stage": "rendering",
+   "stats": {
+    "cv": 9.731271633218938e-06,
+    "flagged_outliers": [
+     {
+      "index": 0,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 12673175.0
+     },
+     {
+      "index": 3,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 12672891.0
+     }
+    ],
+    "max": 12673175.0,
+    "mean": 12672954.6,
+    "median": 12672903.0,
+    "min": 12672891.0,
+    "n": 5,
+    "p95": 12673121.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     12673175.0,
+     12672899.0,
+     12672903.0,
+     12672891.0,
+     12672905.0
+    ],
+    "stdev": 123.32396360805146
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "count"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "bench_file_sha256": "996819e62a9913821bfc9727b3611a0da8db7c056c5e501a42f5c2224acc277a",
+    "bench_name": "BenchmarkStreamingThinkingSteadyState",
+    "benchtime": "3x",
+    "package": "./internal/ui/chat/"
+   },
+   "raw_values": [
+    48.958293,
+    48.38832,
+    47.554128999999996,
+    47.037807,
+    47.298052999999996
+   ],
+   "scenario_id": "BenchmarkStreamingThinkingSteadyState",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.016752175499173794,
+    "flagged_outliers": [],
+    "max": 48.958293,
+    "mean": 47.8473204,
+    "median": 47.554128999999996,
+    "min": 47.037807,
+    "n": 5,
+    "p95": 48.8442984,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     48.958293,
+     48.38832,
+     47.554128999999996,
+     47.037807,
+     47.298052999999996
+    ],
+    "stdev": 0.8015467085059985
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "bench_file_sha256": "996819e62a9913821bfc9727b3611a0da8db7c056c5e501a42f5c2224acc277a",
+    "bench_name": "BenchmarkStreamingThinkingSteadyState",
+    "benchtime": "3x",
+    "package": "./internal/ui/chat/"
+   },
+   "raw_values": [
+    19229184.0,
+    19205256.0,
+    19205024.0,
+    19181530.0,
+    19181589.0
+   ],
+   "scenario_id": "BenchmarkStreamingThinkingSteadyState",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.0010362025343142274,
+    "flagged_outliers": [],
+    "max": 19229184.0,
+    "mean": 19200516.6,
+    "median": 19205024.0,
+    "min": 19181530.0,
+    "n": 5,
+    "p95": 19224398.400000002,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     19229184.0,
+     19205256.0,
+     19205024.0,
+     19181530.0,
+     19181589.0
+    ],
+    "stdev": 19895.623961062392
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "B"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "bench_file_sha256": "996819e62a9913821bfc9727b3611a0da8db7c056c5e501a42f5c2224acc277a",
+    "bench_name": "BenchmarkStreamingThinkingSteadyState",
+    "benchtime": "3x",
+    "package": "./internal/ui/chat/"
+   },
+   "raw_values": [
+    2105380.0,
+    2105374.0,
+    2105373.0,
+    2105371.0,
+    2105371.0
+   ],
+   "scenario_id": "BenchmarkStreamingThinkingSteadyState",
+   "stage": "rendering",
+   "stats": {
+    "cv": 1.7580493804303776e-06,
+    "flagged_outliers": [
+     {
+      "index": 0,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 2105380.0
+     }
+    ],
+    "max": 2105380.0,
+    "mean": 2105373.8,
+    "median": 2105373.0,
+    "min": 2105371.0,
+    "n": 5,
+    "p95": 2105378.8,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     2105380.0,
+     2105374.0,
+     2105373.0,
+     2105371.0,
+     2105371.0
+    ],
+    "stdev": 3.7013511046643495
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "count"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "bench_file_sha256": "996819e62a9913821bfc9727b3611a0da8db7c056c5e501a42f5c2224acc277a",
+    "bench_name": "BenchmarkStreamingThinkingSteadyState",
+    "benchtime": "3x",
+    "package": "./internal/ui/chat/"
+   },
+   "raw_values": [
+    49.160520999999996,
+    47.913644,
+    47.553323999999996,
+    47.236045999999995,
+    47.758694999999996
+   ],
+   "scenario_id": "BenchmarkStreamingThinkingSteadyState",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.015358617934512405,
+    "flagged_outliers": [
+     {
+      "index": 0,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 49.160520999999996
+     }
+    ],
+    "max": 49.160520999999996,
+    "mean": 47.924445999999996,
+    "median": 47.758694999999996,
+    "min": 47.236045999999995,
+    "n": 5,
+    "p95": 48.9111456,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     49.160520999999996,
+     47.913644,
+     47.553323999999996,
+     47.236045999999995,
+     47.758694999999996
+    ],
+    "stdev": 0.7360532558371712
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "bench_file_sha256": "996819e62a9913821bfc9727b3611a0da8db7c056c5e501a42f5c2224acc277a",
+    "bench_name": "BenchmarkStreamingThinkingSteadyState",
+    "benchtime": "3x",
+    "package": "./internal/ui/chat/"
+   },
+   "raw_values": [
+    19229349.0,
+    19205256.0,
+    19228517.0,
+    19181589.0,
+    19181416.0
+   ],
+   "scenario_id": "BenchmarkStreamingThinkingSteadyState",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.0012349326178555684,
+    "flagged_outliers": [],
+    "max": 19229349.0,
+    "mean": 19205225.4,
+    "median": 19205256.0,
+    "min": 19181416.0,
+    "n": 5,
+    "p95": 19229182.6,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     19229349.0,
+     19205256.0,
+     19228517.0,
+     19181589.0,
+     19181416.0
+    ],
+    "stdev": 23717.159279728254
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "B"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "bench_file_sha256": "996819e62a9913821bfc9727b3611a0da8db7c056c5e501a42f5c2224acc277a",
+    "bench_name": "BenchmarkStreamingThinkingSteadyState",
+    "benchtime": "3x",
+    "package": "./internal/ui/chat/"
+   },
+   "raw_values": [
+    2105382.0,
+    2105374.0,
+    2105375.0,
+    2105371.0,
+    2105371.0
+   ],
+   "scenario_id": "BenchmarkStreamingThinkingSteadyState",
+   "stage": "rendering",
+   "stats": {
+    "cv": 2.140023979783704e-06,
+    "flagged_outliers": [
+     {
+      "index": 0,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 2105382.0
+     }
+    ],
+    "max": 2105382.0,
+    "mean": 2105374.6,
+    "median": 2105374.0,
+    "min": 2105371.0,
+    "n": 5,
+    "p95": 2105380.6,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     2105382.0,
+     2105374.0,
+     2105375.0,
+     2105371.0,
+     2105371.0
+    ],
+    "stdev": 4.505552130427524
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "count"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "bench_file_sha256": "996819e62a9913821bfc9727b3611a0da8db7c056c5e501a42f5c2224acc277a",
+    "bench_name": "BenchmarkFindBoundaryAfter/full-scan",
+    "benchtime": "3x",
+    "package": "./internal/ui/chat/"
+   },
+   "raw_values": [
+    0.09464199999999999,
+    0.097379,
+    0.092598,
+    0.09582299999999999,
+    0.09526899999999999
+   ],
+   "scenario_id": "BenchmarkFindBoundaryAfter/full-scan",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.01836045354766304,
+    "flagged_outliers": [
+     {
+      "index": 1,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 0.097379
+     },
+     {
+      "index": 2,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 0.092598
+     }
+    ],
+    "max": 0.097379,
+    "mean": 0.0951422,
+    "median": 0.09526899999999999,
+    "min": 0.092598,
+    "n": 5,
+    "p95": 0.0970678,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     0.09464199999999999,
+     0.097379,
+     0.092598,
+     0.09582299999999999,
+     0.09526899999999999
+    ],
+    "stdev": 0.0017468539435224664
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "bench_file_sha256": "996819e62a9913821bfc9727b3611a0da8db7c056c5e501a42f5c2224acc277a",
+    "bench_name": "BenchmarkFindBoundaryAfter/full-scan",
+    "benchtime": "3x",
+    "package": "./internal/ui/chat/"
+   },
+   "raw_values": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scenario_id": "BenchmarkFindBoundaryAfter/full-scan",
+   "stage": "rendering",
+   "stats": {
+    "cv": null,
+    "flagged_outliers": [],
+    "max": 0.0,
+    "mean": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "n": 5,
+    "p95": 0.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "B"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "bench_file_sha256": "996819e62a9913821bfc9727b3611a0da8db7c056c5e501a42f5c2224acc277a",
+    "bench_name": "BenchmarkFindBoundaryAfter/full-scan",
+    "benchtime": "3x",
+    "package": "./internal/ui/chat/"
+   },
+   "raw_values": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scenario_id": "BenchmarkFindBoundaryAfter/full-scan",
+   "stage": "rendering",
+   "stats": {
+    "cv": null,
+    "flagged_outliers": [],
+    "max": 0.0,
+    "mean": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "n": 5,
+    "p95": 0.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "count"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "bench_file_sha256": "996819e62a9913821bfc9727b3611a0da8db7c056c5e501a42f5c2224acc277a",
+    "bench_name": "BenchmarkFindBoundaryAfter/incremental",
+    "benchtime": "3x",
+    "package": "./internal/ui/chat/"
+   },
+   "raw_values": [
+    0.017795,
+    0.018448,
+    0.018882,
+    0.018973,
+    0.018573
+   ],
+   "scenario_id": "BenchmarkFindBoundaryAfter/incremental",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.025146165002648147,
+    "flagged_outliers": [
+     {
+      "index": 0,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 0.017795
+     }
+    ],
+    "max": 0.018973,
+    "mean": 0.0185342,
+    "median": 0.018573,
+    "min": 0.017795,
+    "n": 5,
+    "p95": 0.0189548,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     0.017795,
+     0.018448,
+     0.018882,
+     0.018973,
+     0.018573
+    ],
+    "stdev": 0.0004660640513920813
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "bench_file_sha256": "996819e62a9913821bfc9727b3611a0da8db7c056c5e501a42f5c2224acc277a",
+    "bench_name": "BenchmarkFindBoundaryAfter/incremental",
+    "benchtime": "3x",
+    "package": "./internal/ui/chat/"
+   },
+   "raw_values": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scenario_id": "BenchmarkFindBoundaryAfter/incremental",
+   "stage": "rendering",
+   "stats": {
+    "cv": null,
+    "flagged_outliers": [],
+    "max": 0.0,
+    "mean": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "n": 5,
+    "p95": 0.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "B"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "bench_file_sha256": "996819e62a9913821bfc9727b3611a0da8db7c056c5e501a42f5c2224acc277a",
+    "bench_name": "BenchmarkFindBoundaryAfter/incremental",
+    "benchtime": "3x",
+    "package": "./internal/ui/chat/"
+   },
+   "raw_values": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scenario_id": "BenchmarkFindBoundaryAfter/incremental",
+   "stage": "rendering",
+   "stats": {
+    "cv": null,
+    "flagged_outliers": [],
+    "max": 0.0,
+    "mean": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "n": 5,
+    "p95": 0.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "count"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "bench_file_sha256": "996819e62a9913821bfc9727b3611a0da8db7c056c5e501a42f5c2224acc277a",
+    "bench_name": "BenchmarkFindBoundaryAfter/full-scan",
+    "benchtime": "3x",
+    "package": "./internal/ui/chat/"
+   },
+   "raw_values": [
+    0.160572,
+    0.17131,
+    0.164433,
+    0.15637099999999998,
+    0.15981099999999998
+   ],
+   "scenario_id": "BenchmarkFindBoundaryAfter/full-scan",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.03506424767058485,
+    "flagged_outliers": [
+     {
+      "index": 1,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 0.17131
+     }
+    ],
+    "max": 0.17131,
+    "mean": 0.1624994,
+    "median": 0.160572,
+    "min": 0.15637099999999998,
+    "n": 5,
+    "p95": 0.1699346,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     0.160572,
+     0.17131,
+     0.164433,
+     0.15637099999999998,
+     0.15981099999999998
+    ],
+    "stdev": 0.005697919207921435
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "bench_file_sha256": "996819e62a9913821bfc9727b3611a0da8db7c056c5e501a42f5c2224acc277a",
+    "bench_name": "BenchmarkFindBoundaryAfter/full-scan",
+    "benchtime": "3x",
+    "package": "./internal/ui/chat/"
+   },
+   "raw_values": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scenario_id": "BenchmarkFindBoundaryAfter/full-scan",
+   "stage": "rendering",
+   "stats": {
+    "cv": null,
+    "flagged_outliers": [],
+    "max": 0.0,
+    "mean": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "n": 5,
+    "p95": 0.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "B"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "bench_file_sha256": "996819e62a9913821bfc9727b3611a0da8db7c056c5e501a42f5c2224acc277a",
+    "bench_name": "BenchmarkFindBoundaryAfter/full-scan",
+    "benchtime": "3x",
+    "package": "./internal/ui/chat/"
+   },
+   "raw_values": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scenario_id": "BenchmarkFindBoundaryAfter/full-scan",
+   "stage": "rendering",
+   "stats": {
+    "cv": null,
+    "flagged_outliers": [],
+    "max": 0.0,
+    "mean": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "n": 5,
+    "p95": 0.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "count"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "bench_file_sha256": "996819e62a9913821bfc9727b3611a0da8db7c056c5e501a42f5c2224acc277a",
+    "bench_name": "BenchmarkFindBoundaryAfter/incremental",
+    "benchtime": "3x",
+    "package": "./internal/ui/chat/"
+   },
+   "raw_values": [
+    0.116695,
+    0.115739,
+    0.114311,
+    0.11440399999999999,
+    0.117253
+   ],
+   "scenario_id": "BenchmarkFindBoundaryAfter/incremental",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.011444075911733067,
+    "flagged_outliers": [],
+    "max": 0.117253,
+    "mean": 0.11568039999999999,
+    "median": 0.115739,
+    "min": 0.114311,
+    "n": 5,
+    "p95": 0.1171414,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     0.116695,
+     0.115739,
+     0.114311,
+     0.11440399999999999,
+     0.117253
+    ],
+    "stdev": 0.0013238552790996458
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "bench_file_sha256": "996819e62a9913821bfc9727b3611a0da8db7c056c5e501a42f5c2224acc277a",
+    "bench_name": "BenchmarkFindBoundaryAfter/incremental",
+    "benchtime": "3x",
+    "package": "./internal/ui/chat/"
+   },
+   "raw_values": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scenario_id": "BenchmarkFindBoundaryAfter/incremental",
+   "stage": "rendering",
+   "stats": {
+    "cv": null,
+    "flagged_outliers": [],
+    "max": 0.0,
+    "mean": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "n": 5,
+    "p95": 0.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "B"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "bench_file_sha256": "996819e62a9913821bfc9727b3611a0da8db7c056c5e501a42f5c2224acc277a",
+    "bench_name": "BenchmarkFindBoundaryAfter/incremental",
+    "benchtime": "3x",
+    "package": "./internal/ui/chat/"
+   },
+   "raw_values": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scenario_id": "BenchmarkFindBoundaryAfter/incremental",
+   "stage": "rendering",
+   "stats": {
+    "cv": null,
+    "flagged_outliers": [],
+    "max": 0.0,
+    "mean": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "n": 5,
+    "p95": 0.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "count"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "bench_file_sha256": "252a1283a85394d3f811ad90908dc276abeb58b0c77b991de9a4898cd4df2ed6",
+    "bench_name": "BenchmarkDrawIdle/msgs=20",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    0.474338,
+    0.203473,
+    0.19211899999999998,
+    0.205734,
+    0.2026
+   ],
+   "scenario_id": "BenchmarkDrawIdle/msgs=20",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.4786222700221229,
+    "flagged_outliers": [
+     {
+      "index": 0,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 0.474338
+     },
+     {
+      "index": 2,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 0.19211899999999998
+     }
+    ],
+    "max": 0.474338,
+    "mean": 0.2556528,
+    "median": 0.203473,
+    "min": 0.19211899999999998,
+    "n": 5,
+    "p95": 0.4206171999999999,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     0.474338,
+     0.203473,
+     0.19211899999999998,
+     0.205734,
+     0.2026
+    ],
+    "stdev": 0.12236112347351179
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "bench_file_sha256": "252a1283a85394d3f811ad90908dc276abeb58b0c77b991de9a4898cd4df2ed6",
+    "bench_name": "BenchmarkDrawIdle/msgs=20",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    160477.0,
+    155930.0,
+    155930.0,
+    155930.0,
+    155930.0
+   ],
+   "scenario_id": "BenchmarkDrawIdle/msgs=20",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.012965365965046468,
+    "flagged_outliers": [],
+    "max": 160477.0,
+    "mean": 156839.4,
+    "median": 155930.0,
+    "min": 155930.0,
+    "n": 5,
+    "p95": 159567.6,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     160477.0,
+     155930.0,
+     155930.0,
+     155930.0,
+     155930.0
+    ],
+    "stdev": 2033.4802187383088
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "B"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "bench_file_sha256": "252a1283a85394d3f811ad90908dc276abeb58b0c77b991de9a4898cd4df2ed6",
+    "bench_name": "BenchmarkDrawIdle/msgs=20",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    162.0,
+    160.0,
+    160.0,
+    160.0,
+    160.0
+   ],
+   "scenario_id": "BenchmarkDrawIdle/msgs=20",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.005576229370323664,
+    "flagged_outliers": [],
+    "max": 162.0,
+    "mean": 160.4,
+    "median": 160.0,
+    "min": 160.0,
+    "n": 5,
+    "p95": 161.6,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     162.0,
+     160.0,
+     160.0,
+     160.0,
+     160.0
+    ],
+    "stdev": 0.8944271909999159
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "count"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "bench_file_sha256": "252a1283a85394d3f811ad90908dc276abeb58b0c77b991de9a4898cd4df2ed6",
+    "bench_name": "BenchmarkDrawIdle/msgs=200",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    0.213938,
+    0.210358,
+    0.32820099999999996,
+    0.256774,
+    0.22272499999999998
+   ],
+   "scenario_id": "BenchmarkDrawIdle/msgs=200",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.19998276420390076,
+    "flagged_outliers": [
+     {
+      "index": 2,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 0.32820099999999996
+     }
+    ],
+    "max": 0.32820099999999996,
+    "mean": 0.24639919999999998,
+    "median": 0.22272499999999998,
+    "min": 0.210358,
+    "n": 5,
+    "p95": 0.31391559999999996,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     0.213938,
+     0.210358,
+     0.32820099999999996,
+     0.256774,
+     0.22272499999999998
+    ],
+    "stdev": 0.049275593113629786
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "bench_file_sha256": "252a1283a85394d3f811ad90908dc276abeb58b0c77b991de9a4898cd4df2ed6",
+    "bench_name": "BenchmarkDrawIdle/msgs=200",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    162469.0,
+    162469.0,
+    162645.0,
+    162469.0,
+    162485.0
+   ],
+   "scenario_id": "BenchmarkDrawIdle/msgs=200",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.00047525292799799817,
+    "flagged_outliers": [
+     {
+      "index": 2,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 162645.0
+     }
+    ],
+    "max": 162645.0,
+    "mean": 162507.4,
+    "median": 162469.0,
+    "min": 162469.0,
+    "n": 5,
+    "p95": 162613.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     162469.0,
+     162469.0,
+     162645.0,
+     162469.0,
+     162485.0
+    ],
+    "stdev": 77.23211767134188
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "B"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "bench_file_sha256": "252a1283a85394d3f811ad90908dc276abeb58b0c77b991de9a4898cd4df2ed6",
+    "bench_name": "BenchmarkDrawIdle/msgs=200",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    260.0,
+    260.0,
+    260.0,
+    260.0,
+    260.0
+   ],
+   "scenario_id": "BenchmarkDrawIdle/msgs=200",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.0,
+    "flagged_outliers": [],
+    "max": 260.0,
+    "mean": 260.0,
+    "median": 260.0,
+    "min": 260.0,
+    "n": 5,
+    "p95": 260.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     260.0,
+     260.0,
+     260.0,
+     260.0,
+     260.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "count"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "bench_file_sha256": "252a1283a85394d3f811ad90908dc276abeb58b0c77b991de9a4898cd4df2ed6",
+    "bench_name": "BenchmarkDrawIdle/msgs=800",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    0.197672,
+    0.212976,
+    0.203168,
+    0.201811,
+    0.207098
+   ],
+   "scenario_id": "BenchmarkDrawIdle/msgs=800",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.028318567689449965,
+    "flagged_outliers": [
+     {
+      "index": 1,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 0.212976
+     }
+    ],
+    "max": 0.212976,
+    "mean": 0.20454499999999998,
+    "median": 0.203168,
+    "min": 0.197672,
+    "n": 5,
+    "p95": 0.2118004,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     0.197672,
+     0.212976,
+     0.203168,
+     0.201811,
+     0.207098
+    ],
+    "stdev": 0.005792421428038543
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "bench_file_sha256": "252a1283a85394d3f811ad90908dc276abeb58b0c77b991de9a4898cd4df2ed6",
+    "bench_name": "BenchmarkDrawIdle/msgs=800",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    159514.0,
+    159514.0,
+    159514.0,
+    159514.0,
+    159514.0
+   ],
+   "scenario_id": "BenchmarkDrawIdle/msgs=800",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.0,
+    "flagged_outliers": [],
+    "max": 159514.0,
+    "mean": 159514.0,
+    "median": 159514.0,
+    "min": 159514.0,
+    "n": 5,
+    "p95": 159514.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     159514.0,
+     159514.0,
+     159514.0,
+     159514.0,
+     159514.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "B"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "bench_file_sha256": "252a1283a85394d3f811ad90908dc276abeb58b0c77b991de9a4898cd4df2ed6",
+    "bench_name": "BenchmarkDrawIdle/msgs=800",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    225.0,
+    225.0,
+    225.0,
+    225.0,
+    225.0
+   ],
+   "scenario_id": "BenchmarkDrawIdle/msgs=800",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.0,
+    "flagged_outliers": [],
+    "max": 225.0,
+    "mean": 225.0,
+    "median": 225.0,
+    "min": 225.0,
+    "n": 5,
+    "p95": 225.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     225.0,
+     225.0,
+     225.0,
+     225.0,
+     225.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "count"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "bench_file_sha256": "252a1283a85394d3f811ad90908dc276abeb58b0c77b991de9a4898cd4df2ed6",
+    "bench_name": "BenchmarkDrawIdle/msgs=20",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    0.49291199999999996,
+    0.223708,
+    0.23141899999999999,
+    0.22966599999999998,
+    0.22450199999999998
+   ],
+   "scenario_id": "BenchmarkDrawIdle/msgs=20",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.42369004617775996,
+    "flagged_outliers": [
+     {
+      "index": 0,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 0.49291199999999996
+     }
+    ],
+    "max": 0.49291199999999996,
+    "mean": 0.2804414,
+    "median": 0.22966599999999998,
+    "min": 0.223708,
+    "n": 5,
+    "p95": 0.44061339999999993,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     0.49291199999999996,
+     0.223708,
+     0.23141899999999999,
+     0.22966599999999998,
+     0.22450199999999998
+    ],
+    "stdev": 0.11882022971615565
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "bench_file_sha256": "252a1283a85394d3f811ad90908dc276abeb58b0c77b991de9a4898cd4df2ed6",
+    "bench_name": "BenchmarkDrawIdle/msgs=20",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    167200.0,
+    162648.0,
+    162648.0,
+    162648.0,
+    162648.0
+   ],
+   "scenario_id": "BenchmarkDrawIdle/msgs=20",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.012446418445740534,
+    "flagged_outliers": [],
+    "max": 167200.0,
+    "mean": 163558.4,
+    "median": 162648.0,
+    "min": 162648.0,
+    "n": 5,
+    "p95": 166289.6,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     167200.0,
+     162648.0,
+     162648.0,
+     162648.0,
+     162648.0
+    ],
+    "stdev": 2035.7162867158086
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "B"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "bench_file_sha256": "252a1283a85394d3f811ad90908dc276abeb58b0c77b991de9a4898cd4df2ed6",
+    "bench_name": "BenchmarkDrawIdle/msgs=20",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    327.0,
+    325.0,
+    325.0,
+    325.0,
+    325.0
+   ],
+   "scenario_id": "BenchmarkDrawIdle/msgs=20",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.00274870064843244,
+    "flagged_outliers": [],
+    "max": 327.0,
+    "mean": 325.4,
+    "median": 325.0,
+    "min": 325.0,
+    "n": 5,
+    "p95": 326.6,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     327.0,
+     325.0,
+     325.0,
+     325.0,
+     325.0
+    ],
+    "stdev": 0.8944271909999159
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "count"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "bench_file_sha256": "252a1283a85394d3f811ad90908dc276abeb58b0c77b991de9a4898cd4df2ed6",
+    "bench_name": "BenchmarkDrawIdle/msgs=200",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    0.288047,
+    0.28441099999999997,
+    0.301753,
+    0.240834,
+    0.272003
+   ],
+   "scenario_id": "BenchmarkDrawIdle/msgs=200",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.08302306840630252,
+    "flagged_outliers": [
+     {
+      "index": 3,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 0.240834
+     }
+    ],
+    "max": 0.301753,
+    "mean": 0.27740960000000003,
+    "median": 0.28441099999999997,
+    "min": 0.240834,
+    "n": 5,
+    "p95": 0.2990118,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     0.288047,
+     0.28441099999999997,
+     0.301753,
+     0.240834,
+     0.272003
+    ],
+    "stdev": 0.023031396197365023
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "bench_file_sha256": "252a1283a85394d3f811ad90908dc276abeb58b0c77b991de9a4898cd4df2ed6",
+    "bench_name": "BenchmarkDrawIdle/msgs=200",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    169629.0,
+    169629.0,
+    169629.0,
+    169629.0,
+    169629.0
+   ],
+   "scenario_id": "BenchmarkDrawIdle/msgs=200",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.0,
+    "flagged_outliers": [],
+    "max": 169629.0,
+    "mean": 169629.0,
+    "median": 169629.0,
+    "min": 169629.0,
+    "n": 5,
+    "p95": 169629.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     169629.0,
+     169629.0,
+     169629.0,
+     169629.0,
+     169629.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "B"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "bench_file_sha256": "252a1283a85394d3f811ad90908dc276abeb58b0c77b991de9a4898cd4df2ed6",
+    "bench_name": "BenchmarkDrawIdle/msgs=200",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    535.0,
+    535.0,
+    535.0,
+    535.0,
+    535.0
+   ],
+   "scenario_id": "BenchmarkDrawIdle/msgs=200",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.0,
+    "flagged_outliers": [],
+    "max": 535.0,
+    "mean": 535.0,
+    "median": 535.0,
+    "min": 535.0,
+    "n": 5,
+    "p95": 535.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     535.0,
+     535.0,
+     535.0,
+     535.0,
+     535.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "count"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "bench_file_sha256": "252a1283a85394d3f811ad90908dc276abeb58b0c77b991de9a4898cd4df2ed6",
+    "bench_name": "BenchmarkDrawIdle/msgs=800",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    0.6835439999999999,
+    0.229927,
+    0.23200199999999999,
+    0.22994599999999998,
+    0.233595
+   ],
+   "scenario_id": "BenchmarkDrawIdle/msgs=800",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.6284138171518242,
+    "flagged_outliers": [
+     {
+      "index": 0,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 0.6835439999999999
+     }
+    ],
+    "max": 0.6835439999999999,
+    "mean": 0.3218028,
+    "median": 0.23200199999999999,
+    "min": 0.229927,
+    "n": 5,
+    "p95": 0.5935541999999999,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     0.6835439999999999,
+     0.229927,
+     0.23200199999999999,
+     0.22994599999999998,
+     0.233595
+    ],
+    "stdev": 0.20222532591814504
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "bench_file_sha256": "252a1283a85394d3f811ad90908dc276abeb58b0c77b991de9a4898cd4df2ed6",
+    "bench_name": "BenchmarkDrawIdle/msgs=800",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    167504.0,
+    167325.0,
+    167325.0,
+    167325.0,
+    167341.0
+   ],
+   "scenario_id": "BenchmarkDrawIdle/msgs=800",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.0004694464849170758,
+    "flagged_outliers": [
+     {
+      "index": 0,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 167504.0
+     }
+    ],
+    "max": 167504.0,
+    "mean": 167364.0,
+    "median": 167325.0,
+    "min": 167325.0,
+    "n": 5,
+    "p95": 167471.40000000002,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     167504.0,
+     167325.0,
+     167325.0,
+     167325.0,
+     167341.0
+    ],
+    "stdev": 78.56844150166147
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "B"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "bench_file_sha256": "252a1283a85394d3f811ad90908dc276abeb58b0c77b991de9a4898cd4df2ed6",
+    "bench_name": "BenchmarkDrawIdle/msgs=800",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    471.0,
+    470.0,
+    470.0,
+    470.0,
+    470.0
+   ],
+   "scenario_id": "BenchmarkDrawIdle/msgs=800",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.0009511135591236876,
+    "flagged_outliers": [],
+    "max": 471.0,
+    "mean": 470.2,
+    "median": 470.0,
+    "min": 470.0,
+    "n": 5,
+    "p95": 470.79999999999995,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     471.0,
+     470.0,
+     470.0,
+     470.0,
+     470.0
+    ],
+    "stdev": 0.4472135954999579
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "count"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "bench_file_sha256": "252a1283a85394d3f811ad90908dc276abeb58b0c77b991de9a4898cd4df2ed6",
+    "bench_name": "BenchmarkDrawStreaming/no-blank-lines",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    0.766332,
+    0.5462359999999999,
+    0.528168,
+    0.535162,
+    0.538374
+   ],
+   "scenario_id": "BenchmarkDrawStreaming/no-blank-lines",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.17632591203612735,
+    "flagged_outliers": [
+     {
+      "index": 0,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 0.766332
+     }
+    ],
+    "max": 0.766332,
+    "mean": 0.5828544,
+    "median": 0.538374,
+    "min": 0.528168,
+    "n": 5,
+    "p95": 0.7223128,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     0.766332,
+     0.5462359999999999,
+     0.528168,
+     0.535162,
+     0.538374
+    ],
+    "stdev": 0.10277233366426979
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "bench_file_sha256": "252a1283a85394d3f811ad90908dc276abeb58b0c77b991de9a4898cd4df2ed6",
+    "bench_name": "BenchmarkDrawStreaming/no-blank-lines",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    173504.0,
+    168930.0,
+    168930.0,
+    168914.0,
+    168914.0
+   ],
+   "scenario_id": "BenchmarkDrawStreaming/no-blank-lines",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.012065282709235986,
+    "flagged_outliers": [
+     {
+      "index": 0,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 173504.0
+     }
+    ],
+    "max": 173504.0,
+    "mean": 169838.4,
+    "median": 168930.0,
+    "min": 168914.0,
+    "n": 5,
+    "p95": 172589.2,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     173504.0,
+     168930.0,
+     168930.0,
+     168914.0,
+     168914.0
+    ],
+    "stdev": 2049.148310884305
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "B"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "bench_file_sha256": "252a1283a85394d3f811ad90908dc276abeb58b0c77b991de9a4898cd4df2ed6",
+    "bench_name": "BenchmarkDrawStreaming/no-blank-lines",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    13145.0,
+    13143.0,
+    13143.0,
+    13143.0,
+    13143.0
+   ],
+   "scenario_id": "BenchmarkDrawStreaming/no-blank-lines",
+   "stage": "rendering",
+   "stats": {
+    "cv": 6.805143197345557e-05,
+    "flagged_outliers": [],
+    "max": 13145.0,
+    "mean": 13143.4,
+    "median": 13143.0,
+    "min": 13143.0,
+    "n": 5,
+    "p95": 13144.6,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     13145.0,
+     13143.0,
+     13143.0,
+     13143.0,
+     13143.0
+    ],
+    "stdev": 0.8944271909999159
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "count"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "bench_file_sha256": "252a1283a85394d3f811ad90908dc276abeb58b0c77b991de9a4898cd4df2ed6",
+    "bench_name": "BenchmarkDrawStreaming/blank-every-8",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    0.522057,
+    0.547582,
+    0.49892899999999996,
+    0.529417,
+    0.537042
+   ],
+   "scenario_id": "BenchmarkDrawStreaming/blank-every-8",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.034765389976318214,
+    "flagged_outliers": [
+     {
+      "index": 2,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 0.49892899999999996
+     }
+    ],
+    "max": 0.547582,
+    "mean": 0.5270054,
+    "median": 0.529417,
+    "min": 0.49892899999999996,
+    "n": 5,
+    "p95": 0.545474,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     0.522057,
+     0.547582,
+     0.49892899999999996,
+     0.529417,
+     0.537042
+    ],
+    "stdev": 0.01832154825062557
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "bench_file_sha256": "252a1283a85394d3f811ad90908dc276abeb58b0c77b991de9a4898cd4df2ed6",
+    "bench_name": "BenchmarkDrawStreaming/blank-every-8",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    168914.0,
+    168914.0,
+    168914.0,
+    168914.0,
+    168914.0
+   ],
+   "scenario_id": "BenchmarkDrawStreaming/blank-every-8",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.0,
+    "flagged_outliers": [],
+    "max": 168914.0,
+    "mean": 168914.0,
+    "median": 168914.0,
+    "min": 168914.0,
+    "n": 5,
+    "p95": 168914.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     168914.0,
+     168914.0,
+     168914.0,
+     168914.0,
+     168914.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "B"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "bench_file_sha256": "252a1283a85394d3f811ad90908dc276abeb58b0c77b991de9a4898cd4df2ed6",
+    "bench_name": "BenchmarkDrawStreaming/blank-every-8",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    13143.0,
+    13143.0,
+    13143.0,
+    13143.0,
+    13143.0
+   ],
+   "scenario_id": "BenchmarkDrawStreaming/blank-every-8",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.0,
+    "flagged_outliers": [],
+    "max": 13143.0,
+    "mean": 13143.0,
+    "median": 13143.0,
+    "min": 13143.0,
+    "n": 5,
+    "p95": 13143.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     13143.0,
+     13143.0,
+     13143.0,
+     13143.0,
+     13143.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "count"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "bench_file_sha256": "252a1283a85394d3f811ad90908dc276abeb58b0c77b991de9a4898cd4df2ed6",
+    "bench_name": "BenchmarkDrawStreaming/no-blank-lines",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    1.5339969999999998,
+    0.7995979999999999,
+    0.7900619999999999,
+    0.733051,
+    0.667945
+   ],
+   "scenario_id": "BenchmarkDrawStreaming/no-blank-lines",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.39292475486977413,
+    "flagged_outliers": [
+     {
+      "index": 0,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 1.5339969999999998
+     },
+     {
+      "index": 4,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 0.667945
+     }
+    ],
+    "max": 1.5339969999999998,
+    "mean": 0.9049305999999999,
+    "median": 0.7900619999999999,
+    "min": 0.667945,
+    "n": 5,
+    "p95": 1.3871171999999996,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     1.5339969999999998,
+     0.7995979999999999,
+     0.7900619999999999,
+     0.733051,
+     0.667945
+    ],
+    "stdev": 0.3555696341791576
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "bench_file_sha256": "252a1283a85394d3f811ad90908dc276abeb58b0c77b991de9a4898cd4df2ed6",
+    "bench_name": "BenchmarkDrawStreaming/no-blank-lines",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    600298.0,
+    595269.0,
+    595333.0,
+    595285.0,
+    595285.0
+   ],
+   "scenario_id": "BenchmarkDrawStreaming/no-blank-lines",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.003753907821688457,
+    "flagged_outliers": [
+     {
+      "index": 0,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 600298.0
+     }
+    ],
+    "max": 600298.0,
+    "mean": 596294.0,
+    "median": 595285.0,
+    "min": 595269.0,
+    "n": 5,
+    "p95": 599305.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     600298.0,
+     595269.0,
+     595333.0,
+     595285.0,
+     595285.0
+    ],
+    "stdev": 2238.432710625897
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "B"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "bench_file_sha256": "252a1283a85394d3f811ad90908dc276abeb58b0c77b991de9a4898cd4df2ed6",
+    "bench_name": "BenchmarkDrawStreaming/no-blank-lines",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    12850.0,
+    12844.0,
+    12845.0,
+    12845.0,
+    12845.0
+   ],
+   "scenario_id": "BenchmarkDrawStreaming/no-blank-lines",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.00018585586551734143,
+    "flagged_outliers": [],
+    "max": 12850.0,
+    "mean": 12845.8,
+    "median": 12845.0,
+    "min": 12844.0,
+    "n": 5,
+    "p95": 12849.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     12850.0,
+     12844.0,
+     12845.0,
+     12845.0,
+     12845.0
+    ],
+    "stdev": 2.3874672772626644
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "count"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "bench_file_sha256": "252a1283a85394d3f811ad90908dc276abeb58b0c77b991de9a4898cd4df2ed6",
+    "bench_name": "BenchmarkDrawStreaming/blank-every-8",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    0.656301,
+    0.6618299999999999,
+    0.699773,
+    0.677628,
+    0.6668999999999999
+   ],
+   "scenario_id": "BenchmarkDrawStreaming/blank-every-8",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.025515794096080395,
+    "flagged_outliers": [
+     {
+      "index": 2,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 0.699773
+     }
+    ],
+    "max": 0.699773,
+    "mean": 0.6724864,
+    "median": 0.6668999999999999,
+    "min": 0.656301,
+    "n": 5,
+    "p95": 0.695344,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     0.656301,
+     0.6618299999999999,
+     0.699773,
+     0.677628,
+     0.6668999999999999
+    ],
+    "stdev": 0.01715902451481436
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "bench_file_sha256": "252a1283a85394d3f811ad90908dc276abeb58b0c77b991de9a4898cd4df2ed6",
+    "bench_name": "BenchmarkDrawStreaming/blank-every-8",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    595269.0,
+    595269.0,
+    595269.0,
+    595269.0,
+    595269.0
+   ],
+   "scenario_id": "BenchmarkDrawStreaming/blank-every-8",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.0,
+    "flagged_outliers": [],
+    "max": 595269.0,
+    "mean": 595269.0,
+    "median": 595269.0,
+    "min": 595269.0,
+    "n": 5,
+    "p95": 595269.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     595269.0,
+     595269.0,
+     595269.0,
+     595269.0,
+     595269.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "B"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "bench_file_sha256": "252a1283a85394d3f811ad90908dc276abeb58b0c77b991de9a4898cd4df2ed6",
+    "bench_name": "BenchmarkDrawStreaming/blank-every-8",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    12844.0,
+    12844.0,
+    12844.0,
+    12844.0,
+    12844.0
+   ],
+   "scenario_id": "BenchmarkDrawStreaming/blank-every-8",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.0,
+    "flagged_outliers": [],
+    "max": 12844.0,
+    "mean": 12844.0,
+    "median": 12844.0,
+    "min": 12844.0,
+    "n": 5,
+    "p95": 12844.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     12844.0,
+     12844.0,
+     12844.0,
+     12844.0,
+     12844.0
+    ],
+    "stdev": 0.0
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "count"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "bench_file_sha256": "125196a66f6e2c1a040b6094752a2223d30321511464bfb03d156ef0ede4e631",
+    "bench_name": "BenchmarkThemeSwitchDraw/msgs=40",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    3.255241,
+    3.137495,
+    3.391295,
+    2.928686,
+    2.931675
+   ],
+   "scenario_id": "BenchmarkThemeSwitchDraw/msgs=40",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.06468917005452939,
+    "flagged_outliers": [],
+    "max": 3.391295,
+    "mean": 3.1288784,
+    "median": 3.137495,
+    "min": 2.928686,
+    "n": 5,
+    "p95": 3.3640841999999997,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     3.255241,
+     3.137495,
+     3.391295,
+     2.928686,
+     2.931675
+    ],
+    "stdev": 0.2024045468975438
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "bench_file_sha256": "125196a66f6e2c1a040b6094752a2223d30321511464bfb03d156ef0ede4e631",
+    "bench_name": "BenchmarkThemeSwitchDraw/msgs=40",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    1371224.0,
+    1370845.0,
+    1371320.0,
+    1347200.0,
+    1347232.0
+   ],
+   "scenario_id": "BenchmarkThemeSwitchDraw/msgs=40",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.009620746123010842,
+    "flagged_outliers": [],
+    "max": 1371320.0,
+    "mean": 1361564.2,
+    "median": 1370845.0,
+    "min": 1347200.0,
+    "n": 5,
+    "p95": 1371300.8,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     1371224.0,
+     1370845.0,
+     1371320.0,
+     1347200.0,
+     1347232.0
+    ],
+    "stdev": 13099.263498380358
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "B"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "bench_file_sha256": "125196a66f6e2c1a040b6094752a2223d30321511464bfb03d156ef0ede4e631",
+    "bench_name": "BenchmarkThemeSwitchDraw/msgs=40",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    96084.0,
+    96083.0,
+    96086.0,
+    96078.0,
+    96079.0
+   ],
+   "scenario_id": "BenchmarkThemeSwitchDraw/msgs=40",
+   "stage": "rendering",
+   "stats": {
+    "cv": 3.529448795365036e-05,
+    "flagged_outliers": [],
+    "max": 96086.0,
+    "mean": 96082.0,
+    "median": 96083.0,
+    "min": 96078.0,
+    "n": 5,
+    "p95": 96085.6,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     96084.0,
+     96083.0,
+     96086.0,
+     96078.0,
+     96079.0
+    ],
+    "stdev": 3.391164991562634
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "count"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "bench_file_sha256": "125196a66f6e2c1a040b6094752a2223d30321511464bfb03d156ef0ede4e631",
+    "bench_name": "BenchmarkThemeSwitchDraw/msgs=400",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    3.091231,
+    3.1283619999999996,
+    3.5022249999999997,
+    2.9877789999999997,
+    3.085025
+   ],
+   "scenario_id": "BenchmarkThemeSwitchDraw/msgs=400",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.06294035048311264,
+    "flagged_outliers": [
+     {
+      "index": 2,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 3.5022249999999997
+     },
+     {
+      "index": 3,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 2.9877789999999997
+     }
+    ],
+    "max": 3.5022249999999997,
+    "mean": 3.1589243999999996,
+    "median": 3.091231,
+    "min": 2.9877789999999997,
+    "n": 5,
+    "p95": 3.4274523999999995,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     3.091231,
+     3.1283619999999996,
+     3.5022249999999997,
+     2.9877789999999997,
+     3.085025
+    ],
+    "stdev": 0.1988238088856563
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "bench_file_sha256": "125196a66f6e2c1a040b6094752a2223d30321511464bfb03d156ef0ede4e631",
+    "bench_name": "BenchmarkThemeSwitchDraw/msgs=400",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    1549226.0,
+    1549200.0,
+    1573162.0,
+    1549152.0,
+    1549226.0
+   ],
+   "scenario_id": "BenchmarkThemeSwitchDraw/msgs=400",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.006895607756065423,
+    "flagged_outliers": [
+     {
+      "index": 2,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 1573162.0
+     },
+     {
+      "index": 3,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 1549152.0
+     }
+    ],
+    "max": 1573162.0,
+    "mean": 1553993.2,
+    "median": 1549226.0,
+    "min": 1549152.0,
+    "n": 5,
+    "p95": 1568374.7999999998,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     1549226.0,
+     1549200.0,
+     1573162.0,
+     1549152.0,
+     1549226.0
+    ],
+    "stdev": 10715.727562792925
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "B"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "bench_file_sha256": "125196a66f6e2c1a040b6094752a2223d30321511464bfb03d156ef0ede4e631",
+    "bench_name": "BenchmarkThemeSwitchDraw/msgs=400",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    90747.0,
+    90746.0,
+    90751.0,
+    90745.0,
+    90746.0
+   ],
+   "scenario_id": "BenchmarkThemeSwitchDraw/msgs=400",
+   "stage": "rendering",
+   "stats": {
+    "cv": 2.5843365399536237e-05,
+    "flagged_outliers": [
+     {
+      "index": 2,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 90751.0
+     }
+    ],
+    "max": 90751.0,
+    "mean": 90747.0,
+    "median": 90746.0,
+    "min": 90745.0,
+    "n": 5,
+    "p95": 90750.20000000001,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     90747.0,
+     90746.0,
+     90751.0,
+     90745.0,
+     90746.0
+    ],
+    "stdev": 2.345207879911715
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "count"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "bench_file_sha256": "125196a66f6e2c1a040b6094752a2223d30321511464bfb03d156ef0ede4e631",
+    "bench_name": "BenchmarkThemeSwitchDraw/msgs=1600",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    4.091886,
+    3.9490049999999997,
+    3.92859,
+    4.053083,
+    4.024443
+   ],
+   "scenario_id": "BenchmarkThemeSwitchDraw/msgs=1600",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.01724216520992302,
+    "flagged_outliers": [],
+    "max": 4.091886,
+    "mean": 4.0094014,
+    "median": 4.024443,
+    "min": 3.92859,
+    "n": 5,
+    "p95": 4.0841254,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     4.091886,
+     3.9490049999999997,
+     3.92859,
+     4.053083,
+     4.024443
+    ],
+    "stdev": 0.06913076133169664
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "bench_file_sha256": "125196a66f6e2c1a040b6094752a2223d30321511464bfb03d156ef0ede4e631",
+    "bench_name": "BenchmarkThemeSwitchDraw/msgs=1600",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    2403626.0,
+    2403525.0,
+    2403525.0,
+    2403525.0,
+    2403578.0
+   ],
+   "scenario_id": "BenchmarkThemeSwitchDraw/msgs=1600",
+   "stage": "rendering",
+   "stats": {
+    "cv": 1.891404904056265e-05,
+    "flagged_outliers": [
+     {
+      "index": 0,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 2403626.0
+     }
+    ],
+    "max": 2403626.0,
+    "mean": 2403555.8,
+    "median": 2403525.0,
+    "min": 2403525.0,
+    "n": 5,
+    "p95": 2403616.4,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     2403626.0,
+     2403525.0,
+     2403525.0,
+     2403525.0,
+     2403578.0
+    ],
+    "stdev": 45.460972272928785
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "B"
+  },
+  {
+   "component": "crush-fork",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "bench_file_sha256": "125196a66f6e2c1a040b6094752a2223d30321511464bfb03d156ef0ede4e631",
+    "bench_name": "BenchmarkThemeSwitchDraw/msgs=1600",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    94346.0,
+    94345.0,
+    94345.0,
+    94345.0,
+    94346.0
+   ],
+   "scenario_id": "BenchmarkThemeSwitchDraw/msgs=1600",
+   "stage": "rendering",
+   "stats": {
+    "cv": 5.80550358051549e-06,
+    "flagged_outliers": [],
+    "max": 94346.0,
+    "mean": 94345.4,
+    "median": 94345.0,
+    "min": 94345.0,
+    "n": 5,
+    "p95": 94346.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     94346.0,
+     94345.0,
+     94345.0,
+     94345.0,
+     94346.0
+    ],
+    "stdev": 0.5477225575051661
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "count"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "bench_file_sha256": "125196a66f6e2c1a040b6094752a2223d30321511464bfb03d156ef0ede4e631",
+    "bench_name": "BenchmarkThemeSwitchDraw/msgs=40",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    4.380541,
+    4.434597999999999,
+    4.343306,
+    4.442734,
+    4.386848
+   ],
+   "scenario_id": "BenchmarkThemeSwitchDraw/msgs=40",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.009348445599597535,
+    "flagged_outliers": [],
+    "max": 4.442734,
+    "mean": 4.3976054,
+    "median": 4.386848,
+    "min": 4.343306,
+    "n": 5,
+    "p95": 4.4411068,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     4.380541,
+     4.434597999999999,
+     4.343306,
+     4.442734,
+     4.386848
+    ],
+    "stdev": 0.04111077485039635
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "bench_file_sha256": "125196a66f6e2c1a040b6094752a2223d30321511464bfb03d156ef0ede4e631",
+    "bench_name": "BenchmarkThemeSwitchDraw/msgs=40",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    1911010.0,
+    1911280.0,
+    1934546.0,
+    1911194.0,
+    1911232.0
+   ],
+   "scenario_id": "BenchmarkThemeSwitchDraw/msgs=40",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.005454773042184305,
+    "flagged_outliers": [
+     {
+      "index": 0,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 1911010.0
+     },
+     {
+      "index": 2,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 1934546.0
+     }
+    ],
+    "max": 1934546.0,
+    "mean": 1915852.4,
+    "median": 1911232.0,
+    "min": 1911010.0,
+    "n": 5,
+    "p95": 1929892.7999999998,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     1911010.0,
+     1911280.0,
+     1934546.0,
+     1911194.0,
+     1911232.0
+    ],
+    "stdev": 10450.540024324102
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "B"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "bench_file_sha256": "125196a66f6e2c1a040b6094752a2223d30321511464bfb03d156ef0ede4e631",
+    "bench_name": "BenchmarkThemeSwitchDraw/msgs=40",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    139026.0,
+    139028.0,
+    139027.0,
+    139027.0,
+    139028.0
+   ],
+   "scenario_id": "BenchmarkThemeSwitchDraw/msgs=40",
+   "stage": "rendering",
+   "stats": {
+    "cv": 6.017959266489403e-06,
+    "flagged_outliers": [],
+    "max": 139028.0,
+    "mean": 139027.2,
+    "median": 139027.0,
+    "min": 139026.0,
+    "n": 5,
+    "p95": 139028.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     139026.0,
+     139028.0,
+     139027.0,
+     139027.0,
+     139028.0
+    ],
+    "stdev": 0.8366600265340756
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "count"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "bench_file_sha256": "125196a66f6e2c1a040b6094752a2223d30321511464bfb03d156ef0ede4e631",
+    "bench_name": "BenchmarkThemeSwitchDraw/msgs=400",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    4.601621,
+    4.492978,
+    4.366626,
+    4.549277,
+    4.479712999999999
+   ],
+   "scenario_id": "BenchmarkThemeSwitchDraw/msgs=400",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.01956703067791856,
+    "flagged_outliers": [
+     {
+      "index": 0,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 4.601621
+     },
+     {
+      "index": 2,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 4.366626
+     }
+    ],
+    "max": 4.601621,
+    "mean": 4.498043,
+    "median": 4.492978,
+    "min": 4.366626,
+    "n": 5,
+    "p95": 4.5911522,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     4.601621,
+     4.492978,
+     4.366626,
+     4.549277,
+     4.479712999999999
+    ],
+    "stdev": 0.08801334537159683
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "bench_file_sha256": "125196a66f6e2c1a040b6094752a2223d30321511464bfb03d156ef0ede4e631",
+    "bench_name": "BenchmarkThemeSwitchDraw/msgs=400",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    2100864.0,
+    2100616.0,
+    2124298.0,
+    2147666.0,
+    2100826.0
+   ],
+   "scenario_id": "BenchmarkThemeSwitchDraw/msgs=400",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.00992143453750519,
+    "flagged_outliers": [
+     {
+      "index": 3,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 2147666.0
+     }
+    ],
+    "max": 2147666.0,
+    "mean": 2114854.0,
+    "median": 2100864.0,
+    "min": 2100616.0,
+    "n": 5,
+    "p95": 2142992.4,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     2100864.0,
+     2100616.0,
+     2124298.0,
+     2147666.0,
+     2100826.0
+    ],
+    "stdev": 20982.385517381
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "B"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "bench_file_sha256": "125196a66f6e2c1a040b6094752a2223d30321511464bfb03d156ef0ede4e631",
+    "bench_name": "BenchmarkThemeSwitchDraw/msgs=400",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    130260.0,
+    130258.0,
+    130261.0,
+    130261.0,
+    130259.0
+   ],
+   "scenario_id": "BenchmarkThemeSwitchDraw/msgs=400",
+   "stage": "rendering",
+   "stats": {
+    "cv": 1.0009538484171861e-05,
+    "flagged_outliers": [],
+    "max": 130261.0,
+    "mean": 130259.8,
+    "median": 130260.0,
+    "min": 130258.0,
+    "n": 5,
+    "p95": 130261.0,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     130260.0,
+     130258.0,
+     130261.0,
+     130261.0,
+     130259.0
+    ],
+    "stdev": 1.3038404810405297
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "count"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "wall_time_ms",
+   "notes": {
+    "bench_file_sha256": "125196a66f6e2c1a040b6094752a2223d30321511464bfb03d156ef0ede4e631",
+    "bench_name": "BenchmarkThemeSwitchDraw/msgs=1600",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    4.500445,
+    4.534705,
+    4.546622,
+    4.491867,
+    4.517937
+   ],
+   "scenario_id": "BenchmarkThemeSwitchDraw/msgs=1600",
+   "stage": "rendering",
+   "stats": {
+    "cv": 0.005057684894584994,
+    "flagged_outliers": [],
+    "max": 4.546622,
+    "mean": 4.5183152,
+    "median": 4.517937,
+    "min": 4.491867,
+    "n": 5,
+    "p95": 4.5442386,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     4.500445,
+     4.534705,
+     4.546622,
+     4.491867,
+     4.517937
+    ],
+    "stdev": 0.022852214536013778
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "ms"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "alloc_bytes_per_op",
+   "notes": {
+    "bench_file_sha256": "125196a66f6e2c1a040b6094752a2223d30321511464bfb03d156ef0ede4e631",
+    "bench_name": "BenchmarkThemeSwitchDraw/msgs=1600",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    2954880.0,
+    2954682.0,
+    2954778.0,
+    2954682.0,
+    2954842.0
+   ],
+   "scenario_id": "BenchmarkThemeSwitchDraw/msgs=1600",
+   "stage": "rendering",
+   "stats": {
+    "cv": 3.064514266971316e-05,
+    "flagged_outliers": [],
+    "max": 2954880.0,
+    "mean": 2954772.8,
+    "median": 2954778.0,
+    "min": 2954682.0,
+    "n": 5,
+    "p95": 2954872.4,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     2954880.0,
+     2954682.0,
+     2954778.0,
+     2954682.0,
+     2954842.0
+    ],
+    "stdev": 90.54943401258784
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "B"
+  },
+  {
+   "component": "crush-upstream",
+   "instrument": "testing.B",
+   "metric_kind": "allocs_per_op",
+   "notes": {
+    "bench_file_sha256": "125196a66f6e2c1a040b6094752a2223d30321511464bfb03d156ef0ede4e631",
+    "bench_name": "BenchmarkThemeSwitchDraw/msgs=1600",
+    "benchtime": "3x",
+    "package": "./internal/ui/model/"
+   },
+   "raw_values": [
+    133857.0,
+    133855.0,
+    133855.0,
+    133855.0,
+    133856.0
+   ],
+   "scenario_id": "BenchmarkThemeSwitchDraw/msgs=1600",
+   "stage": "rendering",
+   "stats": {
+    "cv": 6.682030419346787e-06,
+    "flagged_outliers": [
+     {
+      "index": 0,
+      "reasons": [
+       "outside_median_pm_1.5iqr"
+      ],
+      "value": 133857.0
+     }
+    ],
+    "max": 133857.0,
+    "mean": 133855.6,
+    "median": 133855.0,
+    "min": 133855.0,
+    "n": 5,
+    "p95": 133856.8,
+    "quantile_method": "type7_linear",
+    "raw_values": [
+     133857.0,
+     133855.0,
+     133855.0,
+     133855.0,
+     133856.0
+    ],
+    "stdev": 0.8944271909999159
+   },
+   "status": "ok",
+   "track": "A",
+   "unit": "count"
+  }
+ ]
+}
