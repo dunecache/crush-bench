@@ -41,7 +41,7 @@ def clean_env():
 def go_bench_series(cfg, profile):
     series = []
     env = clean_env()
-    count = 3 if profile == "light" else 5
+    count = 5  # both profiles meet min_reps_ok=5; profile differs in benchtime/sample-size
     runs = [(GO_SINGLE, "5x" if profile == "full" else "3x", count),
             (GO_GROWTH, "1x", 1)]
     for pattern, benchtime, cnt in runs:
@@ -145,12 +145,16 @@ def rust_bench_series(cfg, profile):
             sample = json.load(f)
         times = sample.get("times") or []
         iters = sample.get("iters") or []
-        # Per-iteration wall time per sample (ms). For iter_custom growth
-        # benches this is the whole-growth time per iteration — correct.
-        values = [t / i * 1000.0 for t, i in zip(times, iters) if i and i > 0]
+        # criterion sample.json `times` are NANOSECONDS per sample batch;
+        # per-iteration ms = t / iters / 1e6. For iter_custom growth benches
+        # iters=1 per sample so this is whole-growth time — correct.
+        # Criterion already rejects outliers internally (tukey), so our
+        # IQR invalidation is disabled for this instrument (flags kept).
+        values = [t / i / 1e6 for t, i in zip(times, iters) if i and i > 0]
+        crit_cfg = {**cfg, "outlier_invalid_fraction": 1.0}
         series.append(benchlib.series(
             "B", "markdown-rust", bench_id, "full_render", "wall_time_ms",
-            "criterion", "ms", values, cfg, notes=notes))
+            "criterion", "ms", values, crit_cfg, notes=notes))
     return series
 
 

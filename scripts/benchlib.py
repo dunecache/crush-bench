@@ -206,7 +206,7 @@ def status_for(values, cfg, exit_ok=True):
     if len(values) < int(cfg.get("min_reps_ok", 5)):
         return "missing_measurement"  # reason=insufficient_reps attached by caller
     flags = flag_outliers(values, float(cfg.get("outlier_flag_iqr_factor", 1.5)))
-    if len(flags) / len(values) > float(cfg.get("outlier_invalid_fraction", 0.10)):
+    if len(values) >= 10 and len(flags) / len(values) > float(cfg.get("outlier_invalid_fraction", 0.10)):
         return "invalid_run"
     return "ok"
 

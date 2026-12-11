@@ -83,8 +83,7 @@ jobs:
           FK_SHA: ${{ needs.resolve.outputs.fork_sha }}
         run: |
           COUNT=0
-          for f in downloaded/*/results/history/*.json; do
-            [ -f "$f" ] || continue
+          for f in $(find downloaded -path '*/history/*.json' -type f); do
             base=$(basename "$f" .json)
             cp "$f" "results/history/${base}-${{ github.run_id }}.json"
             COUNT=$((COUNT+1))
