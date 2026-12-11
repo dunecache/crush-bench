@@ -160,7 +160,23 @@ jobs:
           # mirroring the fork release workflow. Falls back to the plain Go
           # build for SHAs without a supervisor tree/task.
           if [ -f "$GITHUB_WORKSPACE/fork/supervisor/Cargo.toml" ] && grep -q '^  build:embedded:' "$GITHUB_WORKSPACE/fork/Taskfile.yaml"; then
-            (cd "$GITHUB_WORKSPACE/fork" && task build:embedded VERSION=${FK_SHA:0:12})
+            # env -u GOFLAGS: job-level GOFLAGS=-mod=readonly otherwise wins
+            # over the task's GOFLAGS=-tags=embedsupervisor and silently
+            # compiles the embed stub (observed in run 48843432096).
+            (cd "$GITHUB_WORKSPACE/fork" && env -u GOFLAGS task build:embedded VERSION=${FK_SHA:0:12})
+            if ! go version -m "$GITHUB_WORKSPACE/fork/crush" | grep -q -- '-tags=embedsupervisor'; then
+              echo "::warning::task build:embedded produced no embed tag; falling back to manual embed build (mirrors fork release.yml)"
+              TRIPLE=$([ "$(uname -m)" = "aarch64" ] && echo aarch64-unknown-linux-gnu || echo x86_64-unknown-linux-gnu)
+              ARCH=$([ "$(uname -m)" = "aarch64" ] && echo arm64 || echo amd64)
+              (cd "$GITHUB_WORKSPACE/fork" && bash scripts/build-supervisor.sh "$TRIPLE" \
+                && cp dist/crush-supervisor "internal/supervisorbin/crush-supervisor_linux_${ARCH}" \
+                && GOFLAGS=-tags=embedsupervisor CGO_ENABLED=0 GOEXPERIMENT=greenteagc \
+                     go build -trimpath -buildvcs=false \
+                     -ldflags="-s -w -buildid= -X github.com/charmbracelet/crush/internal/version.Version=${FK_SHA:0:12}" \
+                     -o crush .)
+            fi
+            go version -m "$GITHUB_WORKSPACE/fork/crush" | grep -q -- '-tags=embedsupervisor' \
+              || { echo "::error::fork binary lacks -tags=embedsupervisor after task+fallback builds"; exit 1; }
             cp "$GITHUB_WORKSPACE/fork/crush" "$GITHUB_WORKSPACE/results/crush-fork"
             cp "$GITHUB_WORKSPACE/fork/dist/crush-supervisor" "$GITHUB_WORKSPACE/results/fork-supervisor"
             rm -f "$GITHUB_WORKSPACE/fork/internal/supervisorbin/crush-supervisor_linux_"*
